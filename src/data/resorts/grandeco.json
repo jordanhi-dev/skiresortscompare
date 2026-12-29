@@ -1,0 +1,132 @@
+{
+  "slug": "grandeco",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "福島・北鹽原村",
+    "ja": "福島・北塩原村"
+  },
+  "name": {
+    "zh-TW": "格蘭德科滑雪場（EN RESORT Grandeco）",
+    "ja": "グランデコスノーリゾート"
+  },
+  "access_type": [
+    "shuttle_from_station",
+    "route_bus",
+    "train_plus_shuttle"
+  ],
+  "departure_hubs": [
+    "koriyama_station",
+    "inawashiro_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://grandecoresort.co.jp/snow/access/",
+  "budget_summary": [
+    {
+      "label": "最省錢組合（豬苗代免費接駁＋早鳥／折價券雪票）",
+      "total_jpy": "約 ¥4,000＋JR車資",
+      "breakdown": "JR 豬苗代站免費接駁 ¥0（須前日 17:00 預約）＋ WINTER PLUS 電子預售 ¥4,000（或樂天旅遊體驗套最高 ¥2,000 折價券）"
+    },
+    {
+      "label": "郡山站直達巴士＋電子預售雪票",
+      "total_jpy": "約 ¥8,500",
+      "breakdown": "福島交通郡山直達來回 ¥4,500（單程 ¥2,250）＋ 電子預售 1 日券 ¥4,000（原價平日 ¥4,300／假日 ¥5,500）"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "福島交通「郡山～裏磐梯線」冬季直達滑雪巴士",
+      "badge": "新幹線郡山站直達",
+      "scope_label": "郡山直達滑雪巴士",
+      "departure_point": "JR 郡山站西口（6・7 號月台間）→ 經リステル豬苗代 → 直達格蘭德科（免轉乘）",
+      "price_range_jpy": "¥2,250（單程）／¥4,500（來回）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：新幹線郡山站直達裏磐梯雪場免轉磐越西線；運行期間：2026/12/19–2027/3/22 土日祝＋12/26–1/3 每日運行（2/11・2/23 停開）；預約制：出發前日 17:00 前於発車オ〜ライネット線上預付或電洽預約",
+      "schedule_summary": "去程參考（土日祝・12/26–1/3）：\n郡山站西口 08:10 → リステル豬苗代 09:15 → 格蘭德科雪場 09:55 → 飯店 10:00；回程參考：\n飯店 16:30／格蘭德科雪場 16:35 → リステル 17:15 → 郡山站 18:20；備註：全席指定席，2027/2/11 與 2/23 停開",
+      "url": "https://www.fukushima-koutu.co.jp/news/article.html?news=3374",
+      "timetable_url": "https://grandecoresort.co.jp/snow/access/",
+      "is_pr": false
+    },
+    {
+      "provider": "JR 豬苗代站 無料シャトルバス（須前日 17:00 前預約）",
+      "badge": "最省錢・免費接駁",
+      "scope_label": "豬苗代站免費接駁",
+      "departure_point": "JR 豬苗代站 → 格蘭德科山岳中心（車程約 45 分鐘）",
+      "price_range_jpy": "¥0（免費）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：2026/11/28–2027/4/11 整個雪季天天運行且完全免費，平日也能搭；預約限制：採事前預約制，最晚前一日 17:00 前須透過官網報名，額滿即截止；鐵路銜接：配合 JR 磐越西線（郡山 08:29 → 豬苗代 09:10）",
+      "schedule_summary": "去程參考（JR 豬苗代站發 → 雪場著）：\n2 便 09:20 → 10:05（銜接郡山 08:29 發磐越西線）\n4 便 12:10 → 12:55｜6 便 17:00 → 17:45；回程參考（雪場發 → 豬苗代站著）：\n1 便 08:05 → 08:50｜3 便 11:05 → 11:50｜5 便 15:50 → 16:35",
+      "url": "https://grandecoresort.co.jp/snow/access/",
+      "timetable_url": "https://grandecoresort.co.jp/snow/access/#access",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "郡山直達滑雪巴士",
+      "tag": "付款與停開日",
+      "title": "限土日祝與 12/26–1/3 運行（2/11・2/23 停開），Web 預約不可車內現金付款",
+      "detail": "平日（非跨年期間）無郡山直達巴士，須改搭 JR 磐越西線至豬苗代站轉免費接駁；透過「発車オ〜ライネット」Web 預約限事前線上付款（信用卡／PayPay 等），不可現場車內現金結算；若要車內付現或信用卡感應須改採電話預約（024-536-6131，09:00–17:30），且車上不找 ¥10,000／¥5,000 大鈔",
+      "source_url": "https://www.fukushima-koutu.co.jp/news/article.html?news=3374"
+    },
+    {
+      "severity": "high",
+      "applies_to": "豬苗代站免費接駁",
+      "tag": "前日預約與額滿",
+      "title": "豬苗代站免費接駁車須於「前日 17:00 前」預約，額滿不開放現場上車",
+      "detail": "非現場排隊制，最晚出發前一日 17:00 前須透過官網完成預約；座位額滿即提前截止，熱門週末建議提早登記；雪季末班回程雪場發車為 15:50（抵豬苗代站 16:35）",
+      "source_url": "https://grandecoresort.co.jp/snow/access/"
+    },
+    {
+      "severity": "low",
+      "applies_to": "全方案共通",
+      "tag": "跨場免費循環",
+      "title": "裏磐梯免費周遊巴士串聯格蘭德科與貓魔北區（12/26–3/28）",
+      "detail": "1–2 月每日運行、3 月限土日祝，串聯格蘭德科、星野貓魔北區與裏磐梯主要飯店；適合多日連滑裏磐梯兩大粉雪場時搭配運用",
+      "source_url": ""
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "樂天旅遊體驗 1 日券（現正發放期間限定最高折 ¥2,000 折價券）",
+      "platform": "樂天旅遊體驗（Rakuten Travel Experiences）",
+      "condition": "搭配期間限定折價券於結帳步驟手動套用最划算；支援累積與折抵樂天點數；實際折後價與適用日期請以結帳畫面為準",
+      "url": "https://experiences.travel.rakuten.co.jp/experiences/63167",
+      "is_pr": false
+    },
+    {
+      "title": "全營業日 1 日券預售電子／紙本引換券 ¥4,000（原價 ¥5,500，27% OFF）",
+      "platform": "WINTER PLUS",
+      "condition": "全營業日適用（含土日祝與 12/26–1/3 年末年初，原價 ¥5,500 現省 ¥1,500）；可選電子引換券免運費，2026/11/21–2027/4/11 季內有效",
+      "url": "https://www.winterplus.jp/ski/ski_detail.cfm?skiarea_code=grandeco",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】2026–27 官網 WEB 事前購入折 ¥500／現場窗口平日 ¥4,300・假日 ¥5,500",
+      "platform": "EN RESORT Grandeco 官網",
+      "condition": "2026–27 旺季（12/12–3/22）大人窗口平日 ¥4,300、土日祝與 12/26–1/3 ¥5,500（小學生平日 ¥3,000／假日 ¥3,800）；官網 WEB 事前購入另有 ¥500 優惠",
+      "url": "https://grandecoresort.co.jp/snow/2026/08/29/2026-2027-%E5%86%AC%E5%AD%A3%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B3%E6%83%85%E5%A0%B1%E3%81%AE%E6%9B%B4%E6%96%B0/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "格蘭德科官方交通與免費接駁頁",
+      "url": "https://grandecoresort.co.jp/snow/access/",
+      "check_type": "diff"
+    },
+    {
+      "label": "福島交通 郡山～裏磐梯線公告",
+      "url": "https://www.fukushima-koutu.co.jp/news/article.html?news=3374",
+      "check_type": "diff"
+    },
+    {
+      "label": "樂天旅遊體驗 格蘭德科 1 日券頁",
+      "url": "https://experiences.travel.rakuten.co.jp/experiences/63167",
+      "check_type": "diff"
+    }
+  ]
+}

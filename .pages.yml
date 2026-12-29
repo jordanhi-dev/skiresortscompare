@@ -126,6 +126,24 @@ content:
         label: 官方交通頁面網址
         type: string
 
+      - name: budget_summary
+        label: 一日總花費試算（右側欄顯示，車資＋最低雪票）
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 組合名稱（例：最省錢組合、免轉乘直達）
+            type: string
+            required: true
+          - name: total_jpy
+            label: 總花費參考（例：約 ¥5,500–¥6,400）
+            type: string
+            required: true
+          - name: breakdown
+            label: 費用拆解（例：廣電來回 ¥1,500＋早鳥雪票 ¥4,000–¥4,900）
+            type: text
+            required: true
+
       - name: bus_packages
         label: 巴士套票／接駁比較表
         type: object
@@ -135,6 +153,12 @@ content:
             label: 業者或接駁線名稱
             type: string
             required: true
+          - name: badge
+            label: 方案特點標籤（例：最省錢・每日可搭、免轉乘直達）
+            type: string
+          - name: scope_label
+            label: 對應注意事項的方案名稱（與 gotchas 的適用方案完全一致時，會自動收入本卡片展開）
+            type: string
           - name: departure_point
             label: 出發／上車地點
             type: string
@@ -148,14 +172,30 @@ content:
             label: 是否含雪具租借
             type: boolean
           - name: availability_note
-            label: 預約規則／備註
+            label: 卡片精簡特點（2–3 點即可，強調怎麼轉與為什麼選這個方案）
+            type: text
+          - name: schedule_summary
+            label: 詳細去回程參考時程（選填，收納於卡片展開區，可用分號與換行排版）
             type: text
           - name: url
             label: 訂購／預約頁面網址（免預約路線請留空）
             type: string
           - name: timetable_url
-            label: 時刻表／路線說明網址（選填，與訂購網址分開）
+            label: 單一時刻表／路線說明網址（選填，與訂購網址分開）
             type: string
+          - name: timetables
+            label: 多段時刻表連結（兩段式轉乘用，選填）
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: 按鈕名稱（例：路線巴士時刻表、雪場接駁時刻表）
+                type: string
+                required: true
+              - name: url
+                label: 時刻表網址
+                type: string
+                required: true
           - name: is_pr
             label: 聯盟行銷／PR 連結（勾選會自動加上 [PR] 與 rel=sponsored）
             type: boolean
@@ -178,6 +218,9 @@ content:
                   label: 注意（medium）
                 - value: low
                   label: 提醒（low）
+          - name: applies_to
+            label: 適用方案（例：廣電路線巴士＋接駁、広交 Snow Liner、全方案共通）
+            type: string
           - name: tag
             label: 標籤（例：預約限制、上車地點、雪票優惠）
             type: string

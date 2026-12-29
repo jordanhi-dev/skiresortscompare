@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "qa": "node scripts/qa-check.mjs",
-    "qa:links": "node scripts/qa-check.mjs --check-links"
+    "qa:links": "node scripts/qa-check.mjs --check-links",
+    "fetch:inspect": "node scripts/fetch-urls.mjs"
   },
   "dependencies": {
     "astro": "^5.1.0"

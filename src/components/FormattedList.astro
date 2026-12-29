@@ -1,0 +1,156 @@
+---
+import { parseFormattedBullets } from '../lib/format';
+
+interface Props {
+  text: string | null | undefined;
+  /** 當只有單一項目且不含換行時，是否仍使用項目符號清單（預設 true） */
+  alwaysList?: boolean;
+  compact?: boolean;
+  fallback?: string;
+}
+
+const {
+  text,
+  alwaysList = true,
+  compact = false,
+  fallback = '',
+} = Astro.props;
+
+const items = parseFormattedBullets(text);
+const useParagraph =
+  !alwaysList &&
+  items.length === 1 &&
+  !items[0].label &&
+  items[0].lines.length <= 1;
+---
+
+{items.length === 0 ? (
+  fallback ? <p class="fmt-p">{fallback}</p> : null
+) : useParagraph ? (
+  <p class={`fmt-p ${compact ? 'fmt-p--compact' : ''}`}>
+    {items[0].lines[0]?.map((tok) =>
+      tok.type === 'time' ? (
+        <strong class="fmt-time">{tok.value}</strong>
+      ) : tok.type === 'price' ? (
+        <strong class="fmt-price">{tok.value}</strong>
+      ) : tok.type === 'arrow' ? (
+        <span class="fmt-arrow">{tok.value}</span>
+      ) : (
+        tok.value
+      )
+    )}
+  </p>
+) : (
+  <ul class={`fmt-list ${compact ? 'fmt-list--compact' : ''}`}>
+    {items.map((item) => (
+      <li class="fmt-item">
+        {item.label && item.lines.length <= 1 ? (
+          <div class="fmt-line">
+            <strong class="fmt-label">{item.label}：</strong>
+            {item.lines[0]?.map((tok) =>
+              tok.type === 'time' ? (
+                <strong class="fmt-time">{tok.value}</strong>
+              ) : tok.type === 'price' ? (
+                <strong class="fmt-price">{tok.value}</strong>
+              ) : tok.type === 'arrow' ? (
+                <span class="fmt-arrow">{tok.value}</span>
+              ) : (
+                tok.value
+              )
+            )}
+          </div>
+        ) : (
+          <>
+            {item.label && <strong class="fmt-label fmt-label--block">{item.label}</strong>}
+            {item.lines.map((line) => (
+              <div class="fmt-line">
+                {line.map((tok) =>
+                  tok.type === 'time' ? (
+                    <strong class="fmt-time">{tok.value}</strong>
+                  ) : tok.type === 'price' ? (
+                    <strong class="fmt-price">{tok.value}</strong>
+                  ) : tok.type === 'arrow' ? (
+                    <span class="fmt-arrow">{tok.value}</span>
+                  ) : (
+                    tok.value
+                  )
+                )}
+              </div>
+            ))}
+          </>
+        )}
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .fmt-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  .fmt-list--compact {
+    gap: 0.36rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .fmt-item::marker {
+    color: #94a3b8;
+  }
+
+  .fmt-p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .fmt-p--compact {
+    font-size: 0.85rem;
+    line-height: 1.62;
+  }
+
+  .fmt-label {
+    color: var(--text-primary);
+    font-weight: 800;
+  }
+
+  .fmt-label--block {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.84rem;
+  }
+
+  .fmt-line + .fmt-line {
+    margin-top: 0.18rem;
+  }
+
+  .fmt-time {
+    color: var(--text-primary);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background-color: #eef4fa;
+    padding: 0.02rem 0.28rem;
+    border-radius: 4px;
+  }
+
+  .fmt-price {
+    color: var(--accent);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fmt-arrow {
+    color: var(--text-muted);
+    margin: 0 0.14rem;
+    font-weight: 700;
+  }
+</style>

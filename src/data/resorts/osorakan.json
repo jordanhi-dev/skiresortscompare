@@ -1,6 +1,6 @@
 {
   "slug": "osorakan",
-  "status": "verified",
+  "status": "ai_draft",
   "category": "bus_package",
   "region": {
     "zh-TW": "廣島・安藝太田町",
@@ -10,29 +10,63 @@
     "zh-TW": "恐羅漢滑雪場（恐羅漢スノーパーク）",
     "ja": "恐羅漢スノーパーク"
   },
-  "access_type": ["bus_package", "route_bus", "shuttle_from_station"],
-  "departure_hubs": ["hiroshima_bus_center", "hiroshima_station"],
-  "last_verified": "2026-12-29",
+  "access_type": [
+    "bus_package",
+    "route_bus",
+    "shuttle_from_station"
+  ],
+  "departure_hubs": [
+    "hiroshima_bus_center",
+    "hiroshima_station"
+  ],
+  "last_verified": null,
   "official_url": "https://osorakan.co.jp/winter/access/",
+  "budget_summary": [
+    {
+      "label": "最省錢組合（路線巴士＋早鳥／折價券雪票）",
+      "total_jpy": "約 ¥4,900–¥6,400",
+      "breakdown": "廣電來回 ¥1,500 ＋ 早鳥雪票 ¥4,000–¥4,900（若領到樂天最高折 ¥2,000 券含餐最低約 ¥3,400）；現場另付 IC 押金 ¥500"
+    },
+    {
+      "label": "免轉乘直達（広交 Snow Liner 假日）",
+      "total_jpy": "¥11,600",
+      "breakdown": "含來回直達巴士＋1 日券（附租借折 ¥1,000），1/9 起限週末假日"
+    }
+  ],
   "bus_packages": [
     {
       "provider": "廣電巴士三段峽線「バスノー旅」（MOBIRY 電子票）＋雪場免費接駁車",
-      "departure_point": "廣島巴士中心（広島バスセンター）⇔ 戸河内IC巴士中心",
+      "badge": "最省錢・每日可搭",
+      "scope_label": "廣電路線巴士＋免費接駁",
+      "departure_point": "廣島巴士中心 ⑦ 號月台 → 戸河内IC 轉雪場免費接駁（轉乘 1 次）",
       "price_range_jpy": "¥1,500（來回）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "適用期間 2026/12/19–2027/3/31；抵達戸河内IC 後轉乘雪場免費接駁車上山（前日 16:00 前須預約）",
+      "availability_note": "最大優點：來回車資僅 ¥1,500，搭配早鳥或樂天折價券雪票最省錢；適用期間：2026/12/19–2027/3/31（含 12/31–1/3 跨年照常運行）；接駁提醒：戸河内IC 免費接駁須前日 16:00 前預約，回程須於轉乘點候車約 1.5 小時",
+      "schedule_summary": "去程參考（廣島巴士中心 ⑦ 號月台）：\n高速【75】08:18 → 戸河内IC 09:21（假日）／09:23（平日）\n轉 09:40 免費接駁 → 10:30 抵雪場；回程參考：\n雪場 16:00 → 戸河内IC 16:50\n轉在来【74K】18:23 → 廣島巴士中心 20:17（假日）／20:20（平日）；時刻備註：上述去回班次 12/31–1/3 照常運行（依廣電 2025/4/1 改正表，出發前請點時刻表確認）",
       "url": "https://www.mobirytravel.jp/ticket/f_p8xml-hai/",
-      "timetable_url": "https://osorakan.co.jp/winter/bus/",
+      "timetables": [
+        {
+          "label": "路線巴士時刻表",
+          "url": "https://www.hiroden.co.jp/bus/route/n-74-75.html"
+        },
+        {
+          "label": "雪場接駁時刻表",
+          "url": "https://osorakan.co.jp/winter/bus/"
+        }
+      ],
       "is_pr": false
     },
     {
       "provider": "広交観光 スノーライナー恐羅漢",
-      "departure_point": "廣島站新幹線口・廣島美術館前等",
-      "price_range_jpy": "¥11,600（含票）／¥8,000（純車）",
+      "badge": "免轉乘直達",
+      "scope_label": "広交 Snow Liner",
+      "departure_point": "廣島站新幹線口・廣島美術館前 → 直達恐羅漢（免轉乘）",
+      "price_range_jpy": "¥11,600／¥8,000（純車資）",
       "includes_lift_pass": true,
       "includes_rental": false,
-      "availability_note": "僅限週末假日（土日祝）運行、最少成團 25 名（未成團前 3 日通知）；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00；附租借折 ¥1,000 特典",
+      "availability_note": "最大優點：免換車直達雪場，附雪具／雪衣租借折價 ¥1,000；運行與成團：1/9 起限週末假日運行，最少 25 人成團（未成團前 3 日通知）；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
+      "schedule_summary": "週末假日時刻（1/9 起土日祝限定）：\n去 廣島站新幹線口 08:00／廣島美術館前 08:10／古市站下 08:30 → 雪場 10:30\n回 雪場 16:20 → 廣島站新幹線口 18:40（發車前 10 分集合）；營運備註：由三段峡交通車輛運行，市區上車點為「廣島美術館前」而非廣島巴士中心",
       "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html#jikoku",
       "is_pr": false
@@ -41,6 +75,7 @@
   "gotchas": [
     {
       "severity": "high",
+      "applies_to": "廣電路線巴士＋免費接駁",
       "tag": "電子票倒數",
       "title": "MOBIRY 電子票啟用後僅有 5 分鐘使用倒數，切勿提早按下",
       "detail": "「バスノー旅」採 MOBIRY 電子票券，按下啟用後會開始 5 分鐘倒數計時，請務必等到上車或出示前再啟用。",
@@ -48,39 +83,88 @@
     },
     {
       "severity": "high",
-      "tag": "跨日與公休",
-      "title": "道の駅「来夢とごうち」於 12/31、1/1 及每週二公休",
-      "detail": "套票附贈優惠可於適用期間內不同天使用，但轉乘點「道の駅来夢とごうち」在 12/31、1/1 與每週二公休，跨年或週二前往請留意補給與用餐安排。另外戸河内IC 免費接駁車須於前日 16:00 前預約。",
+      "applies_to": "廣電路線巴士＋免費接駁",
+      "tag": "回程候車與公休",
+      "title": "回程須在戸河内IC 空等約 1.5 小時，且道の駅「来夢とごうち」12/31、1/1 及每週二公休",
+      "detail": "免費接駁車 16:00 下山、16:50 抵戸河内IC，下一班回廣島巴士中心的公車為 18:23（在来 74K），須在轉乘點空等約 1 小時 33 分鐘；轉乘點「道の駅来夢とごうち」於 12/31、1/1 與每週二公休，跨年或週二前往可於附近便利商店休息（套票附贈優惠可於期間內不同日使用）；戸河内IC 免費接駁車須於前日 16:00 前預約",
       "source_url": "https://osorakan.co.jp/winter/bus/"
     },
     {
       "severity": "medium",
+      "applies_to": "廣電路線巴士＋免費接駁",
       "tag": "市區銜接",
       "title": "廣島站轉往廣島巴士中心動線（市電／市區巴士）",
-      "detail": "從廣島站 2F 高架市電搭 1、2、6 號線至「紙屋町東」或「紙屋町西」（約 10 分鐘，¥240／MOBIRY DAYS ¥220），再走 SOGO 電梯上 3F 即為廣島巴士中心；若搭市區巴士 2-6、2-7、3-3、4 則停靠「紙屋町県庁前」。",
+      "detail": "從廣島站 2F 高架市電搭 1、2、6 號線至「紙屋町東」或「紙屋町西」或「県庁前」（約 10 分鐘，¥240／MOBIRY DAYS ¥220），再走 SOGO 電梯上 3F 即為廣島巴士中心；若搭市區巴士 2-6、2-7、3-3、4 則停靠「紙屋町県庁前」。",
       "source_url": ""
+    },
+    {
+      "severity": "medium",
+      "applies_to": "広交 Snow Liner",
+      "tag": "運行日與成團門檻",
+      "title": "1/9 起限週末假日運行，未滿 25 人可能取消成團",
+      "detail": "広交観光 Snow Liner 恐羅漢線僅於 1/9 起的週末假日（土日祝）發車，且設有最少成團 25 人門檻（未成團將於出發前 3 日通知）；刷卡預約截止為出發前 2 日 24:00，超商付款為前 3 日 12:00。",
+      "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html"
+    },
+    {
+      "severity": "low",
+      "applies_to": "全方案共通",
+      "tag": "IC 卡押金",
+      "title": "現場購票或兌換電子雪票須另付 IC 卡押金 ¥500",
+      "detail": "無論現場買票或持各平台電子／早鳥引換券兌換，領取 IC 纜車卡時皆須另付押金 ¥500（歸還卡片時全額退還）。",
+      "source_url": "https://osorakan.co.jp/winter/lift-ticket/"
     }
   ],
   "ticket_deals": [
     {
-      "title": "廣電巴士三段峽線「バスノー旅」來回電子票（¥1,500）",
-      "platform": "MOBIRY TRAVEL（廣島電鐵）",
-      "condition": "2026/12/19–2027/3/31 適用；附贈優惠可於期間內不同日使用，注意道の駅公休日與 5 分鐘啟用倒數",
-      "url": "https://www.mobirytravel.jp/ticket/f_p8xml-hai/",
+      "title": "含 ¥1,000 餐券 9 小時纜車券 ¥5,400（期間限定最高折 ¥2,000 折價券）",
+      "platform": "樂天旅遊體驗（Rakuten Travel Experiences）",
+      "condition": "原價 ¥7,200（全日 1 日券 ¥6,200＋餐券 ¥1,000），平台特價 ¥5,400；期間限定折價券：2026/12/15 10:00 – 2027/2/1 09:59（日本時間）；須先領券並於結帳付款步驟手動勾選套用；支援當日預約與即時電子票（現場兌換另付 IC 卡押金 ¥500）",
+      "url": "https://experiences.travel.rakuten.co.jp/experiences/63534",
       "is_pr": false
     },
     {
-      "title": "広交観光 Snow Liner 恐羅漢方案（含票 ¥11,600／純車 ¥8,000）",
+      "title": "早鳥電子 9 小時券：平日 ¥4,000／全日 ¥4,900（含餐券平日 ¥4,700／全日 ¥5,400）",
+      "platform": "SURF&SNOW（スマリフ）",
+      "condition": "相較現場原價省 ¥1,300–¥1,500（20%–27% OFF）；早鳥銷售截止日：2026/12/31；スマリフ電子票於現場兌換時須另付 IC 卡押金 ¥500",
+      "url": "https://surfsnow.jp/guide/htm/r0922tk.htm",
+      "is_pr": false
+    },
+    {
+      "title": "早鳥電子／紙本引換券：平日 ¥4,000／全日 ¥4,900（含餐券平日 ¥4,700／全日 ¥5,400）",
+      "platform": "WINTER PLUS",
+      "condition": "適用期間：2026/12/1 – 2027/3/31（20%–27% OFF）；可選電子引換券免運費；現場兌換須另付 IC 卡押金 ¥500",
+      "url": "https://www.winterplus.jp/ski/ski_detail.cfm?skiarea_code=osorakan",
+      "is_pr": false
+    },
+    {
+      "title": "広交 Snow Liner 往返巴士＋1 日券套票（¥11,600，換算雪票約 ¥3,600）",
       "platform": "広交観光 Snow Liner",
-      "condition": "限土日祝運行（最少成團 25 名），附大人雪具／雪衣租借組現場折 ¥1,000 特典",
+      "condition": "比單買純車資（¥8,000）僅加價 ¥3,600 即含土日祝 1 日券（省 ¥2,600）；另附大人租借組現場折 ¥1,000；限 1/9 起週末假日運行、最少成團 25 名",
       "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html#ryokoudaikin",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】現場窗口 1 日券（9 小時）：平日 ¥5,500／假日 ¥6,200",
+      "platform": "恐羅漢官網（現場窗口）",
+      "condition": "12/31 – 1/3 視同假日計費；兒童（4 歲～高中生）¥2,000；另有 7／5／3 小時券與 2 日券 ¥10,500；所有票種另付 IC 卡押金 ¥500（歸還退還）",
+      "url": "https://osorakan.co.jp/winter/lift-ticket/",
       "is_pr": false
     }
   ],
   "patrol_urls": [
     {
+      "label": "廣電巴士三段峽線官方時刻表頁",
+      "url": "https://www.hiroden.co.jp/bus/route/n-74-75.html",
+      "check_type": "diff"
+    },
+    {
       "label": "恐羅漢官方送迎巴士專頁",
       "url": "https://osorakan.co.jp/winter/bus/",
+      "check_type": "diff"
+    },
+    {
+      "label": "恐羅漢官方纜車票價頁",
+      "url": "https://osorakan.co.jp/winter/lift-ticket/",
       "check_type": "diff"
     },
     {
@@ -91,6 +175,11 @@
     {
       "label": "広交観光 Snow Liner 恐羅漢方案頁",
       "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html",
+      "check_type": "diff"
+    },
+    {
+      "label": "樂天旅遊體驗 恐羅漢含餐纜車券頁",
+      "url": "https://experiences.travel.rakuten.co.jp/experiences/63534",
       "check_type": "diff"
     }
   ]

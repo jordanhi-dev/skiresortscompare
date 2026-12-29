@@ -1,68 +1,60 @@
 ---
+/**
+ * MVP 零後端收單：將下方 FORM_ACTION 替換成 Formspree / Tally / Google Form 端點即可開放表單收單。
+ * 例如：const FORM_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
+ * 尚未接入端點前，不顯示假輸入框，避免訪客填完才看到「敬請期待」。
+ */
+const FORM_ACTION = '';
+const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
 ---
 
 <section class="request-box" aria-labelledby="request-resort-heading">
   <div class="request-box__head">
     <h2 id="request-resort-heading">找不到你想去的雪場？</h2>
-    <span class="tag">許願收錄</span>
+    <span class={`tag ${isFormEnabled ? '' : 'tag--soon'}`}>
+      {isFormEnabled ? '許願收錄' : '許願功能準備中'}
+    </span>
   </div>
-  <p class="request-box__desc">
-    留下想查搭車交通與雪票優惠的雪場名稱與 Email，我們每週整理清單並優先補上；上線時會通知你。
-  </p>
 
-  <!--
-    MVP 零後端收單：將下方 action 替換成 Formspree / Tally / Google Form 端點即可開始收單。
-    例如：action="https://formspree.io/f/YOUR_FORM_ID"
-    （當 action 不是 "#placeholder" 時，表單會直接正常送出）
-  -->
-  <form
-    class="request-form"
-    method="post"
-    action="#placeholder"
-    data-resort-request-form
-  >
-    <div class="request-form__grid">
-      <label class="req-field">
-        <span>雪場名稱</span>
-        <input
-          name="resort_name"
-          type="text"
-          placeholder="例如：藏王溫泉、白馬五龍、妙高杉之原"
-          required
-        />
-      </label>
+  {isFormEnabled ? (
+    <>
+      <p class="request-box__desc">
+        留下想查搭車交通與雪票優惠的雪場名稱與 Email，我們每週整理清單並優先補上；上線時會通知你。
+      </p>
 
-      <label class="req-field">
-        <span>Email</span>
-        <input
-          name="email"
-          type="email"
-          placeholder="整理完成時通知你"
-          autocomplete="email"
-          required
-        />
-      </label>
+      <form class="request-form" method="post" action={FORM_ACTION}>
+        <div class="request-form__grid">
+          <label class="req-field">
+            <span>雪場名稱</span>
+            <input
+              name="resort_name"
+              type="text"
+              placeholder="例如：藏王溫泉、白馬五龍、妙高杉之原"
+              required
+            />
+          </label>
 
-      <button type="submit" class="req-submit">送出申請</button>
-    </div>
+          <label class="req-field">
+            <span>Email</span>
+            <input
+              name="email"
+              type="email"
+              placeholder="整理完成時通知你"
+              autocomplete="email"
+              required
+            />
+          </label>
 
-    <p class="req-feedback" data-request-feedback role="status" aria-live="polite"></p>
-  </form>
+          <button type="submit" class="req-submit">送出申請</button>
+        </div>
+      </form>
+    </>
+  ) : (
+    <p class="request-box__desc request-box__desc--solo">
+      我們正持續擴充日本各區不自駕雪場攻略。線上雪場許願表單正在準備中，開放後即可直接點名想查的雪場，目前暫不需填寫資料。
+    </p>
+  )}
 </section>
-
-<script>
-  const reqForm = document.querySelector<HTMLFormElement>('[data-resort-request-form]');
-  reqForm?.addEventListener('submit', (event) => {
-    const action = reqForm.getAttribute('action') ?? '';
-    if (!action || action === '#placeholder') {
-      event.preventDefault();
-      const feedback = reqForm.querySelector<HTMLElement>('[data-request-feedback]');
-      if (feedback) {
-        feedback.textContent = '許願收錄功能準備中，敬請期待。';
-      }
-    }
-  });
-</script>
 
 <style>
   .request-box {
@@ -88,10 +80,21 @@
     color: var(--text-primary);
   }
 
+  .tag--soon {
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+    border: 1px solid var(--border-light);
+  }
+
   .request-box__desc {
     margin: 0 0 0.9rem;
     font-size: 0.86rem;
     color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .request-box__desc--solo {
+    margin-bottom: 0;
   }
 
   .request-form__grid {
@@ -152,12 +155,5 @@
   .req-submit:hover {
     background-color: var(--accent);
     border-color: var(--accent);
-  }
-
-  .req-feedback {
-    margin: 0.55rem 0 0;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--amber-text);
   }
 </style>

@@ -1,0 +1,108 @@
+{
+  "slug": "madarao",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "長野・飯山市",
+    "ja": "長野・飯山市"
+  },
+  "name": {
+    "zh-TW": "斑尾高原滑雪場（Madarao Mountain Resort）",
+    "ja": "斑尾高原スキー場"
+  },
+  "access_type": [
+    "train_plus_shuttle",
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "iiyama_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.nagadenbus.co.jp/express/winter/iiyamaeki/",
+  "budget_summary": [
+    {
+      "label": "最省錢組合（飯山急行巴士＋全山早鳥 1 日券）",
+      "total_jpy": "¥8,600",
+      "breakdown": "長電巴士飯山⇔斑尾來回 ¥1,600（單程 ¥800）＋ SURF&SNOW／WINTER PLUS 全山早鳥 ¥7,000（原價 ¥9,000）；現場押金 ¥500"
+    },
+    {
+      "label": "現場窗口購票（飯山急行巴士＋全山 1 日券）",
+      "total_jpy": "¥10,600",
+      "breakdown": "長電巴士來回 ¥1,600 ＋ 現場窗口全山 1 日券 ¥9,000（若只滑 5 小時斑尾區為 ¥7,400）"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "長電巴士 急行「飯山站－斑尾高原－タングラム線」",
+      "badge": "免預約・約 25–30 分直達",
+      "scope_label": "長電巴士飯山線",
+      "departure_point": "JR 飯山站千曲川口 1 號月台 → 斑尾高原・タングラム（免轉乘）",
+      "price_range_jpy": "¥800（單程）／¥1,600（來回）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：北陸新幹線飯山站直達約 25–30 分鐘、2026/12/12–2027/3/31 每日運行免預約；票價區分：飯山站⇔斑尾高原單程 ¥800（至タングラム ¥1,200）；備註：部分班次亦串聯野澤溫泉（NOTOMA 巴士）",
+      "schedule_summary": "去程參考（飯山站千曲川口 1 號月台發 → 斑尾高原著）：\n08:35（路線便）／10:05 → 10:27／12:45 → 13:07／15:15 → 15:37；回程參考（斑尾高原發 → 飯山站著）：\n11:20 → 11:45／13:10 → 13:35／16:25 → 16:50；運行期間：2026/12/12–2027/3/31 每日運行（實際依長電巴士當季班表為準）",
+      "url": "",
+      "timetable_url": "https://www.nagadenbus.co.jp/express/winter/iiyamaeki/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "長電巴士飯山線",
+      "tag": "月台與終點區分",
+      "title": "飯山站上車在千曲川口「1 號月台」（野澤溫泉為 4 號月台，勿排錯）",
+      "detail": "斑尾高原急行巴士由千曲川口 1 號月台發車，與往野澤溫泉的 4 號月台不同；下車站請確認是「斑尾高原（プラザ前／飯店前，¥800）」或再往內的「タングラム斑尾（¥1,200）」；免預約但旺季週末建議提早排隊",
+      "source_url": "https://www.nagadenbus.co.jp/express/winter/iiyamaeki/"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "全山券 vs 區域券",
+      "title": "「マウンテンパス」才可互通タングラム，時間券與區域券限斑尾高原",
+      "detail": "斑尾高原與隔壁タングラム相連，買「マウンテンパス（全山共通，原價 ¥9,000／早鳥 ¥7,000）」才能跨區滑行；5 小時券（¥7,400）與午後 3 小時券（¥4,400）為斑尾區域限定、不可滑至タングラム；所有票種另付 IC 卡押金 ¥500（歸還退還）",
+      "source_url": "https://www.madarao.jp/ski/price"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "早鳥斑尾全山共通マウンテンパス 1 日券 ¥7,000（原價 ¥9,000，省 ¥2,000 / 22% OFF）",
+      "platform": "SURF&SNOW",
+      "condition": "可暢滑斑尾高原＋タングラム全山（含樹林粉雪區）；早鳥販售至 2027/1/31 止（庫存有限）；現場領卡另付 IC 卡押金 ¥500",
+      "url": "https://surfsnow.jp/guide/htm/r0202tk.htm",
+      "is_pr": false
+    },
+    {
+      "title": "早鳥斑尾全山共通 1 日券【IC 實卡】¥7,000（原價 ¥9,000，22% OFF）",
+      "platform": "WINTER PLUS",
+      "condition": "大人（中學生以上）2026–27 全季有效，早鳥販售至 2026/12/31 止；屬郵寄 IC 卡須確認日本收件地址與 3 營業日出貨時間",
+      "url": "https://www.winterplus.jp/ski/ski_detail.cfm?skiarea_code=madarao",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】現場窗口全山 1 日券 ¥9,000／2 日券 ¥17,000（另付 IC 押金 ¥500）",
+      "platform": "斑尾高原官網（現場窗口）",
+      "condition": "全山共通マウンテンパス：大人 1 日 ¥9,000、2 日 ¥17,000、兒童（6–12 歲）1 日 ¥6,000；若僅滑斑尾本區另有 5 小時券 ¥7,400、午後 3 小時券 ¥4,400；所有票種另付 IC 卡押金 ¥500（歸還退還）",
+      "url": "https://www.madarao.jp/ski/price",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "長電巴士 飯山站－斑尾高原時刻表頁",
+      "url": "https://www.nagadenbus.co.jp/express/winter/iiyamaeki/",
+      "check_type": "diff"
+    },
+    {
+      "label": "斑尾高原官方纜車票價頁",
+      "url": "https://www.madarao.jp/ski/price",
+      "check_type": "diff"
+    },
+    {
+      "label": "SURF&SNOW 斑尾高原早鳥票頁",
+      "url": "https://surfsnow.jp/guide/htm/r0202tk.htm",
+      "check_type": "diff"
+    }
+  ]
+}

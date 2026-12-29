@@ -58,6 +58,19 @@
     "official_url": {
       "type": "string"
     },
+    "budget_summary": {
+      "type": "array",
+      "description": "右側欄「一日總花費參考（交通＋雪票）」試算項目（選填，建議放最省錢組合與免轉乘直達等 2–3 組）",
+      "items": {
+        "type": "object",
+        "required": ["label", "total_jpy", "breakdown"],
+        "properties": {
+          "label": { "type": "string" },
+          "total_jpy": { "type": "string" },
+          "breakdown": { "type": "string" }
+        }
+      }
+    },
     "bus_packages": {
       "type": "array",
       "items": {
@@ -74,18 +87,42 @@
         ],
         "properties": {
           "provider": { "type": "string" },
+          "badge": {
+            "type": "string",
+            "description": "方案核心特點徽章（選填，例：最省錢・每日可搭、免轉乘直達、免預約備案）"
+          },
+          "scope_label": {
+            "type": "string",
+            "description": "對應 gotchas[].applies_to 的方案標籤（選填；相符的注意事項將收納於本方案卡片內的可展開區塊）"
+          },
           "departure_point": { "type": "string" },
           "price_range_jpy": { "type": ["string", "null"] },
           "includes_lift_pass": { "type": ["boolean", "null"] },
           "includes_rental": { "type": ["boolean", "null"] },
           "availability_note": { "type": "string" },
+          "schedule_summary": {
+            "type": "string",
+            "description": "詳細去回程參考時刻（選填；收納於卡片底部的「詳細時程與注意事項」展開區塊，避免卡片主體過長）"
+          },
           "url": {
             "type": "string",
             "description": "實際訂購／預約頁面網址（免預約路線留空）"
           },
           "timetable_url": {
             "type": "string",
-            "description": "巴士時刻表／路線說明頁網址（選填，與訂購網址分開）"
+            "description": "單一巴士時刻表／路線說明頁網址（選填，與訂購網址分開）"
+          },
+          "timetables": {
+            "type": "array",
+            "description": "多段式交通時刻表清單（選填，例如路線巴士時刻表＋雪場免費接駁時刻表；若有填寫則優先於 timetable_url 顯示）",
+            "items": {
+              "type": "object",
+              "required": ["label", "url"],
+              "properties": {
+                "label": { "type": "string" },
+                "url": { "type": "string" }
+              }
+            }
           },
           "is_pr": { "type": "boolean" }
         }
@@ -98,6 +135,10 @@
         "required": ["severity", "tag", "title", "detail", "source_url"],
         "properties": {
           "severity": { "type": "string", "enum": ["high", "medium", "low"] },
+          "applies_to": {
+            "type": "string",
+            "description": "此注意事項適用的交通方案或情境（選填，例：廣電路線巴士＋接駁、広交 Snow Liner、全方案共通）"
+          },
           "tag": { "type": "string" },
           "title": { "type": "string" },
           "detail": { "type": "string" },

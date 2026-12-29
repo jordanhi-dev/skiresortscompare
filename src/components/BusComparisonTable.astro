@@ -1,27 +1,21 @@
 ---
-import type { BusPackage } from '../types/resort';
+import type { BusPackage, GotchaItem } from '../types/resort';
 import ExternalLink from './ExternalLink.astro';
+import FormattedList from './FormattedList.astro';
+import ShuttleTrapCard from './ShuttleTrapCard.astro';
 
 interface Props {
   packages: BusPackage[];
+  gotchas?: GotchaItem[];
 }
 
-const { packages } = Astro.props;
+const { packages, gotchas = [] } = Astro.props;
 
 /** 將「¥11,600（含票）／¥8,000（純車）」拆成多行價格陣列，避免單行過長擠壓版面 */
 function splitPriceLines(price: string | null): string[] {
   if (!price || !price.trim()) return [];
   return price
     .split(/[／/]/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-/** 將以分號「；」串接的長備註拆成易掃描的條列點 */
-function splitNotes(note: string | null | undefined): string[] {
-  if (!note || !note.trim()) return [];
-  return note
-    .split(/[；;]/)
     .map((s) => s.trim())
     .filter(Boolean);
 }
@@ -37,85 +31,231 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
   <p class="empty-note">目前尚未收錄巴士套票或接駁資料。</p>
 ) : (
   <div class="plan-list" role="region" aria-label="巴士套票與接駁比較">
-    {packages.map((pkg) => {
+    <p class="lang-hint">
+      外部訂購與時刻表多為日文官方網站，建議搭配瀏覽器自動翻譯；去回班次與操作提醒已收整於各卡片底部，點選即可展開。
+    </p>
+    {packages.map((pkg, idx) => {
       const hasBooking = Boolean(pkg.url?.trim());
-      const hasTimetable = Boolean(pkg.timetable_url?.trim());
+      const timetableLinks =
+        pkg.timetables && pkg.timetables.length > 0
+          ? pkg.timetables.filter((item) => Boolean(item.url?.trim()))
+          : pkg.timetable_url?.trim()
+            ? [{ label: '時刻表', url: pkg.timetable_url.trim() }]
+            : [];
+      const hasTimetable = timetableLinks.length > 0;
       const priceLines = splitPriceLines(pkg.price_range_jpy);
-      const noteItems = splitNotes(pkg.availability_note);
       const liftPill = renderIncludePill(pkg.includes_lift_pass, '雪票');
       const rentalPill = renderIncludePill(pkg.includes_rental, '租借');
 
+      const hasSchedule = Boolean(pkg.schedule_summary?.trim());
+      const attachedGotchas = pkg.scope_label
+        ? gotchas.filter((g) => g.applies_to === pkg.scope_label)
+        : [];
+      const highCount = attachedGotchas.filter((g) => g.severity === 'high').length;
+      const hasDrawer = hasSchedule || attachedGotchas.length > 0;
+      const panelId = `plan-details-${idx}`;
+
+      const drawerTitle =
+        hasSchedule && attachedGotchas.length > 0
+          ? `詳細時程與注意事項（${attachedGotchas.length} 則）`
+          : hasSchedule
+            ? '詳細去回程時程'
+            : `本方案注意事項（${attachedGotchas.length} 則）`;
+
       return (
-        <article class="plan-card">
-          <div class="plan-card__body">
-            <div class="plan-card__head">
-              <h3 class="plan-card__title">{pkg.provider}</h3>
-              <div class="plan-card__pills">
-                <span class={liftPill.cls}>{liftPill.text}</span>
-                <span class={rentalPill.cls}>{rentalPill.text}</span>
+        <article class="plan-card" data-plan-card>
+          <div class="plan-card__top">
+            <div class="plan-card__body">
+              <div class="plan-card__head">
+                <div class="plan-card__pills">
+                  {pkg.badge && <span class="feature-pill">{pkg.badge}</span>}
+                  <span class={liftPill.cls}>{liftPill.text}</span>
+                  <span class={rentalPill.cls}>{rentalPill.text}</span>
+                </div>
+                <h3 class="plan-card__title">{pkg.provider}</h3>
               </div>
+
+              <div class="plan-card__route">
+                <span class="route-badge">路線</span>
+                <span class="route-text">{pkg.departure_point || '待核對'}</span>
+              </div>
+
+              {pkg.availability_note?.trim() && (
+                <FormattedList text={pkg.availability_note} />
+              )}
             </div>
 
-            <div class="plan-card__route">
-              <span class="route-badge">出發地</span>
-              <span class="route-text">{pkg.departure_point || '待核對'}</span>
-            </div>
+            <aside class="plan-card__aside">
+              <div class="price-box">
+                <span class="price-box__label">參考價（JPY）</span>
+                {priceLines.length === 0 ? (
+                  <span class="tbd-chip">待核對</span>
+                ) : (
+                  <div class="price-lines">
+                    {priceLines.map((line, i) => (
+                      <div class={i === 0 ? 'price-main' : 'price-sub'}>
+                        {line}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-            {noteItems.length > 0 && (
-              <ul class="plan-card__notes">
-                {noteItems.map((line) => (
-                  <li>{line}</li>
+              <div class="plan-card__actions">
+                {hasBooking && (
+                  <ExternalLink
+                    label="官網訂購"
+                    url={pkg.url}
+                    isPr={pkg.is_pr}
+                  />
+                )}
+                {timetableLinks.map((tt) => (
+                  <ExternalLink
+                    label={tt.label}
+                    url={tt.url}
+                    isPr={false}
+                    variant="secondary"
+                  />
                 ))}
-              </ul>
-            )}
+                {!hasBooking && !hasTimetable && (
+                  <ExternalLink
+                    label="待補連結"
+                    url=""
+                    isPr={pkg.is_pr}
+                  />
+                )}
+              </div>
+            </aside>
           </div>
 
-          <aside class="plan-card__aside">
-            <div class="price-box">
-              <span class="price-box__label">參考價（JPY）</span>
-              {priceLines.length === 0 ? (
-                <span class="tbd-chip">待核對</span>
-              ) : (
-                <div class="price-lines">
-                  {priceLines.map((line, i) => (
-                    <div class={i === 0 ? 'price-main' : 'price-sub'}>
-                      {line}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+          {hasDrawer && (
+            <div class="plan-gotchas" data-plan-gotchas>
+              <button
+                type="button"
+                class="plan-gotchas__toggle"
+                data-gotcha-toggle
+                aria-expanded="false"
+                aria-controls={panelId}
+              >
+                <span class="plan-gotchas__summary">
+                  <span class="plan-gotchas__icon" aria-hidden="true">
+                    {hasSchedule ? '🕒' : highCount > 0 ? '⚠️' : '📌'}
+                  </span>
+                  <span class="plan-gotchas__heading">{drawerTitle}</span>
+                  {highCount > 0 && (
+                    <span class="plan-gotchas__high-pill">
+                      含 {highCount} 則重要提醒
+                    </span>
+                  )}
+                </span>
+                <span class="plan-gotchas__toggle-right">
+                  <span data-gotcha-label>展開查看</span>
+                  <svg
+                    class="plan-gotchas__chevron"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 6L8 10L12 6"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
 
-            <div class="plan-card__actions">
-              {hasBooking && (
-                <ExternalLink
-                  label="方案與預約"
-                  url={pkg.url}
-                  isPr={pkg.is_pr}
-                />
-              )}
-              {hasTimetable && (
-                <ExternalLink
-                  label="時刻表"
-                  url={pkg.timetable_url ?? ''}
-                  isPr={false}
-                  variant="secondary"
-                />
-              )}
-              {!hasBooking && !hasTimetable && (
-                <ExternalLink
-                  label="待補連結"
-                  url=""
-                  isPr={pkg.is_pr}
-                />
-              )}
+              <div
+                id={panelId}
+                class="plan-gotchas__panel"
+                data-gotcha-panel
+                hidden
+              >
+                {hasSchedule && (
+                  <div class="schedule-box">
+                    <div class="schedule-box__title">去回程參考時程</div>
+                    <FormattedList text={pkg.schedule_summary} compact={true} />
+                  </div>
+                )}
+
+                {attachedGotchas.length > 0 && (
+                  <div class="plan-gotchas__section">
+                    {hasSchedule && (
+                      <div class="plan-gotchas__subhead">本方案注意事項</div>
+                    )}
+                    <div class="plan-gotchas__list">
+                      {attachedGotchas.map((item) => (
+                        <ShuttleTrapCard gotcha={item} compact={true} />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div class="plan-gotchas__footer">
+                  <button
+                    type="button"
+                    class="plan-gotchas__close"
+                    data-gotcha-close
+                  >
+                    收合 ▴
+                  </button>
+                </div>
+              </div>
             </div>
-          </aside>
+          )}
         </article>
       );
     })}
   </div>
 )}
+
+<script>
+  const drawers = Array.from(document.querySelectorAll<HTMLElement>('[data-plan-gotchas]'));
+
+  drawers.forEach((drawer) => {
+    const toggleBtn = drawer.querySelector<HTMLButtonElement>('[data-gotcha-toggle]');
+    const closeBtn = drawer.querySelector<HTMLButtonElement>('[data-gotcha-close]');
+    const panel = drawer.querySelector<HTMLElement>('[data-gotcha-panel]');
+    const labelEl = drawer.querySelector<HTMLElement>('[data-gotcha-label]');
+
+    if (!toggleBtn || !panel) return;
+
+    function setOpen(open: boolean, scrollToToggle = false) {
+      drawer.classList.toggle('is-open', open);
+      toggleBtn!.setAttribute('aria-expanded', String(open));
+      panel!.hidden = !open;
+      if (labelEl) {
+        labelEl.textContent = open ? '收合' : '展開查看';
+      }
+      if (!open && scrollToToggle) {
+        const rect = toggleBtn!.getBoundingClientRect();
+        if (rect.top < 72) {
+          toggleBtn!.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen, false);
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      setOpen(false, true);
+    });
+
+    drawer.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false, false);
+        toggleBtn.focus();
+      }
+    });
+  });
+</script>
 
 <style>
   .empty-note {
@@ -131,7 +271,18 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
   .plan-list {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.95rem;
+  }
+
+  .lang-hint {
+    margin: 0;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
   }
 
   .plan-card {
@@ -140,8 +291,8 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
@@ -150,23 +301,28 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
     box-shadow: var(--shadow-md);
   }
 
+  .plan-card__top {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
   @media (min-width: 680px) {
-    .plan-card {
-      grid-template-columns: 1fr 215px;
+    .plan-card__top {
+      grid-template-columns: 1fr 228px;
     }
   }
 
   .plan-card__body {
-    padding: 1.15rem 1.25rem;
+    padding: 1.1rem 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
   .plan-card__head {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .plan-card__title {
@@ -181,6 +337,18 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
+  }
+
+  .feature-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    white-space: nowrap;
+    background-color: var(--accent);
+    color: #ffffff;
   }
 
   .inc-pill {
@@ -215,11 +383,11 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
     display: flex;
     align-items: baseline;
     gap: 0.55rem;
-    padding: 0.55rem 0.75rem;
+    padding: 0.52rem 0.75rem;
     border-radius: var(--radius-sm);
     background-color: var(--bg-page);
     border: 1px solid var(--border-light);
-    font-size: 0.88rem;
+    font-size: 0.87rem;
   }
 
   .route-badge {
@@ -236,17 +404,6 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
     color: var(--text-primary);
     font-weight: 600;
     line-height: 1.45;
-  }
-
-  .plan-card__notes {
-    margin: 0;
-    padding-left: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
   }
 
   .plan-card__aside {
@@ -331,5 +488,149 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
     .plan-card__actions :global(.ext-btn) {
       width: 100%;
     }
+  }
+
+  /* Collapsible Per-Plan Schedule & Gotchas Drawer */
+  .plan-gotchas {
+    border-top: 1px solid var(--border-light);
+    background-color: #f8fafc;
+  }
+
+  .plan-gotchas__toggle {
+    width: 100%;
+    padding: 0.72rem 1.2rem;
+    border: none;
+    background-color: transparent;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.14s ease;
+  }
+
+  .plan-gotchas__toggle:hover {
+    background-color: #eef5fc;
+  }
+
+  .plan-gotchas.is-open .plan-gotchas__toggle {
+    background-color: #eef5fc;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .plan-gotchas__summary {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .plan-gotchas__icon {
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  .plan-gotchas__heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .plan-gotchas__high-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--red-bg);
+    color: var(--red-text);
+  }
+
+  .plan-gotchas__toggle-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .plan-gotchas__chevron {
+    transition: transform 0.18s ease;
+  }
+
+  .plan-gotchas.is-open .plan-gotchas__chevron {
+    transform: rotate(180deg);
+  }
+
+  .plan-gotchas__panel {
+    padding: 0.95rem 1.2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .schedule-box {
+    background-color: #ffffff;
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .schedule-box__title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .plan-gotchas__section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .plan-gotchas__subhead {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    padding-left: 0.1rem;
+  }
+
+  .plan-gotchas__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .plan-gotchas__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.15rem;
+  }
+
+  .plan-gotchas__close {
+    padding: 0.38rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: #ffffff;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .plan-gotchas__close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
   }
 </style>

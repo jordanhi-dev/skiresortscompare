@@ -3,10 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import VerificationBadge from '../../components/VerificationBadge.astro';
 import ExternalLink from '../../components/ExternalLink.astro';
 import BusComparisonTable from '../../components/BusComparisonTable.astro';
+import FormattedList from '../../components/FormattedList.astro';
 import ShuttleTrapCard from '../../components/ShuttleTrapCard.astro';
 import NotifyForm from '../../components/NotifyForm.astro';
 import {
-  ACCESS_TYPE_LABELS,
   CATEGORY_LABELS,
   getAllResorts,
   getDepartureLabel,
@@ -37,6 +37,25 @@ const firstPrice = resort.bus_packages
   .map((p) => p.price_range_jpy)
   .find((p): p is string => Boolean(p && p.trim()));
 const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核對';
+const budgetItems = resort.budget_summary ?? [];
+
+const sameRegionResorts = allResorts.filter(
+  (r) => r.slug !== resort.slug && getRegionGroup(r) === currentRegionGroup
+);
+const otherRegionResorts = allResorts.filter(
+  (r) => r.slug !== resort.slug && getRegionGroup(r) !== currentRegionGroup
+);
+
+// Separate per-plan gotchas (embedded inside bus cards) from shared/unassigned gotchas
+const attachedScopes = new Set(
+  resort.bus_packages
+    .map((p) => p.scope_label?.trim())
+    .filter((s): s is string => Boolean(s))
+);
+const sharedGotchas = resort.gotchas.filter(
+  (g) => !g.applies_to || !attachedScopes.has(g.applies_to)
+);
+const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
 ---
 
 <BaseLayout
@@ -46,7 +65,7 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
   <nav class="breadcrumb" aria-label="麵包屑">
     <a href="/">雪場交通</a>
     <span class="crumb-sep" aria-hidden="true">/</span>
-    <span>{currentRegionGroup}</span>
+    <a href={`/?region=${encodeURIComponent(currentRegionGroup)}`}>{currentRegionGroup}</a>
     <span class="crumb-sep" aria-hidden="true">/</span>
     <span class="crumb-current">{resortName}</span>
   </nav>
@@ -97,7 +116,7 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
           交通比較 <span>{resort.bus_packages.length}</span>
         </button>
         <button type="button" class="tab-btn" data-tab="gotchas" role="tab" aria-selected="false">
-          注意事項 <span>{resort.gotchas.length}</span>
+          {hasAttachedGotchas ? '共通提醒' : '注意事項'} <span>{sharedGotchas.length}</span>
         </button>
         <button type="button" class="tab-btn" data-tab="deals" role="tab" aria-selected="false">
           雪票優惠 <span>{resort.ticket_deals.length}</span>
@@ -109,19 +128,28 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
           <h2 id="bus-heading">巴士套票與接駁比較</h2>
           <span class="section-meta">{resort.bus_packages.length} 筆</span>
         </div>
-        <BusComparisonTable packages={resort.bus_packages} />
+        <BusComparisonTable
+          packages={resort.bus_packages}
+          gotchas={resort.gotchas}
+        />
       </section>
 
       <section class="panel-section" data-panel="gotchas" aria-labelledby="gotchas-heading">
         <div class="section-header">
-          <h2 id="gotchas-heading">接駁與行前注意事項</h2>
-          <span class="section-meta">{resort.gotchas.length} 則</span>
+          <h2 id="gotchas-heading">
+            {hasAttachedGotchas ? '共通注意事項' : '接駁與行前注意事項'}
+          </h2>
+          <span class="section-meta">{sharedGotchas.length} 則</span>
         </div>
-        {resort.gotchas.length === 0 ? (
-          <p class="empty-inline">目前尚未收錄接駁注意事項。</p>
+        {sharedGotchas.length === 0 ? (
+          <p class="empty-inline">
+            {hasAttachedGotchas
+              ? '各項方案專屬注意事項已整合於上方交通卡片內，點擊卡片下方即可展開查看。'
+              : '目前尚未收錄接駁注意事項。'}
+          </p>
         ) : (
           <div class="stack-list">
-            {resort.gotchas.map((item) => (
+            {sharedGotchas.map((item) => (
               <ShuttleTrapCard gotcha={item} />
             ))}
           </div>
@@ -130,7 +158,7 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
 
       <section class="panel-section" data-panel="deals" aria-labelledby="deals-heading">
         <div class="section-header">
-          <h2 id="deals-heading">雪票與套票優惠組合</h2>
+          <h2 id="deals-heading">雪票優惠比較</h2>
           <span class="section-meta">{resort.ticket_deals.length} 筆</span>
         </div>
         {resort.ticket_deals.length === 0 ? (
@@ -139,14 +167,16 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
           <div class="deal-grid">
             {resort.ticket_deals.map((deal) => (
               <article class="deal-card">
-                <div class="deal-card__head">
-                  <span class="tag tag--accent">{deal.platform || '官方／合作通路'}</span>
+                <div class="deal-card__main">
+                  <div class="deal-card__head">
+                    <span class="tag tag--accent">{deal.platform || '官方／合作通路'}</span>
+                  </div>
+                  <h3 class="deal-card__title">{deal.title}</h3>
+                  <FormattedList text={deal.condition} fallback="待核對" />
                 </div>
-                <h3 class="deal-card__title">{deal.title}</h3>
-                <p class="deal-card__cond">{deal.condition || '待核對'}</p>
                 <div class="deal-card__action">
                   <ExternalLink
-                    label={deal.url ? '前往購票／詳情' : '待補連結'}
+                    label={deal.url ? '官網訂購／詳情' : '待補連結'}
                     url={deal.url}
                     isPr={deal.is_pr}
                   />
@@ -159,27 +189,37 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
     </div>
 
     <!-- Right Sticky Sidebar -->
-    <aside class="detail-sidebar" aria-label="雪場速覽與快速切換">
+    <aside class="detail-sidebar" aria-label="花費試算與快速切換">
       <section class="side-card">
-        <h2 class="side-card__title">快速資訊</h2>
-        <dl class="fact-list">
-          <div>
-            <dt>交通參考價</dt>
-            <dd class="fact-price">{quickPrice}</dd>
+        <h2 class="side-card__title">
+          {budgetItems.length > 0 ? '一日總花費參考（交通＋雪票）' : '交通速覽'}
+        </h2>
+        {budgetItems.length > 0 ? (
+          <div class="budget-list">
+            {budgetItems.map((item, idx) => (
+              <div class={`budget-item ${idx === 0 ? 'budget-item--best' : ''}`}>
+                <div class="budget-item__top">
+                  <span class="budget-item__label">{item.label}</span>
+                  <strong class="budget-item__total">{item.total_jpy}</strong>
+                </div>
+                <div class="budget-item__desc">
+                  <FormattedList text={item.breakdown} alwaysList={false} compact={true} />
+                </div>
+              </div>
+            ))}
           </div>
-          <div>
-            <dt>主要出發地</dt>
-            <dd>{resort.departure_hubs.map(getDepartureLabel).join('、')}</dd>
-          </div>
-          <div>
-            <dt>交通方式</dt>
-            <dd class="fact-tags">
-              {resort.access_type.map((at) => (
-                <span class="tag">{ACCESS_TYPE_LABELS[at]}</span>
-              ))}
-            </dd>
-          </div>
-        </dl>
+        ) : (
+          <dl class="fact-list">
+            <div>
+              <dt>交通參考價</dt>
+              <dd class="fact-price">{quickPrice}</dd>
+            </div>
+            <div>
+              <dt>主要出發地</dt>
+              <dd>{resort.departure_hubs.map(getDepartureLabel).join('、')}</dd>
+            </div>
+          </dl>
+        )}
         <div class="side-card__cta">
           <ExternalLink
             label={resort.official_url ? '前往官方交通頁' : '官方網站（待補）'}
@@ -190,25 +230,42 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
         </div>
       </section>
 
-      <nav class="side-card" aria-label="快速切換其他雪場">
-        <h2 class="side-card__title">切換雪場</h2>
-        <ul class="resort-switcher">
-          {allResorts.map((r) => {
-            const isCurrent = r.slug === resort.slug;
-            return (
-              <li>
-                <a
-                  href={`/resorts/${r.slug}/`}
-                  class={`switcher-link ${isCurrent ? 'switcher-link--active' : ''}`}
-                  aria-current={isCurrent ? 'page' : undefined}
-                >
-                  <span class="switcher-name">{t(r.name)}</span>
-                  <span class="switcher-region">{getRegionGroup(r)}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+      <nav class="side-card" aria-label="雪場推薦">
+        <h2 class="side-card__title">雪場推薦</h2>
+
+        {sameRegionResorts.length > 0 && (
+          <div class="rec-group">
+            <div class="rec-group__label">同區優先（{currentRegionGroup}）</div>
+            <ul class="resort-switcher">
+              {sameRegionResorts.map((r) => (
+                <li>
+                  <a href={`/resorts/${r.slug}/`} class="switcher-link switcher-link--same">
+                    <span class="switcher-name">{t(r.name)}</span>
+                    <span class="switcher-region switcher-region--same">{getRegionGroup(r)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {otherRegionResorts.length > 0 && (
+          <div class="rec-group">
+            {sameRegionResorts.length > 0 && (
+              <div class="rec-group__label">其他地區</div>
+            )}
+            <ul class="resort-switcher">
+              {otherRegionResorts.map((r) => (
+                <li>
+                  <a href={`/resorts/${r.slug}/`} class="switcher-link">
+                    <span class="switcher-name">{t(r.name)}</span>
+                    <span class="switcher-region">{getRegionGroup(r)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </nav>
 
       <NotifyForm resortSlug={resort.slug} resortName={resortName} compact={true} />
@@ -394,15 +451,9 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
   }
 
   .deal-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 0.9rem;
-  }
-
-  @media (min-width: 640px) {
-    .deal-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
   }
 
   .deal-card {
@@ -410,30 +461,69 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
-    padding: 1.05rem 1.1rem;
+    padding: 1.15rem 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.85rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .deal-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  @media (min-width: 640px) {
+    .deal-card {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+  }
+
+  .deal-card__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+    flex: 1;
   }
 
   .deal-card__title {
     margin: 0;
-    font-size: 0.96rem;
+    font-size: 1.02rem;
     font-weight: 800;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--text-primary);
+  }
+
+  .deal-card__list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.36rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
   }
 
   .deal-card__cond {
     margin: 0;
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     color: var(--text-secondary);
-    line-height: 1.58;
+    line-height: 1.65;
   }
 
   .deal-card__action {
-    margin-top: auto;
-    padding-top: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 640px) {
+    .deal-card__action {
+      align-self: center;
+    }
   }
 
   .empty-inline {
@@ -468,8 +558,68 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
     margin: 0 0 0.75rem;
     font-size: 0.86rem;
     font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .budget-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .budget-item {
+    padding: 0.68rem 0.78rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .budget-item--best {
+    background-color: #f0f9ff;
+    border-color: var(--accent-border);
+  }
+
+  .budget-item__top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+  }
+
+  .budget-item__label {
+    font-size: 0.74rem;
+    font-weight: 800;
     color: var(--text-muted);
-    letter-spacing: 0.02em;
+  }
+
+  .budget-item--best .budget-item__label {
+    color: var(--accent);
+  }
+
+  .budget-item__total {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+
+  .budget-item__desc {
+    margin: 0;
+  }
+
+  .budget-item__desc :global(.fmt-list),
+  .budget-item__desc :global(.fmt-p) {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    gap: 0.22rem;
+  }
+
+  .budget-item__desc :global(.fmt-list) {
+    padding-left: 1rem;
   }
 
   .fact-list {
@@ -518,7 +668,21 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
     width: 100%;
   }
 
-  /* Resort Quick Switcher */
+  /* Resort Recommendations */
+  .rec-group + .rec-group {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .rec-group__label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+    padding: 0 0.25rem;
+  }
+
   .resort-switcher {
     list-style: none;
     margin: 0;
@@ -546,10 +710,15 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
     color: var(--text-primary);
   }
 
-  .switcher-link--active {
+  .switcher-link--same {
+    background-color: #f8fbfe;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .switcher-link--same:hover {
     background-color: var(--accent-soft);
     color: var(--accent);
-    font-weight: 700;
   }
 
   .switcher-name {
@@ -564,7 +733,8 @@ const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核�
     color: var(--text-muted);
   }
 
-  .switcher-link--active .switcher-region {
+  .switcher-region--same {
     color: var(--accent);
+    font-weight: 700;
   }
 </style>

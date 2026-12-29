@@ -1,6 +1,7 @@
 ---
 const currentPath = Astro.url.pathname;
 const isResortsActive = currentPath === '/' || currentPath.startsWith('/resorts');
+const isCitiesActive = currentPath.startsWith('/cities');
 ---
 
 <header class="site-header">
@@ -18,9 +19,13 @@ const isResortsActive = currentPath === '/' || currentPath.startsWith('/resorts'
       >
         雪場交通
       </a>
-      <span class="nav-tab nav-tab--soon" title="之後擴充：以住宿城市（廣島、郡山、東京、札幌等）反查搭車可去哪些雪場">
-        城市出發<small>Soon</small>
-      </span>
+      <a
+        href="/cities/"
+        class={`nav-tab ${isCitiesActive ? 'nav-tab--active' : ''}`}
+        aria-current={isCitiesActive ? 'page' : undefined}
+      >
+        城市出發
+      </a>
       <span class="nav-tab nav-tab--soon" title="之後擴充：中文／日文滑雪教練索引">
         找教練<small>Soon</small>
       </span>

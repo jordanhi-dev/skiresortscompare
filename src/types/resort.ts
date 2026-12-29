@@ -15,20 +15,30 @@ export type AccessType =
 
 export type GotchaSeverity = 'high' | 'medium' | 'low';
 
+export interface TimetableLink {
+  label: string;
+  url: string;
+}
+
 export interface BusPackage {
   provider: string;
+  badge?: string;
+  scope_label?: string;
   departure_point: string;
   price_range_jpy: string | null;
   includes_lift_pass: boolean | null;
   includes_rental: boolean | null;
   availability_note: string;
+  schedule_summary?: string;
   url: string;
   timetable_url?: string;
+  timetables?: TimetableLink[];
   is_pr: boolean;
 }
 
 export interface GotchaItem {
   severity: GotchaSeverity;
+  applies_to?: string;
   tag: string;
   title: string;
   detail: string;
@@ -41,6 +51,12 @@ export interface TicketDeal {
   condition: string;
   url: string;
   is_pr: boolean;
+}
+
+export interface BudgetOption {
+  label: string;
+  total_jpy: string;
+  breakdown: string;
 }
 
 export interface PatrolUrl {
@@ -59,6 +75,7 @@ export interface ResortData {
   departure_hubs: string[];
   last_verified: string | null;
   official_url: string;
+  budget_summary?: BudgetOption[];
   bus_packages: BusPackage[];
   gotchas: GotchaItem[];
   ticket_deals: TicketDeal[];

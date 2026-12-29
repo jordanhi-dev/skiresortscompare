@@ -1,6 +1,6 @@
 {
   "slug": "nekoma-mountain",
-  "status": "verified",
+  "status": "ai_draft",
   "category": "shuttle_tips",
   "region": {
     "zh-TW": "福島・磐梯町／北鹽原村",
@@ -10,18 +10,37 @@
     "zh-TW": "星野渡假村 貓魔滑雪場（Nekoma Mountain）",
     "ja": "星野リゾート ネコマ マウンテン"
   },
-  "access_type": ["shuttle_from_station"],
-  "departure_hubs": ["koriyama_station"],
-  "last_verified": "2026-12-29",
+  "access_type": [
+    "shuttle_from_station"
+  ],
+  "departure_hubs": [
+    "koriyama_station"
+  ],
+  "last_verified": null,
   "official_url": "https://www.nekoma.co.jp/access/",
+  "budget_summary": [
+    {
+      "label": "最省錢組合（郡山直達巴士＋樂天折價券）",
+      "total_jpy": "約 ¥8,500／人",
+      "breakdown": "會津巴士來回 ¥3,600 ＋ 樂天滿 ¥8,000 折 ¥2,000（買 2 張平均約 ¥4,900／張）；現場另付 IC 押金 ¥500"
+    },
+    {
+      "label": "單張預售組合（郡山直達巴士＋官網／スマリフ）",
+      "total_jpy": "¥9,500／人",
+      "breakdown": "會津巴士來回 ¥3,600 ＋ 官網／アソビュー／スマリフ預售 ¥5,900（窗口原價 ¥6,500）"
+    }
+  ],
   "bus_packages": [
     {
       "provider": "會津巴士（Aizu Bus）郡山 ⇔ ネコマ マウンテン南エリア",
-      "departure_point": "JR 郡山站前",
-      "price_range_jpy": "¥1,800（單程）",
+      "badge": "新幹線郡山站直達",
+      "scope_label": "會津巴士郡山直達線",
+      "departure_point": "JR 郡山站前 → 直達貓魔南區・磐梯山溫泉飯店（約 70 分鐘，免轉乘）",
+      "price_range_jpy": "¥1,800（單程）／¥3,600（來回）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "車程約 70 分鐘、採線上預付（取消須電洽 024-536-6131，受理 09:00–17:30）。特定日（例 2/20–2/23）班表：去程 08:00（特定日）、08:45、09:15、15:25；回程 11:00、13:15、14:10（特定日）、15:30、17:30。",
+      "availability_note": "最大優點：東北新幹線郡山站 70 分鐘直達雪場南區，不必轉磐越西線；訂票限制：採線上預付制，搜尋站名須輸入半形片假名；取消規定：無法線上退票，僅能電洽 024-536-6131（09:00–17:30）",
+      "schedule_summary": "去程參考（JR 郡山站前發，含特定日班次如 2/20–2/23）：\n08:00（特定日）／08:45／09:15／15:25；回程參考（南エリア發）：\n11:00／13:15／14:10（特定日）／15:30／17:30；停靠站點：南エリア、磐梯山溫泉飯店、BunkLodge NEKOMA（限 1/12–3/7 營業日）",
       "url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus",
       "timetable_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus#KORIYAMA",
       "is_pr": false
@@ -30,38 +49,55 @@
   "gotchas": [
     {
       "severity": "high",
+      "applies_to": "會津巴士郡山直達線",
       "tag": "搜尋字串限制",
       "title": "在「発車オ〜ライネット（j-bus.co.jp）」訂票須輸入半形片假名",
-      "detail": "搜尋站名時必須輸入半形片假名「ﾈｺﾏﾏｳﾝﾃﾝ南エリア」，若輸入全形片假名容易查無站點。另請注意：線上預付後若要取消，無法在網路退票，僅能撥打電話（024-536-6131，受理 09:00–17:30）辦理。",
+      "detail": "搜尋站名時必須輸入半形片假名「ﾈｺﾏﾏｳﾝﾃﾝ南エリア」，輸入全形片假名會查無站點；線上預付後無法網路退票，取消僅能電洽 024-536-6131（受理 09:00–17:30）",
+      "source_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "會津巴士郡山直達線",
+      "tag": "南北區與住宿動線",
+      "title": "確認停留區域（北エリア vs 南エリア）與下車站點",
+      "detail": "郡山站直達巴士僅停靠南エリア、磐梯山溫泉飯店與 BunkLodge NEKOMA（限 1/12–3/7 營業日）；訂房若選在裏磐梯（北區）須另確認接駁動線",
       "source_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus"
     },
     {
       "severity": "high",
+      "applies_to": "全方案共通",
       "tag": "纜車與夜滑時間",
-      "title": "纜車 15:30 關閉，夜滑僅限特定週六（2/21 日與 2/23 祝無夜滑）",
-      "detail": "2026–27 雪季一般纜車營業時間為 08:30–15:30；夜滑（16:30–20:00）僅於特定週六開放，週日與國定假日（如 2/21、2/23）並無夜滑，請依實際收場時間安排回程巴士班次。",
+      "title": "一般纜車 15:30 關閉，夜滑僅限特定週六（2/21 日與 2/23 祝無夜滑）",
+      "detail": "2026–27 雪季一般纜車營業時間為 08:30–15:30；夜滑（16:30–20:00）僅於特定週六開放，週日與國定假日（如 2/21、2/23）無夜滑；請依實際收場時間預訂回程巴士（15:30 或 17:30）",
       "source_url": "https://www.nekoma.co.jp/feature/nightski/"
-    },
-    {
-      "severity": "medium",
-      "tag": "南北區與住宿動線",
-      "title": "確認停留區域（北エリア vs 南エリア）與下車站點",
-      "detail": "郡山站直達巴士停靠南エリア、磐梯山溫泉飯店與 BunkLodge NEKOMA（限 1/12–3/7 營業日）；訂房前請確認住宿點是否位於直達巴士停靠站。",
-      "source_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus"
     }
   ],
   "ticket_deals": [
     {
-      "title": "リフト 1 日券（樂天體驗滿 ¥8,000 折 ¥2,000：2 張合計 ¥9,800，約 ¥4,900／張）",
-      "platform": "Rakuten Travel Experiences（樂天體驗）",
-      "condition": "比價基準：窗口 ¥6,500／官網與 アソビュー ¥5,900／樂天折價券後 ¥4,900（效期至 2027/3/31）。折價券分波限量：第 1 波 2026/12/15 10:00–2027/2/1 09:59（4,000 名額），第 2 波 2027/2/1 10:00 起。",
-      "url": "",
+      "title": "樂天旅遊體驗 1 日券（領滿額 ¥2,000 折價券：2 張合計約 ¥9,800，約 ¥4,900／張）",
+      "platform": "樂天旅遊體驗（Rakuten Travel Experiences）",
+      "condition": "比價基準：窗口 ¥6,500／官網與預售 ¥5,900／套券後約 ¥4,900（效期至 2027/3/31）；折價券分波限量：第 1 波 2026/12/15 10:00–2027/2/1 09:59（4,000 名額），第 2 波 2027/2/1 10:00 起；須先領券並於結帳步驟手動勾選套用",
+      "url": "https://experiences.travel.rakuten.co.jp/experiences/63432",
       "is_pr": true
     },
     {
-      "title": "官網／アソビュー 線上預售 1 日券（¥5,900）",
-      "platform": "官方網站 WEB SHOP／アソビュー",
-      "condition": "較現場窗口原價（¥6,500）省 ¥600（另需 IC 卡押金 ¥500，退卡退還），適合未搶到樂天折價券或僅買單張時使用。",
+      "title": "電子早鳥 1 日券 ¥5,900（省 ¥600／含租借套組 ¥10,900）",
+      "platform": "SURF&SNOW（スマリフ）",
+      "condition": "大人 1 日券 ¥6,500 → ¥5,900（9% OFF），中高生 ¥4,200、小學生 ¥2,700；另有 1 日券＋雪具租借 ¥12,000 → ¥10,900；免運電子票售至 2027/3/31",
+      "url": "https://surfsnow.jp/guide/htm/r0275tk.htm",
+      "is_pr": false
+    },
+    {
+      "title": "アソビュー！WEB 預售電子 1 日券 ¥5,900（自動發券機 QR 取票）",
+      "platform": "アソビュー！（asoview!）",
+      "condition": "較窗口原價 ¥6,500 省 ¥600；現場掃 QR Code 於自動發券機直接領卡（另付 IC 卡押金 ¥500，退卡退還）",
+      "url": "https://www.asoview.com/channel/tickets/pTBE36Vrvg/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】官網 WEB 預售 ¥5,900／現場窗口 1 日券 ¥6,500",
+      "platform": "貓魔官網 WEB SHOP",
+      "condition": "現場窗口原價 ¥6,500，官網線上預購即省 ¥600；所有票種另付 IC 卡押金 ¥500（歸還退還）",
       "url": "https://www.nekoma.co.jp/price/",
       "is_pr": false
     }
@@ -80,6 +116,11 @@
     {
       "label": "貓魔官方夜滑營業專頁",
       "url": "https://www.nekoma.co.jp/feature/nightski/",
+      "check_type": "diff"
+    },
+    {
+      "label": "樂天旅遊體驗 貓魔 1 日券頁",
+      "url": "https://experiences.travel.rakuten.co.jp/experiences/63432",
       "check_type": "diff"
     }
   ]

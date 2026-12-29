@@ -6,58 +6,52 @@ interface Props {
 }
 
 const { resortSlug, resortName, compact = false } = Astro.props;
+
+/**
+ * 表單串接預留：將下方 FORM_ACTION 改為 Formspree / Tally / Cloudflare Worker 端點即可啟用。
+ * 尚未接入端點前，不顯示假輸入框，避免訪客填完才看到「敬請期待」。
+ */
+const FORM_ACTION = '';
+const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
 ---
 
 <section class={`notify-box ${compact ? 'notify-box--compact' : ''}`} aria-labelledby="notify-heading">
   <div class="notify-box__head">
     <h2 id="notify-heading">有空位／新優惠通知我</h2>
-    <span class="tag">準備中</span>
+    <span class={`tag ${isFormEnabled ? '' : 'tag--soon'}`}>
+      {isFormEnabled ? '即時通知' : '準備中'}
+    </span>
   </div>
-  <p class="notify-box__desc">
-    「{resortName}」有新班次或雪票優惠更新時通知我。
-  </p>
 
-  <!--
-    表單串接預留：之後將 action 改為 Formspree / Tally 端點，或串接 Cloudflare Worker。
-    例如：action="https://formspree.io/f/YOUR_FORM_ID"
-  -->
-  <form
-    class="notify-form"
-    method="post"
-    action="#placeholder"
-    data-notify-form
-    novalidate
-  >
-    <input type="hidden" name="resort_slug" value={resortSlug} />
+  {isFormEnabled ? (
+    <>
+      <p class="notify-box__desc">
+        「{resortName}」有新班次或雪票優惠更新時通知我。
+      </p>
 
-    <div class="notify-form__fields">
-      <label class="sr-only" for={`notify-email-${resortSlug}`}>Email</label>
-      <input
-        id={`notify-email-${resortSlug}`}
-        name="email"
-        type="email"
-        placeholder="輸入您的 Email"
-        autocomplete="email"
-        required
-      />
-      <button type="submit" class="notify-btn">登記通知</button>
-    </div>
+      <form class="notify-form" method="post" action={FORM_ACTION}>
+        <input type="hidden" name="resort_slug" value={resortSlug} />
 
-    <p class="notify-feedback" data-notify-feedback role="status" aria-live="polite"></p>
-  </form>
+        <div class="notify-form__fields">
+          <label class="sr-only" for={`notify-email-${resortSlug}`}>Email</label>
+          <input
+            id={`notify-email-${resortSlug}`}
+            name="email"
+            type="email"
+            placeholder="輸入您的 Email"
+            autocomplete="email"
+            required
+          />
+          <button type="submit" class="notify-btn">登記通知</button>
+        </div>
+      </form>
+    </>
+  ) : (
+    <p class="notify-box__desc notify-box__desc--solo">
+      「{resortName}」新班次與雪票優惠 Email 通知功能正在準備中，開放後即可登記，目前暫不需填寫 Email。
+    </p>
+  )}
 </section>
-
-<script>
-  document.querySelectorAll<HTMLFormElement>('[data-notify-form]').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const feedback = form.querySelector<HTMLElement>('[data-notify-feedback]');
-      if (feedback) {
-        feedback.textContent = '通知功能準備中，敬請期待（目前尚未開放登記）。';
-      }
-    });
-  });
-</script>
 
 <style>
   .notify-box {
@@ -83,11 +77,21 @@ const { resortSlug, resortName, compact = false } = Astro.props;
     color: var(--text-primary);
   }
 
+  .tag--soon {
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+    border: 1px solid var(--border-light);
+  }
+
   .notify-box__desc {
     margin: 0 0 0.75rem;
     font-size: 0.8rem;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.55;
+  }
+
+  .notify-box__desc--solo {
+    margin-bottom: 0;
   }
 
   .notify-form__fields {
@@ -130,13 +134,6 @@ const { resortSlug, resortName, compact = false } = Astro.props;
   .notify-btn:hover {
     background-color: var(--accent);
     border-color: var(--accent);
-  }
-
-  .notify-feedback {
-    margin: 0.5rem 0 0;
-    font-size: 0.78rem;
-    color: var(--amber-text);
-    font-weight: 600;
   }
 
   .sr-only {

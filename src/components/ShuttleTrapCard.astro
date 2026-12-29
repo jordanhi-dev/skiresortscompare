@@ -1,12 +1,14 @@
 ---
 import type { GotchaItem } from '../types/resort';
 import ExternalLink from './ExternalLink.astro';
+import FormattedList from './FormattedList.astro';
 
 interface Props {
   gotcha: GotchaItem;
+  compact?: boolean;
 }
 
-const { gotcha } = Astro.props;
+const { gotcha, compact = false } = Astro.props;
 
 const severityMeta = {
   high: { label: '重要提醒', icon: '⚠️' },
@@ -17,17 +19,20 @@ const severityMeta = {
 const meta = severityMeta[gotcha.severity];
 ---
 
-<article class={`gotcha-card gotcha-card--${gotcha.severity}`}>
+<article class={`gotcha-card gotcha-card--${gotcha.severity} ${compact ? 'gotcha-card--compact' : ''}`}>
   <div class="gotcha-card__meta">
     <span class={`sev-pill sev-pill--${gotcha.severity}`}>
       <span aria-hidden="true">{meta.icon}</span>
       {meta.label}
     </span>
+    {!compact && gotcha.applies_to && (
+      <span class="scope-pill">適用：{gotcha.applies_to}</span>
+    )}
     {gotcha.tag && <span class="tag">{gotcha.tag}</span>}
   </div>
 
   <h3 class="gotcha-card__title">{gotcha.title}</h3>
-  <p class="gotcha-card__detail">{gotcha.detail}</p>
+  <FormattedList text={gotcha.detail} alwaysList={false} compact={compact} />
 
   {gotcha.source_url && (
     <div class="gotcha-card__source">
@@ -67,6 +72,23 @@ const meta = severityMeta[gotcha.severity];
     border-left-color: var(--accent);
   }
 
+  .gotcha-card--compact {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    gap: 0.4rem;
+  }
+
+  .gotcha-card--compact .gotcha-card__title {
+    font-size: 0.94rem;
+  }
+
+  .gotcha-card--compact .gotcha-card__detail,
+  .gotcha-card--compact .gotcha-card__list {
+    font-size: 0.85rem;
+    line-height: 1.62;
+  }
+
   .gotcha-card__meta {
     display: flex;
     flex-wrap: wrap;
@@ -99,6 +121,18 @@ const meta = severityMeta[gotcha.severity];
     color: var(--accent);
   }
 
+  .scope-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background-color: #f1f5f9;
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+  }
+
   .gotcha-card__title {
     margin: 0;
     font-size: 1rem;
@@ -109,6 +143,17 @@ const meta = severityMeta[gotcha.severity];
 
   .gotcha-card__detail {
     margin: 0;
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .gotcha-card__list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.34rem;
     font-size: 0.89rem;
     color: var(--text-secondary);
     line-height: 1.65;

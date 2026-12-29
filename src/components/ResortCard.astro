@@ -4,6 +4,7 @@ import {
   CATEGORY_LABELS,
   getDepartureLabel,
   getRegionGroup,
+  getRegionTheme,
   t,
 } from '../lib/resorts';
 import VerificationBadge from './VerificationBadge.astro';
@@ -25,19 +26,13 @@ const primaryPrice = primaryBus?.price_range_jpy
   ? primaryBus.price_range_jpy.split(/[／/]/)[0].trim()
   : null;
 
-const regionTheme =
-  regionGroup === '福島'
-    ? 'fukushima'
-    : regionGroup === '長野'
-      ? 'nagano'
-      : 'chugoku';
+const regionTheme = getRegionTheme(regionGroup);
 ---
 
 <article
   class={`resort-card resort-card--${regionTheme}`}
   data-region={regionGroup}
-  data-departures={resort.departure_hubs.join(',')}
-  data-category={resort.category}
+  data-slug={resort.slug}
 >
   <div class="resort-card__accent" aria-hidden="true"></div>
 

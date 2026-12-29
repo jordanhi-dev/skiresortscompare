@@ -170,8 +170,23 @@ for (const file of jsonFiles) {
     checkDeepUrl(pkg.timetable_url, `${scope}.timetable_url`);
     trackUrl(pkg.url, `${scope}.url`);
     trackUrl(pkg.timetable_url, `${scope}.timetable_url`);
-    if (!pkg.url && !pkg.timetable_url) {
-      addWarning(scope, 'Both url and timetable_url are empty');
+
+    const timetables = Array.isArray(pkg.timetables) ? pkg.timetables : [];
+    timetables.forEach((tt, tIdx) => {
+      const ttScope = `${scope}.timetables[${tIdx}] (${tt.label})`;
+      checkDeepUrl(tt.url, ttScope);
+      trackUrl(tt.url, ttScope);
+      if (pkg.url && tt.url && pkg.url === tt.url) {
+        addWarning(
+          ttScope,
+          'url and timetable link are identical — check if there is a dedicated timetable page or anchor'
+        );
+      }
+    });
+
+    const hasAnyTimetable = Boolean(pkg.timetable_url) || timetables.some((tt) => Boolean(tt.url));
+    if (!pkg.url && !hasAnyTimetable) {
+      addWarning(scope, 'Both url and timetable links are empty');
     }
     if (pkg.url && pkg.timetable_url && pkg.url === pkg.timetable_url) {
       addWarning(
