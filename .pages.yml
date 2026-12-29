@@ -1,0 +1,233 @@
+# Pages CMS 設定檔（https://pagescms.org/）
+# 將此專案推上 GitHub 後，用 GitHub 帳號登入 https://app.pagescms.org/
+# 即可從任何電腦或手機瀏覽器視覺化審核、編輯雪場資料並自動 commit 觸發 Cloudflare Pages 重新部署。
+
+content:
+  - name: resorts
+    label: 雪場交通索引
+    type: collection
+    path: src/data/resorts
+    format: json
+    filename: "{fields.slug}.json"
+    exclude:
+      - schema.json
+    view:
+      fields:
+        - status
+        - last_verified
+        - category
+      primary: slug
+      sort:
+        - status
+        - last_verified
+        - slug
+    fields:
+      - name: slug
+        label: URL 代碼（英文小寫與連字號）
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+
+      - name: status
+        label: 審核狀態
+        type: select
+        required: true
+        default: ai_draft
+        options:
+          values:
+            - value: verified
+              label: 已核對（verified）
+            - value: ai_draft
+              label: AI 整理待核對（ai_draft）
+            - value: placeholder
+              label: 結構佔位待填（placeholder）
+
+      - name: last_verified
+        label: 最後人工確認日期（YYYY-MM-DD，未核對請留空）
+        type: date
+        options:
+          format: yyyy-MM-dd
+
+      - name: category
+        label: 主要分類
+        type: select
+        required: true
+        options:
+          values:
+            - value: bus_package
+              label: 巴士套票（bus_package）
+            - value: shuttle_tips
+              label: 接駁注意事項（shuttle_tips）
+
+      - name: name
+        label: 雪場名稱
+        type: object
+        fields:
+          - name: zh-TW
+            label: 繁體中文名稱
+            type: string
+            required: true
+          - name: ja
+            label: 日文名稱（預留擴充）
+            type: string
+
+      - name: region
+        label: 地區
+        type: object
+        fields:
+          - name: zh-TW
+            label: 繁體中文（格式：縣名・市町，例：廣島・廿日市市）
+            type: string
+            required: true
+          - name: ja
+            label: 日文（預留擴充）
+            type: string
+
+      - name: access_type
+        label: 無車交通型態
+        type: select
+        options:
+          multiple: true
+          values:
+            - value: bus_package
+              label: 巴士套票
+            - value: shuttle_from_station
+              label: 車站接駁
+            - value: route_bus
+              label: 路線巴士
+            - value: train_plus_shuttle
+              label: 鐵路＋接駁
+
+      - name: departure_hubs
+        label: 主要出發地
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - value: hiroshima_station
+              label: 廣島站
+            - value: hiroshima_bus_center
+              label: 廣島巴士中心
+            - value: koriyama_station
+              label: 郡山站
+            - value: aizuwakamatsu_station
+              label: 會津若松站
+            - value: inawashiro_station
+              label: 豬苗代站
+            - value: fukushima_station
+              label: 福島站
+            - value: tokyo_shinjuku
+              label: 東京／新宿
+
+      - name: official_url
+        label: 官方交通頁面網址
+        type: string
+
+      - name: bus_packages
+        label: 巴士套票／接駁比較表
+        type: object
+        list: true
+        fields:
+          - name: provider
+            label: 業者或接駁線名稱
+            type: string
+            required: true
+          - name: departure_point
+            label: 出發／上車地點
+            type: string
+          - name: price_range_jpy
+            label: 參考價（JPY，未確認請留空）
+            type: string
+          - name: includes_lift_pass
+            label: 是否含纜車雪票
+            type: boolean
+          - name: includes_rental
+            label: 是否含雪具租借
+            type: boolean
+          - name: availability_note
+            label: 預約規則／備註
+            type: text
+          - name: url
+            label: 方案或預約網址
+            type: string
+          - name: is_pr
+            label: 聯盟行銷／PR 連結（勾選會自動加上 [PR] 與 rel=sponsored）
+            type: boolean
+            default: false
+
+      - name: gotchas
+        label: 接駁注意事項清單
+        type: object
+        list: true
+        fields:
+          - name: severity
+            label: 重要程度
+            type: select
+            default: medium
+            options:
+              values:
+                - value: high
+                  label: 高風險（high）
+                - value: medium
+                  label: 注意（medium）
+                - value: low
+                  label: 提醒（low）
+          - name: tag
+            label: 標籤（例：預約限制、上車地點、雪票優惠）
+            type: string
+          - name: title
+            label: 標題
+            type: string
+            required: true
+          - name: detail
+            label: 詳細說明
+            type: text
+          - name: source_url
+            label: 官方來源網址（選填）
+            type: string
+
+      - name: ticket_deals
+        label: 優惠票組合
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 優惠名稱
+            type: string
+            required: true
+          - name: platform
+            label: 販售平台
+            type: string
+          - name: condition
+            label: 適用條件／備註
+            type: text
+          - name: url
+            label: 連結網址
+            type: string
+          - name: is_pr
+            label: 聯盟行銷／PR 連結
+            type: boolean
+            default: false
+
+      - name: patrol_urls
+        label: 第二輪巡邏追蹤網址
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 頁面名稱
+            type: string
+          - name: url
+            label: 追蹤網址
+            type: string
+          - name: check_type
+            label: 檢查方式
+            type: select
+            default: diff
+            options:
+              values:
+                - value: diff
+                  label: 內容差異比對（diff）
+                - value: manual
+                  label: 人工檢查（manual）

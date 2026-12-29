@@ -1,0 +1,61 @@
+{
+  "slug": "mizuho-highland",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "島根・邑南町",
+    "ja": "島根・邑南町"
+  },
+  "name": {
+    "zh-TW": "瑞穗高原滑雪場（瑞穂ハイランド）",
+    "ja": "瑞穂ハイランド"
+  },
+  "access_type": ["bus_package", "shuttle_from_station"],
+  "departure_hubs": ["hiroshima_bus_center", "hiroshima_station"],
+  "last_verified": null,
+  "official_url": "https://www.mizuhohighland.com/",
+  "bus_packages": [
+    {
+      "provider": "広交観光 スノーライナー（瑞穂ハイランド）",
+      "departure_point": "廣島巴士中心等",
+      "price_range_jpy": null,
+      "includes_lift_pass": true,
+      "includes_rental": null,
+      "availability_note": "廣島直達日歸滑雪巴士套票（例年 12 月下旬～3 月運行，待核對當季班表）",
+      "url": "",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "tag": "無路線公車",
+      "title": "雪場直近無一般公共路線巴士，無車旅客須仰賴直達巴士套票",
+      "detail": "一般路線公車未直達瑞穗高原雪場入口，若不自駕，最穩妥的方式是預訂広交観光等旅行社的廣島直達滑雪巴士；待補上各預約平台的語系輸入與截止時間限制。",
+      "source_url": "https://www.mizuhohighland.com/"
+    },
+    {
+      "severity": "medium",
+      "tag": "接駁變動",
+      "title": "雪場自有免費接駁車可能依雪季調整或停駛",
+      "detail": "過往部分雪季曾提供周邊 IC 或定點接駁，但不同年度常有變更或休止，規劃前請務必先確認當季官網交通公告。",
+      "source_url": "https://www.mizuhohighland.com/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "廣島直達巴士＋纜車券日歸套票",
+      "platform": "広交観光（待確認當季預約連結）",
+      "condition": "待核對 2026–27 雪季方案與費用",
+      "url": "",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "瑞穗高原官方網站",
+      "url": "https://www.mizuhohighland.com/",
+      "check_type": "diff"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+interface Props {
+  label: string;
+  url: string;
+  isPr?: boolean;
+  variant?: 'primary' | 'secondary';
+}
+
+const { label, url, isPr = false, variant = 'primary' } = Astro.props;
+const cleanUrl = url?.trim() ?? '';
+const hasUrl = cleanUrl.length > 0;
+const relAttr = isPr ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+const variantClass = variant === 'secondary' ? 'ext-btn--secondary' : '';
+---
+
+<span class="ext-link-wrap">
+  {hasUrl ? (
+    <a
+      href={cleanUrl}
+      target="_blank"
+      rel={relAttr}
+      class={`ext-btn ${variantClass}`}
+    >
+      <span>{label}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  ) : (
+    <span
+      class="ext-btn ext-btn--disabled"
+      role="link"
+      aria-disabled="true"
+      title="待填入官方或預約網址"
+    >
+      {label}
+    </span>
+  )}
+  {isPr && (
+    <span class="pr-tag" title="聯盟行銷／PR 連結">[PR]</span>
+  )}
+</span>

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skiresortcompare.local/schemas/resort.schema.json",
+  "title": "Japan Car-Free Ski Resort Entry",
+  "description": "單一雪場的無車巴士套票、接駁鬼細節、優惠票與巡邏網址資料結構。region 與 name 預留 ja（日文）擴充空間。",
+  "type": "object",
+  "required": [
+    "slug",
+    "status",
+    "category",
+    "region",
+    "name",
+    "access_type",
+    "departure_hubs",
+    "last_verified",
+    "official_url",
+    "bus_packages",
+    "gotchas",
+    "ticket_deals",
+    "patrol_urls"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["verified", "ai_draft", "placeholder"]
+    },
+    "category": {
+      "type": "string",
+      "enum": ["bus_package", "shuttle_tips"]
+    },
+    "region": {
+      "$ref": "#/$defs/localizedText"
+    },
+    "name": {
+      "$ref": "#/$defs/localizedText"
+    },
+    "access_type": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["shuttle_from_station", "bus_package", "route_bus", "train_plus_shuttle"]
+      }
+    },
+    "departure_hubs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "last_verified": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "official_url": {
+      "type": "string"
+    },
+    "bus_packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "provider",
+          "departure_point",
+          "price_range_jpy",
+          "includes_lift_pass",
+          "includes_rental",
+          "availability_note",
+          "url",
+          "is_pr"
+        ],
+        "properties": {
+          "provider": { "type": "string" },
+          "departure_point": { "type": "string" },
+          "price_range_jpy": { "type": ["string", "null"] },
+          "includes_lift_pass": { "type": ["boolean", "null"] },
+          "includes_rental": { "type": ["boolean", "null"] },
+          "availability_note": { "type": "string" },
+          "url": { "type": "string" },
+          "is_pr": { "type": "boolean" }
+        }
+      }
+    },
+    "gotchas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "tag", "title", "detail", "source_url"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["high", "medium", "low"] },
+          "tag": { "type": "string" },
+          "title": { "type": "string" },
+          "detail": { "type": "string" },
+          "source_url": { "type": "string" }
+        }
+      }
+    },
+    "ticket_deals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "platform", "condition", "url", "is_pr"],
+        "properties": {
+          "title": { "type": "string" },
+          "platform": { "type": "string" },
+          "condition": { "type": "string" },
+          "url": { "type": "string" },
+          "is_pr": { "type": "boolean" }
+        }
+      }
+    },
+    "patrol_urls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "url", "check_type"],
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string" },
+          "check_type": { "type": "string", "enum": ["diff", "manual"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "required": ["zh-TW"],
+      "properties": {
+        "zh-TW": { "type": "string" },
+        "ja": { "type": "string" }
+      }
+    }
+  }
+}

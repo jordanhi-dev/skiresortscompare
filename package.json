@@ -1,0 +1,20 @@
+{
+  "name": "japan-carfree-ski-index",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "日本無車滑雪：巴士套票比價與接駁鬼細節索引站 (MVP)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "megahira",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "廣島・廿日市市",
+    "ja": "広島・廿日市市"
+  },
+  "name": {
+    "zh-TW": "女鹿平溫泉めがひらスキー場（Megahira）",
+    "ja": "めがひらスキー場"
+  },
+  "access_type": ["bus_package"],
+  "departure_hubs": ["hiroshima_bus_center", "hiroshima_station"],
+  "last_verified": null,
+  "official_url": "https://www.megahira.co.jp/ski/access/",
+  "bus_packages": [
+    {
+      "provider": "広交観光 スノーライナー（Snow Liner）",
+      "departure_point": "廣島巴士中心（広島そごう 3F）／廣島站新幹線口等",
+      "price_range_jpy": null,
+      "includes_lift_pass": true,
+      "includes_rental": null,
+      "availability_note": "元旦與年初熱門日需提早預約（已實測預訂 2027/01/01–01/02）",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/noriba.html",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "tag": "預約限制",
+      "title": "跨年與連休班次（如 1/1、1/2）須提早卡位",
+      "detail": "事前預約制，連休與元旦班次熱門；待補上具體預約截止時間與取消退費規定。",
+      "source_url": ""
+    },
+    {
+      "severity": "medium",
+      "tag": "上車地點",
+      "title": "廣島巴士中心集合動線（広島そごう 3F）",
+      "detail": "広交観光 Snow Liner 停靠廣島巴士中心到着月台、廣島站新幹線口與古市站等；待補上確切月台編號與報到提前時間。",
+      "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/noriba.html"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "巴士套票含纜車券（依方案而定）",
+      "platform": "広交観光 Snow Liner",
+      "condition": "待核對 2026–27 雪季最新方案",
+      "url": "",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "官方交通頁面",
+      "url": "https://www.megahira.co.jp/ski/access/",
+      "check_type": "diff"
+    },
+    {
+      "label": "広交観光 Snow Liner 乘車處說明",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/noriba.html",
+      "check_type": "diff"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResortCard from '../components/ResortCard.astro';
+import ResortRequestForm from '../components/ResortRequestForm.astro';
+import {
+  CATEGORY_LABELS,
+  getAllResorts,
+  getDepartureLabel,
+  getRegionGroup,
+} from '../lib/resorts';
+import type { ResortCategory } from '../types/resort';
+
+const resorts = getAllResorts();
+
+const availableHubs = Array.from(
+  new Set(resorts.flatMap((r) => r.departure_hubs))
+);
+
+const availableRegions = Array.from(
+  new Set(resorts.map((r) => getRegionGroup(r)))
+);
+
+const categories: ResortCategory[] = ['bus_package', 'shuttle_tips'];
+const hasPlaceholder = resorts.some((r) => r.status === 'placeholder');
+const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
+---
+
+<BaseLayout
+  title="找交通｜巴士套票與接駁注意事項"
+  description="日本無車滑雪：廣島・島根與福島・會津雪場的巴士套票比價與接駁注意事項索引（繁體中文 MVP）"
+>
+  <header class="page-head">
+    <h1>找交通：巴士套票與接駁注意事項</h1>
+    <p>先收錄本雪季重點雪場（廣島・島根、福島・會津），快速篩選無車出發方式與接駁乘車注意事項。</p>
+  </header>
+
+  {(hasPlaceholder || hasAiDraft) && (
+    <div class="notice-strip" role="note">
+      <strong>資料提示</strong>
+      <span>
+        目前收錄的 {resorts.length} 個雪場含 AI 初步整理（<code>ai_draft</code>）或待補資料，價格與發車時刻請以各官方網站公告為準。
+      </span>
+    </div>
+  )}
+
+  <section class="filter-bar" aria-label="篩選條件">
+    <div class="filter-bar__controls">
+      <label class="filter-item">
+        <span>出發地</span>
+        <select data-filter="departure">
+          <option value="">全部出發地</option>
+          {availableHubs.map((hub) => (
+            <option value={hub}>{getDepartureLabel(hub)}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="filter-item">
+        <span>類型</span>
+        <select data-filter="category">
+          <option value="">全部類型</option>
+          {categories.map((cat) => (
+            <option value={cat}>{CATEGORY_LABELS[cat]}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="filter-item">
+        <span>地區</span>
+        <select data-filter="region">
+          <option value="">全部地區</option>
+          {availableRegions.map((reg) => (
+            <option value={reg}>{reg}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+
+    <div class="filter-bar__meta">
+      <span data-filter-count aria-live="polite">
+        共 <strong>{resorts.length}</strong> 個雪場
+      </span>
+      <button type="button" class="reset-btn" data-filter-reset>重設</button>
+    </div>
+  </section>
+
+  <section aria-label="雪場列表" class="resort-grid">
+    {resorts.map((resort) => (
+      <ResortCard resort={resort} />
+    ))}
+  </section>
+
+  <p class="empty-state" data-empty-state hidden>
+    找不到符合條件的雪場，請調整篩選或點選「重設」。
+  </p>
+
+  <ResortRequestForm />
+</BaseLayout>
+
+<script>
+  const depSel = document.querySelector<HTMLSelectElement>('[data-filter="departure"]');
+  const catSel = document.querySelector<HTMLSelectElement>('[data-filter="category"]');
+  const regSel = document.querySelector<HTMLSelectElement>('[data-filter="region"]');
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+  const countEl = document.querySelector<HTMLElement>('[data-filter-count]');
+  const emptyEl = document.querySelector<HTMLElement>('[data-empty-state]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.resort-card'));
+
+  function applyFilters() {
+    const dep = depSel?.value ?? '';
+    const cat = catSel?.value ?? '';
+    const reg = regSel?.value ?? '';
+
+    let visible = 0;
+    cards.forEach((card) => {
+      const hubs = (card.dataset.departures ?? '').split(',').filter(Boolean);
+      const cardCat = card.dataset.category ?? '';
+      const cardReg = card.dataset.region ?? '';
+
+      const ok =
+        (!dep || hubs.includes(dep)) &&
+        (!cat || cardCat === cat) &&
+        (!reg || cardReg === reg);
+
+      card.hidden = !ok;
+      if (ok) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.innerHTML = `顯示 <strong>${visible}</strong> / ${cards.length} 個雪場`;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+    }
+  }
+
+  depSel?.addEventListener('change', applyFilters);
+  catSel?.addEventListener('change', applyFilters);
+  regSel?.addEventListener('change', applyFilters);
+  resetBtn?.addEventListener('click', () => {
+    if (depSel) depSel.value = '';
+    if (catSel) catSel.value = '';
+    if (regSel) regSel.value = '';
+    applyFilters();
+  });
+</script>
+
+<style>
+  .page-head {
+    margin-bottom: 1.15rem;
+  }
+
+  .page-head h1 {
+    margin: 0 0 0.35rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  @media (min-width: 768px) {
+    .page-head h1 {
+      font-size: 1.65rem;
+    }
+  }
+
+  .page-head p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .filter-bar {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .filter-bar__controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 640px) {
+    .filter-bar__controls {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .filter-item span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .filter-item select {
+    width: 100%;
+    padding: 0.48rem 0.65rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+  }
+
+  .filter-item select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+    background-color: #ffffff;
+  }
+
+  .filter-bar__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .reset-btn {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .reset-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  .resort-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+  }
+
+  @media (min-width: 720px) {
+    .resort-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.05rem;
+    }
+  }
+
+  .empty-state {
+    margin: 1.5rem 0 0;
+    padding: 1.5rem;
+    text-align: center;
+    background-color: var(--bg-surface);
+    border: 1px dashed var(--border-default);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+</style>

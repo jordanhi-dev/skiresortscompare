@@ -1,0 +1,152 @@
+---
+interface Props {
+  resortSlug: string;
+  resortName: string;
+}
+
+const { resortSlug, resortName } = Astro.props;
+---
+
+<section class="notify-box" aria-labelledby="notify-heading">
+  <div class="notify-box__head">
+    <h2 id="notify-heading">有空位／新優惠通知我</h2>
+    <span class="tag">MVP 佔位</span>
+  </div>
+  <p class="notify-box__desc">
+    想收到「{resortName}」巴士空位或新優惠更新時可先預留欄位（目前為純前端結構，送出不會傳送資料）。
+  </p>
+
+  <!--
+    MVP 佔位表單：之後可將 action 改為 Formspree / Tally 端點，或串接 Cloudflare Worker。
+    例如：action="https://formspree.io/f/YOUR_FORM_ID"
+  -->
+  <form
+    class="notify-form"
+    method="post"
+    action="#placeholder"
+    data-notify-form
+    novalidate
+  >
+    <input type="hidden" name="resort_slug" value={resortSlug} />
+
+    <div class="notify-form__row">
+      <label class="sr-only" for={`notify-email-${resortSlug}`}>Email</label>
+      <input
+        id={`notify-email-${resortSlug}`}
+        name="email"
+        type="email"
+        placeholder="輸入您的 Email"
+        autocomplete="email"
+        required
+      />
+      <button type="submit" class="notify-btn">通知我</button>
+    </div>
+
+    <p class="notify-feedback" data-notify-feedback role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-notify-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const feedback = form.querySelector<HTMLElement>('[data-notify-feedback]');
+      if (feedback) {
+        feedback.textContent = '目前為 MVP 佔位表單（action="#placeholder"），尚未串接後端通知服務。';
+      }
+    });
+  });
+</script>
+
+<style>
+  .notify-box {
+    margin-top: 2.25rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+  }
+
+  .notify-box__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .notify-box__head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .notify-box__desc {
+    margin: 0 0 0.85rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .notify-form__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  @media (min-width: 540px) {
+    .notify-form__row {
+      flex-direction: row;
+    }
+  }
+
+  .notify-form__row input {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.92rem;
+    font-family: inherit;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    color: var(--text-primary);
+  }
+
+  .notify-form__row input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  .notify-btn {
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--text-primary);
+    background-color: var(--text-primary);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .notify-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .notify-feedback {
+    margin: 0.55rem 0 0;
+    font-size: 0.82rem;
+    color: var(--amber-text);
+    font-weight: 600;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+</style>

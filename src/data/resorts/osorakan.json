@@ -1,0 +1,71 @@
+{
+  "slug": "osorakan",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "廣島・安藝太田町",
+    "ja": "広島・安芸太田町"
+  },
+  "name": {
+    "zh-TW": "恐羅漢滑雪場（恐羅漢スノーパーク）",
+    "ja": "恐羅漢スノーパーク"
+  },
+  "access_type": ["bus_package", "shuttle_from_station"],
+  "departure_hubs": ["hiroshima_station", "hiroshima_bus_center"],
+  "last_verified": null,
+  "official_url": "https://osorakan.co.jp/",
+  "bus_packages": [
+    {
+      "provider": "広交観光 スノーライナー恐羅漢",
+      "departure_point": "廣島站新幹線口・廣島美術館前等",
+      "price_range_jpy": null,
+      "includes_lift_pass": true,
+      "includes_rental": null,
+      "availability_note": "廣島直達日歸滑雪巴士套票（待核對當季運行日與費用）",
+      "url": "",
+      "is_pr": false
+    },
+    {
+      "provider": "恐羅漢免費接駁巴士（戸河内IC ⇔ 恐羅漢ロッジ）",
+      "departure_point": "戸河内IC巴士中心（道之驛 来夢とごうち）",
+      "price_range_jpy": null,
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "須先從廣島搭高速巴士至戸河内IC；前日 16:00 前須電話或官網預約",
+      "url": "https://osorakan.co.jp/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "tag": "預約截止",
+      "title": "戸河内IC 免費接駁巴士須於「前日 16:00 前」預約",
+      "detail": "從廣島巴士中心搭廣電高速巴士（三段峽線等）至戸河内IC巴士中心後，需轉乘雪場免費接駁車；該接駁車為完全事前預約制，務必於前一日 16:00 前透過官網表單或電話預約（待核對當季窗口）。",
+      "source_url": "https://osorakan.co.jp/"
+    },
+    {
+      "severity": "medium",
+      "tag": "直達 vs 轉乘",
+      "title": "直達巴士套票與路線巴士轉乘的上車點不同",
+      "detail": "広交観光 Snow Liner 可從廣島站新幹線口等直達免轉車，但需配合套票發車日；路線巴士轉免費接駁車則需自行銜接高速巴士時刻。",
+      "source_url": ""
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "往返直達巴士＋纜車券日歸套票",
+      "platform": "広交観光（待確認當季預約連結）",
+      "condition": "待核對 2026–27 雪季方案與運行日",
+      "url": "",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "恐羅漢官方網站",
+      "url": "https://osorakan.co.jp/",
+      "check_type": "diff"
+    }
+  ]
+}

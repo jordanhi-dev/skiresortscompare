@@ -1,0 +1,123 @@
+---
+const currentPath = Astro.url.pathname;
+const isTransportActive = currentPath === '/' || currentPath.startsWith('/resorts');
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="site-brand">
+      <span class="site-brand__dot" aria-hidden="true"></span>
+      <span class="site-brand__name">日本滑雪無車索引</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主要功能模組">
+      <a
+        href="/"
+        class={`nav-tab ${isTransportActive ? 'nav-tab--active' : ''}`}
+        aria-current={isTransportActive ? 'page' : undefined}
+      >
+        找交通
+      </a>
+      <span class="nav-tab nav-tab--soon" title="之後擴充：依雪況、難度與地區找雪場">
+        找雪場<small>Soon</small>
+      </span>
+      <span class="nav-tab nav-tab--soon" title="之後擴充：中文／日文滑雪教練索引">
+        找教練<small>Soon</small>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .site-header__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .site-header__inner {
+      padding: 0.85rem 1.5rem;
+    }
+  }
+
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .site-brand:hover {
+    color: var(--accent);
+  }
+
+  .site-brand__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .nav-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-tab--active {
+    background-color: var(--text-primary);
+    color: #ffffff;
+  }
+
+  .nav-tab--active:hover {
+    color: #ffffff;
+  }
+
+  .nav-tab--soon {
+    color: var(--text-muted);
+    background-color: transparent;
+    cursor: default;
+    font-weight: 600;
+  }
+
+  .nav-tab--soon small {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+</style>

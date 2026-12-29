@@ -1,0 +1,164 @@
+---
+---
+
+<section class="request-box" aria-labelledby="request-resort-heading">
+  <div class="request-box__head">
+    <h2 id="request-resort-heading">找不到你想去的雪場？</h2>
+    <span class="tag">許願收錄</span>
+  </div>
+  <p class="request-box__desc">
+    留下想查無車交通的雪場名稱與 Email，我們每週整理清單並優先補上；上線時會通知你。
+  </p>
+
+  <!--
+    MVP 零後端收單：將下方 action 替換成 Formspree / Tally / Google Form 端點即可開始收單。
+    例如：action="https://formspree.io/f/YOUR_FORM_ID"
+    （當 action 不是 "#placeholder" 時，表單會直接正常送出）
+  -->
+  <form
+    class="request-form"
+    method="post"
+    action="#placeholder"
+    data-resort-request-form
+  >
+    <div class="request-form__grid">
+      <label class="req-field">
+        <span>雪場名稱</span>
+        <input
+          name="resort_name"
+          type="text"
+          placeholder="例如：藏王溫泉、白馬五龍、妙高杉之原"
+          required
+        />
+      </label>
+
+      <label class="req-field">
+        <span>Email</span>
+        <input
+          name="email"
+          type="email"
+          placeholder="整理完成時通知你"
+          autocomplete="email"
+          required
+        />
+      </label>
+
+      <button type="submit" class="req-submit">送出申請</button>
+    </div>
+
+    <p class="req-feedback" data-request-feedback role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script>
+  const reqForm = document.querySelector<HTMLFormElement>('[data-resort-request-form]');
+  reqForm?.addEventListener('submit', (event) => {
+    const action = reqForm.getAttribute('action') ?? '';
+    if (!action || action === '#placeholder') {
+      event.preventDefault();
+      const feedback = reqForm.querySelector<HTMLElement>('[data-request-feedback]');
+      if (feedback) {
+        feedback.textContent =
+          '目前為 MVP 佔位表單（尚未填入 Formspree / Tally / Google Form 網址），接上 action 後即可直接收單。';
+      }
+    }
+  });
+</script>
+
+<style>
+  .request-box {
+    margin-top: 2.25rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.25rem;
+  }
+
+  .request-box__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .request-box__head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .request-box__desc {
+    margin: 0 0 0.9rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .request-form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    align-items: end;
+  }
+
+  @media (min-width: 680px) {
+    .request-form__grid {
+      grid-template-columns: 1.2fr 1fr auto;
+    }
+  }
+
+  .req-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .req-field span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .req-field input {
+    width: 100%;
+    padding: 0.52rem 0.72rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background-color: #ffffff;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+  }
+
+  .req-field input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  .req-submit {
+    padding: 0.54rem 1.05rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--text-primary);
+    background-color: var(--text-primary);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .req-submit:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .req-feedback {
+    margin: 0.55rem 0 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--amber-text);
+  }
+</style>

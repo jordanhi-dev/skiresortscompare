@@ -1,0 +1,40 @@
+---
+import type { VerificationStatus } from '../types/resort';
+import { formatVerifiedDate, STATUS_LABELS } from '../lib/resorts';
+
+interface Props {
+  status: VerificationStatus;
+  lastVerified: string | null;
+}
+
+const { status, lastVerified } = Astro.props;
+const dateText = formatVerifiedDate(lastVerified);
+const statusLabel = STATUS_LABELS[status];
+---
+
+<div class="verify-inline">
+  <span class={`badge badge--${status}`}>
+    {statusLabel}
+  </span>
+  <span class={`verify-date ${!lastVerified ? 'verify-date--empty' : ''}`}>
+    最後確認：<strong>{dateText}</strong>
+  </span>
+</div>
+
+<style>
+  .verify-inline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .verify-date {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .verify-date--empty strong {
+    color: var(--amber-text);
+  }
+</style>

@@ -1,0 +1,73 @@
+{
+  "slug": "nekoma-mountain",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "福島・磐梯町／北鹽原村",
+    "ja": "福島・磐梯町／北塩原村"
+  },
+  "name": {
+    "zh-TW": "星野渡假村 貓魔滑雪場（Nekoma Mountain）",
+    "ja": "星野リゾート ネコマ マウンテン"
+  },
+  "access_type": ["shuttle_from_station"],
+  "departure_hubs": ["koriyama_station"],
+  "last_verified": null,
+  "official_url": "https://www.nekoma.co.jp/",
+  "bus_packages": [
+    {
+      "provider": "郡山站直達接駁巴士（福島交通／會津巴士・須網路預約）",
+      "departure_point": "JR 郡山站前",
+      "price_range_jpy": null,
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "每日運行（車程約 70 分鐘）、發車前 15 分鐘止線上預約（不接受電話預約）；搭配住宿（如 Bunklodge Nekoma）與單日券分開規劃",
+      "url": "https://www.nekoma.co.jp/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "tag": "雪票優惠",
+      "title": "善用樂天折價券分開買リフト 1 日券",
+      "detail": "實際比價後，透過樂天相關優惠券購買 1 日券較划算；待補上適用條件與兌換方式（QR code 或實體票窗口）。",
+      "source_url": ""
+    },
+    {
+      "severity": "high",
+      "tag": "預約限制",
+      "title": "郡山站直達巴士僅限線上預約（不接受電話預約）",
+      "detail": "須透過「発車オーライネット」等線上系統事前預約（最晚發車前 15 分鐘），支援信用卡、PayPay 等無現金付款；實際票價與當季班次請以官網為準。",
+      "source_url": "https://www.nekoma.co.jp/"
+    },
+    {
+      "severity": "medium",
+      "tag": "南北區連通",
+      "title": "確認停留區域（北エリア vs 南エリア）與接駁下車點",
+      "detail": "雪季初期積雪狀況可能影響南北區開放與接駁路徑；待補上郡山站接駁車停靠站點，以及從 Bunklodge Nekoma 等住宿點前往雪場的動線。",
+      "source_url": "https://www.nekoma.co.jp/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "リフト 1 日券（樂天折價券組合）",
+      "platform": "楽天（待確認具體通路連結）",
+      "condition": "需確認優惠券使用期限與是否限特定日期",
+      "url": "",
+      "is_pr": true
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "貓魔官方交通接駁頁面",
+      "url": "https://www.nekoma.co.jp/",
+      "check_type": "diff"
+    },
+    {
+      "label": "貓魔官方雪票頁面",
+      "url": "https://www.nekoma.co.jp/",
+      "check_type": "diff"
+    }
+  ]
+}

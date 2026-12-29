@@ -1,0 +1,113 @@
+---
+import type { GotchaItem } from '../types/resort';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  gotcha: GotchaItem;
+}
+
+const { gotcha } = Astro.props;
+
+const severityLabel = {
+  high: '高風險',
+  medium: '注意',
+  low: '提醒',
+} as const;
+---
+
+<article class={`gotcha-card gotcha-card--${gotcha.severity}`}>
+  <div class="gotcha-card__meta">
+    <span class={`sev-pill sev-pill--${gotcha.severity}`}>
+      {severityLabel[gotcha.severity]}
+    </span>
+    {gotcha.tag && <span class="tag">{gotcha.tag}</span>}
+  </div>
+
+  <h3 class="gotcha-card__title">{gotcha.title}</h3>
+  <p class="gotcha-card__detail">{gotcha.detail}</p>
+
+  {gotcha.source_url && (
+    <div class="gotcha-card__source">
+      <ExternalLink
+        label="官方來源"
+        url={gotcha.source_url}
+        isPr={false}
+        variant="secondary"
+      />
+    </div>
+  )}
+</article>
+
+<style>
+  .gotcha-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-left-width: 4px;
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .gotcha-card--high {
+    border-left-color: var(--red-border);
+  }
+
+  .gotcha-card--medium {
+    border-left-color: var(--amber-border);
+  }
+
+  .gotcha-card--low {
+    border-left-color: var(--accent);
+  }
+
+  .gotcha-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .sev-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.48rem;
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .sev-pill--high {
+    background-color: var(--red-bg);
+    color: var(--red-text);
+  }
+
+  .sev-pill--medium {
+    background-color: var(--amber-bg);
+    color: var(--amber-text);
+  }
+
+  .sev-pill--low {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .gotcha-card__title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .gotcha-card__detail {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .gotcha-card__source {
+    margin-top: 0.25rem;
+  }
+</style>
