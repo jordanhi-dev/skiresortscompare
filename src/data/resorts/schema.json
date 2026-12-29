@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://skiresortcompare.local/schemas/resort.schema.json",
   "title": "Japan Car-Free Ski Resort Entry",
-  "description": "單一雪場的無車巴士套票、接駁鬼細節、優惠票與巡邏網址資料結構。region 與 name 預留 ja（日文）擴充空間。",
+  "description": "單一雪場的不自駕巴士套票、接駁注意事項、優惠票與巡邏網址資料結構。region 與 name 預留 ja（日文）擴充空間。",
   "type": "object",
   "required": [
     "slug",

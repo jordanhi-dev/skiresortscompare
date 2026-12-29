@@ -1,25 +1,25 @@
 ---
 const currentPath = Astro.url.pathname;
-const isTransportActive = currentPath === '/' || currentPath.startsWith('/resorts');
+const isResortsActive = currentPath === '/' || currentPath.startsWith('/resorts');
 ---
 
 <header class="site-header">
   <div class="site-header__inner">
     <a href="/" class="site-brand">
       <span class="site-brand__dot" aria-hidden="true"></span>
-      <span class="site-brand__name">日本滑雪無車攻略</span>
+      <span class="site-brand__name">日本滑雪自由行攻略</span>
     </a>
 
     <nav class="site-nav" aria-label="主要功能模組">
       <a
         href="/"
-        class={`nav-tab ${isTransportActive ? 'nav-tab--active' : ''}`}
-        aria-current={isTransportActive ? 'page' : undefined}
+        class={`nav-tab ${isResortsActive ? 'nav-tab--active' : ''}`}
+        aria-current={isResortsActive ? 'page' : undefined}
       >
-        找交通
+        雪場交通
       </a>
-      <span class="nav-tab nav-tab--soon" title="之後擴充：依雪況、難度與地區找雪場">
-        找雪場<small>Soon</small>
+      <span class="nav-tab nav-tab--soon" title="之後擴充：以住宿城市（廣島、郡山、東京、札幌等）反查搭車可去哪些雪場">
+        城市出發<small>Soon</small>
       </span>
       <span class="nav-tab nav-tab--soon" title="之後擴充：中文／日文滑雪教練索引">
         找教練<small>Soon</small>
