@@ -1,6 +1,6 @@
 {
   "slug": "nekoma-mountain",
-  "status": "ai_draft",
+  "status": "verified",
   "category": "shuttle_tips",
   "region": {
     "zh-TW": "福島・磐梯町／北鹽原村",
@@ -12,61 +12,74 @@
   },
   "access_type": ["shuttle_from_station"],
   "departure_hubs": ["koriyama_station"],
-  "last_verified": null,
-  "official_url": "https://www.nekoma.co.jp/",
+  "last_verified": "2026-12-29",
+  "official_url": "https://www.nekoma.co.jp/access/",
   "bus_packages": [
     {
-      "provider": "郡山站直達接駁巴士（福島交通／會津巴士・須網路預約）",
+      "provider": "會津巴士（Aizu Bus）郡山 ⇔ ネコマ マウンテン南エリア",
       "departure_point": "JR 郡山站前",
-      "price_range_jpy": null,
+      "price_range_jpy": "¥1,800（單程）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "每日運行（車程約 70 分鐘）、發車前 15 分鐘止線上預約（不接受電話預約）；搭配住宿（如 Bunklodge Nekoma）與單日券分開規劃",
-      "url": "https://www.nekoma.co.jp/",
+      "availability_note": "車程約 70 分鐘、採線上預付（取消須電洽 024-536-6131，受理 09:00–17:30）。特定日（例 2/20–2/23）班表：去程 08:00（特定日）、08:45、09:15、15:25；回程 11:00、13:15、14:10（特定日）、15:30、17:30。",
+      "url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus",
+      "timetable_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus#KORIYAMA",
       "is_pr": false
     }
   ],
   "gotchas": [
     {
       "severity": "high",
-      "tag": "雪票優惠",
-      "title": "善用樂天折價券分開買リフト 1 日券",
-      "detail": "實際比價後，透過樂天相關優惠券購買 1 日券較划算；待補上適用條件與兌換方式（QR code 或實體票窗口）。",
-      "source_url": ""
+      "tag": "搜尋字串限制",
+      "title": "在「発車オ〜ライネット（j-bus.co.jp）」訂票須輸入半形片假名",
+      "detail": "搜尋站名時必須輸入半形片假名「ﾈｺﾏﾏｳﾝﾃﾝ南エリア」，若輸入全形片假名容易查無站點。另請注意：線上預付後若要取消，無法在網路退票，僅能撥打電話（024-536-6131，受理 09:00–17:30）辦理。",
+      "source_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus"
     },
     {
       "severity": "high",
-      "tag": "預約限制",
-      "title": "郡山站直達巴士僅限線上預約（不接受電話預約）",
-      "detail": "須透過「発車オーライネット」等線上系統事前預約（最晚發車前 15 分鐘），支援信用卡、PayPay 等無現金付款；實際票價與當季班次請以官網為準。",
-      "source_url": "https://www.nekoma.co.jp/"
+      "tag": "纜車與夜滑時間",
+      "title": "纜車 15:30 關閉，夜滑僅限特定週六（2/21 日與 2/23 祝無夜滑）",
+      "detail": "2026–27 雪季一般纜車營業時間為 08:30–15:30；夜滑（16:30–20:00）僅於特定週六開放，週日與國定假日（如 2/21、2/23）並無夜滑，請依實際收場時間安排回程巴士班次。",
+      "source_url": "https://www.nekoma.co.jp/feature/nightski/"
     },
     {
       "severity": "medium",
-      "tag": "南北區連通",
-      "title": "確認停留區域（北エリア vs 南エリア）與接駁下車點",
-      "detail": "雪季初期積雪狀況可能影響南北區開放與接駁路徑；待補上郡山站接駁車停靠站點，以及從 Bunklodge Nekoma 等住宿點前往雪場的動線。",
-      "source_url": "https://www.nekoma.co.jp/"
+      "tag": "南北區與住宿動線",
+      "title": "確認停留區域（北エリア vs 南エリア）與下車站點",
+      "detail": "郡山站直達巴士停靠南エリア、磐梯山溫泉飯店與 BunkLodge NEKOMA（限 1/12–3/7 營業日）；訂房前請確認住宿點是否位於直達巴士停靠站。",
+      "source_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus"
     }
   ],
   "ticket_deals": [
     {
-      "title": "リフト 1 日券（樂天折價券組合）",
-      "platform": "楽天（待確認具體通路連結）",
-      "condition": "需確認優惠券使用期限與是否限特定日期",
+      "title": "リフト 1 日券（樂天體驗滿 ¥8,000 折 ¥2,000：2 張合計 ¥9,800，約 ¥4,900／張）",
+      "platform": "Rakuten Travel Experiences（樂天體驗）",
+      "condition": "比價基準：窗口 ¥6,500／官網與 アソビュー ¥5,900／樂天折價券後 ¥4,900（效期至 2027/3/31）。折價券分波限量：第 1 波 2026/12/15 10:00–2027/2/1 09:59（4,000 名額），第 2 波 2027/2/1 10:00 起。",
       "url": "",
       "is_pr": true
+    },
+    {
+      "title": "官網／アソビュー 線上預售 1 日券（¥5,900）",
+      "platform": "官方網站 WEB SHOP／アソビュー",
+      "condition": "較現場窗口原價（¥6,500）省 ¥600（另需 IC 卡押金 ¥500，退卡退還），適合未搶到樂天折價券或僅買單張時使用。",
+      "url": "https://www.nekoma.co.jp/price/",
+      "is_pr": false
     }
   ],
   "patrol_urls": [
     {
-      "label": "貓魔官方交通接駁頁面",
-      "url": "https://www.nekoma.co.jp/",
+      "label": "會津巴士 郡山⇔貓魔直達車專頁",
+      "url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus",
       "check_type": "diff"
     },
     {
-      "label": "貓魔官方雪票頁面",
-      "url": "https://www.nekoma.co.jp/",
+      "label": "貓魔官方纜車票價頁",
+      "url": "https://www.nekoma.co.jp/price/",
+      "check_type": "diff"
+    },
+    {
+      "label": "貓魔官方夜滑營業專頁",
+      "url": "https://www.nekoma.co.jp/feature/nightski/",
       "check_type": "diff"
     }
   ]

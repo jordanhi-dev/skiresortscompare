@@ -8,6 +8,9 @@
 
 - [docs/SPEC.md](docs/SPEC.md)：產品定位、技術硬邊界、資料真實性鐵律（`verified` / `ai_draft` / `placeholder`）、PR 合規與部署流程。
 - [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)：視覺風格、色彩 Token、響應式原則、對外文案語氣規範與檔案對應表。
+- [docs/RESORT_AI_GUIDE.md](docs/RESORT_AI_GUIDE.md)：新增與補齊雪場資料的 AI 作業通則（4 大類必檢清單、預約／時刻表分離與深層連結鐵律）。
+- [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md)：上線前自動化與人工／瀏覽器 QA 驗證流程（`npm run qa`、`npm run qa:links`）。
+- [docs/HANDOFF.md](docs/HANDOFF.md)：專案目前進度、常用指令與下一步待辦清單（換裝置或開新對話時優先閱讀）。
 
 ## 資料原則
 

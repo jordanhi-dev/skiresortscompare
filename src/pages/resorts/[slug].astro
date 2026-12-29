@@ -10,24 +10,33 @@ import {
   CATEGORY_LABELS,
   getAllResorts,
   getDepartureLabel,
+  getRegionGroup,
   t,
 } from '../../lib/resorts';
 import type { ResortData } from '../../types/resort';
 
 export function getStaticPaths() {
-  return getAllResorts().map((resort) => ({
+  const allResorts = getAllResorts();
+  return allResorts.map((resort) => ({
     params: { slug: resort.slug },
-    props: { resort },
+    props: { resort, allResorts },
   }));
 }
 
 interface Props {
   resort: ResortData;
+  allResorts: ResortData[];
 }
 
-const { resort } = Astro.props;
+const { resort, allResorts } = Astro.props;
 const resortName = t(resort.name);
 const regionText = t(resort.region);
+const currentRegionGroup = getRegionGroup(resort);
+
+const firstPrice = resort.bus_packages
+  .map((p) => p.price_range_jpy)
+  .find((p): p is string => Boolean(p && p.trim()));
+const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核對';
 ---
 
 <BaseLayout
@@ -35,37 +44,26 @@ const regionText = t(resort.region);
   description={`${resortName} 無車巴士套票比價、接駁注意事項與優惠票組合。`}
 >
   <nav class="breadcrumb" aria-label="麵包屑">
-    <a href="/">← 返回找交通索引</a>
+    <a href="/">找交通</a>
+    <span class="crumb-sep" aria-hidden="true">/</span>
+    <span>{currentRegionGroup}</span>
+    <span class="crumb-sep" aria-hidden="true">/</span>
+    <span class="crumb-current">{resortName}</span>
   </nav>
 
-  <header class="resort-head">
-    <div class="resort-head__top">
-      <span class="resort-head__region">{regionText}</span>
+  <header class="detail-header">
+    <div class="detail-header__main">
+      <div class="detail-header__eyebrow">
+        <span class="region-label">{regionText}</span>
+        <span class="tag tag--accent">{CATEGORY_LABELS[resort.category]}</span>
+      </div>
+      <h1>{resortName}</h1>
+    </div>
+
+    <div class="detail-header__right">
       <VerificationBadge
         status={resort.status}
         lastVerified={resort.last_verified}
-      />
-    </div>
-
-    <h1>{resortName}</h1>
-
-    <div class="resort-head__tags">
-      <span class="tag tag--accent">{CATEGORY_LABELS[resort.category]}</span>
-      {resort.access_type.map((at) => (
-        <span class="tag">{ACCESS_TYPE_LABELS[at]}</span>
-      ))}
-    </div>
-
-    <div class="resort-head__meta">
-      <div class="hub-line">
-        <strong>主要出發地：</strong>
-        <span>{resort.departure_hubs.map(getDepartureLabel).join('、')}</span>
-      </div>
-      <ExternalLink
-        label={resort.official_url ? '前往官方網站' : '官方網站（待補）'}
-        url={resort.official_url}
-        isPr={false}
-        variant="secondary"
       />
     </div>
   </header>
@@ -74,90 +72,182 @@ const regionText = t(resort.region);
     <div class="notice-strip" role="note">
       <strong>待核對</strong>
       <span>
-        本頁為 <code>placeholder</code> 結構範例，所有標示「待核對」或「待填寫」欄位均尚未經人工核對，請以官方公告為準。
+        本頁資料尚待整理與人工核對，實際價格與班次請以各官方網站公告為準。
       </span>
     </div>
   )}
 
   {resort.status === 'ai_draft' && (
     <div class="notice-strip" role="note">
-      <strong>AI 草稿</strong>
+      <strong>待人工核對</strong>
       <span>
-        本頁內容由 AI 初步整理（<code>ai_draft</code>），尚未完成人工核對，實際價格與班次請以各官方網站公告為準。
+        本頁內容為初步整理資料，尚未完成人工核對，實際價格與班次請以各官方網站公告為準。
       </span>
     </div>
   )}
 
-  <section class="section-block" aria-labelledby="bus-heading">
-    <div class="section-header">
-      <h2 id="bus-heading">巴士套票比較表</h2>
-      <span class="section-meta">{resort.bus_packages.length} 筆</span>
-    </div>
-    <BusComparisonTable packages={resort.bus_packages} />
-  </section>
-
-  <section class="section-block" aria-labelledby="gotchas-heading">
-    <div class="section-header">
-      <h2 id="gotchas-heading">接駁注意事項</h2>
-      <span class="section-meta">{resort.gotchas.length} 則</span>
-    </div>
-    {resort.gotchas.length === 0 ? (
-      <p class="empty-inline">目前尚未收錄接駁注意事項。</p>
-    ) : (
-      <div class="stack-list">
-        {resort.gotchas.map((item) => (
-          <ShuttleTrapCard gotcha={item} />
-        ))}
+  <div class="detail-layout">
+    <!-- Left Main Workspace -->
+    <div class="detail-main">
+      <div class="section-tabs" role="tablist" aria-label="內容分類切換">
+        <button type="button" class="tab-btn tab-btn--active" data-tab="all" role="tab" aria-selected="true">
+          總覽
+        </button>
+        <button type="button" class="tab-btn" data-tab="bus" role="tab" aria-selected="false">
+          交通比較 <span>{resort.bus_packages.length}</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="gotchas" role="tab" aria-selected="false">
+          注意事項 <span>{resort.gotchas.length}</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="deals" role="tab" aria-selected="false">
+          雪票優惠 <span>{resort.ticket_deals.length}</span>
+        </button>
       </div>
-    )}
-  </section>
 
-  <section class="section-block" aria-labelledby="deals-heading">
-    <div class="section-header">
-      <h2 id="deals-heading">優惠票組合</h2>
-      <span class="section-meta">{resort.ticket_deals.length} 筆</span>
+      <section class="panel-section" data-panel="bus" aria-labelledby="bus-heading">
+        <div class="section-header">
+          <h2 id="bus-heading">巴士套票與接駁比較</h2>
+          <span class="section-meta">{resort.bus_packages.length} 筆</span>
+        </div>
+        <BusComparisonTable packages={resort.bus_packages} />
+      </section>
+
+      <section class="panel-section" data-panel="gotchas" aria-labelledby="gotchas-heading">
+        <div class="section-header">
+          <h2 id="gotchas-heading">接駁與行前注意事項</h2>
+          <span class="section-meta">{resort.gotchas.length} 則</span>
+        </div>
+        {resort.gotchas.length === 0 ? (
+          <p class="empty-inline">目前尚未收錄接駁注意事項。</p>
+        ) : (
+          <div class="stack-list">
+            {resort.gotchas.map((item) => (
+              <ShuttleTrapCard gotcha={item} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section class="panel-section" data-panel="deals" aria-labelledby="deals-heading">
+        <div class="section-header">
+          <h2 id="deals-heading">雪票與套票優惠組合</h2>
+          <span class="section-meta">{resort.ticket_deals.length} 筆</span>
+        </div>
+        {resort.ticket_deals.length === 0 ? (
+          <p class="empty-inline">目前尚未收錄優惠票組合。</p>
+        ) : (
+          <div class="deal-grid">
+            {resort.ticket_deals.map((deal) => (
+              <article class="deal-card">
+                <div class="deal-card__head">
+                  <span class="tag tag--accent">{deal.platform || '官方／合作通路'}</span>
+                </div>
+                <h3 class="deal-card__title">{deal.title}</h3>
+                <p class="deal-card__cond">{deal.condition || '待核對'}</p>
+                <div class="deal-card__action">
+                  <ExternalLink
+                    label={deal.url ? '前往購票／詳情' : '待補連結'}
+                    url={deal.url}
+                    isPr={deal.is_pr}
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
-    {resort.ticket_deals.length === 0 ? (
-      <p class="empty-inline">目前尚未收錄優惠票組合。</p>
-    ) : (
-      <div class="deal-grid">
-        {resort.ticket_deals.map((deal) => (
-          <article class="deal-card">
-            <h3 class="deal-card__title">{deal.title}</h3>
-            <dl class="deal-card__dl">
-              <div>
-                <dt>平台</dt>
-                <dd>{deal.platform || '待核對'}</dd>
-              </div>
-              <div>
-                <dt>條件</dt>
-                <dd>{deal.condition || '待核對'}</dd>
-              </div>
-            </dl>
-            <div class="deal-card__action">
-              <ExternalLink
-                label={deal.url ? '查看優惠' : '待補連結'}
-                url={deal.url}
-                isPr={deal.is_pr}
-              />
-            </div>
-          </article>
-        ))}
-      </div>
-    )}
-  </section>
 
-  <NotifyForm resortSlug={resort.slug} resortName={resortName} />
+    <!-- Right Sticky Sidebar -->
+    <aside class="detail-sidebar" aria-label="雪場速覽與快速切換">
+      <section class="side-card">
+        <h2 class="side-card__title">快速資訊</h2>
+        <dl class="fact-list">
+          <div>
+            <dt>交通參考價</dt>
+            <dd class="fact-price">{quickPrice}</dd>
+          </div>
+          <div>
+            <dt>主要出發地</dt>
+            <dd>{resort.departure_hubs.map(getDepartureLabel).join('、')}</dd>
+          </div>
+          <div>
+            <dt>交通方式</dt>
+            <dd class="fact-tags">
+              {resort.access_type.map((at) => (
+                <span class="tag">{ACCESS_TYPE_LABELS[at]}</span>
+              ))}
+            </dd>
+          </div>
+        </dl>
+        <div class="side-card__cta">
+          <ExternalLink
+            label={resort.official_url ? '前往官方交通頁' : '官方網站（待補）'}
+            url={resort.official_url}
+            isPr={false}
+            variant="secondary"
+          />
+        </div>
+      </section>
+
+      <nav class="side-card" aria-label="快速切換其他雪場">
+        <h2 class="side-card__title">切換雪場</h2>
+        <ul class="resort-switcher">
+          {allResorts.map((r) => {
+            const isCurrent = r.slug === resort.slug;
+            return (
+              <li>
+                <a
+                  href={`/resorts/${r.slug}/`}
+                  class={`switcher-link ${isCurrent ? 'switcher-link--active' : ''}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                >
+                  <span class="switcher-name">{t(r.name)}</span>
+                  <span class="switcher-region">{getRegionGroup(r)}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <NotifyForm resortSlug={resort.slug} resortName={resortName} compact={true} />
+    </aside>
+  </div>
 </BaseLayout>
+
+<script>
+  const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab ?? 'all';
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('tab-btn--active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = target !== 'all' && panel.dataset.panel !== target;
+      });
+    });
+  });
+</script>
 
 <style>
   .breadcrumb {
-    margin-bottom: 1rem;
-    font-size: 0.86rem;
-    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
   }
 
   .breadcrumb a {
+    font-weight: 700;
     text-decoration: none;
   }
 
@@ -165,82 +255,151 @@ const regionText = t(resort.region);
     text-decoration: underline;
   }
 
-  .resort-head {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
-    padding: 1.25rem;
-    margin-bottom: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
+  .crumb-sep {
+    color: var(--border-default);
   }
 
-  .resort-head__top {
+  .crumb-current {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* Compact Product-Style Header (not a giant marketing hero) */
+  .detail-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.75rem 1.25rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-light);
   }
 
-  .resort-head__region {
-    font-size: 0.84rem;
+  .detail-header__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .region-label {
+    font-size: 0.82rem;
     font-weight: 700;
     color: var(--text-muted);
   }
 
-  .resort-head h1 {
+  .detail-header h1 {
     margin: 0;
     font-size: 1.45rem;
     font-weight: 800;
     line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
   }
 
   @media (min-width: 768px) {
-    .resort-head h1 {
-      font-size: 1.75rem;
+    .detail-header h1 {
+      font-size: 1.7rem;
     }
   }
 
-  .resort-head__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+  /* 2-Column Web-App Layout */
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
   }
 
-  .resort-head__meta {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border-light);
+  @media (min-width: 900px) {
+    .detail-layout {
+      grid-template-columns: minmax(0, 1fr) 295px;
+      gap: 1.75rem;
+    }
+  }
+
+  .detail-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  /* Section Switcher Tabs */
+  .section-tabs {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.35rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tab-btn {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    font-size: 0.88rem;
-  }
-
-  .hub-line {
+    gap: 0.35rem;
+    padding: 0.45rem 0.85rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
     color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  .hub-line strong {
+  .tab-btn:hover {
+    background-color: var(--bg-subtle);
     color: var(--text-primary);
+  }
+
+  .tab-btn span {
+    font-size: 0.74rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+
+  .tab-btn--active {
+    background-color: var(--text-primary);
+    color: #ffffff;
+  }
+
+  .tab-btn--active:hover {
+    background-color: var(--text-primary);
+    color: #ffffff;
+  }
+
+  .tab-btn--active span {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .panel-section {
+    display: flex;
+    flex-direction: column;
   }
 
   .stack-list {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.8rem;
   }
 
   .deal-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 0.9rem;
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 640px) {
     .deal-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -250,7 +409,8 @@ const regionText = t(resort.region);
     background-color: var(--bg-surface);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
-    padding: 1rem 1.05rem;
+    box-shadow: var(--shadow-sm);
+    padding: 1.05rem 1.1rem;
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
@@ -258,41 +418,153 @@ const regionText = t(resort.region);
 
   .deal-card__title {
     margin: 0;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 800;
+    line-height: 1.4;
+    color: var(--text-primary);
   }
 
-  .deal-card__dl {
+  .deal-card__cond {
     margin: 0;
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.85rem;
-  }
-
-  .deal-card__dl div {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .deal-card__dl dt {
-    color: var(--text-muted);
-    font-weight: 700;
-    min-width: 2.5rem;
-  }
-
-  .deal-card__dl dd {
-    margin: 0;
+    font-size: 0.84rem;
     color: var(--text-secondary);
+    line-height: 1.58;
   }
 
   .deal-card__action {
     margin-top: auto;
-    padding-top: 0.35rem;
+    padding-top: 0.4rem;
   }
 
   .empty-inline {
     margin: 0;
     font-size: 0.9rem;
     color: var(--text-muted);
+  }
+
+  /* Right Sticky Sidebar */
+  .detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .detail-sidebar {
+      position: sticky;
+      top: 4.5rem;
+    }
+  }
+
+  .side-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 1.1rem;
+  }
+
+  .side-card__title {
+    margin: 0 0 0.75rem;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .fact-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .fact-list dt {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .fact-list dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .fact-price {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fact-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.2rem;
+  }
+
+  .side-card__cta {
+    margin-top: 0.9rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .side-card__cta :global(.ext-link-wrap),
+  .side-card__cta :global(.ext-btn) {
+    width: 100%;
+  }
+
+  /* Resort Quick Switcher */
+  .resort-switcher {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .switcher-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .switcher-link:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+  }
+
+  .switcher-link--active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .switcher-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .switcher-region {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .switcher-link--active .switcher-region {
+    color: var(--accent);
   }
 </style>

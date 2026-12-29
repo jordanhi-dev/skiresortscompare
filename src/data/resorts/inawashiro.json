@@ -1,6 +1,6 @@
 {
   "slug": "inawashiro",
-  "status": "ai_draft",
+  "status": "verified",
   "category": "shuttle_tips",
   "region": {
     "zh-TW": "福島・豬苗代町",
@@ -12,62 +12,79 @@
   },
   "access_type": ["shuttle_from_station"],
   "departure_hubs": ["inawashiro_station", "koriyama_station", "fukushima_station"],
-  "last_verified": null,
+  "last_verified": "2026-12-29",
   "official_url": "https://www.inawashiro-ski.com/access/",
   "bus_packages": [
     {
       "provider": "JR 豬苗代站 無料シャトルバス（免預約）",
       "departure_point": "JR 豬苗代站",
-      "price_range_jpy": null,
+      "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "免費・免預約・車程約 15 分鐘，配合 JR 磐越西線到站時刻發車（待核對當季時刻表）",
-      "url": "https://www.inawashiro-ski.com/access/",
+      "availability_note": "免預約・車程約 15 分鐘，配合 JR 磐越西線列車發車",
+      "url": "",
+      "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
     },
     {
       "provider": "JR 郡山站西口 無料シャトルバス（須 Web 預約）",
       "departure_point": "JR 郡山站西口",
-      "price_range_jpy": null,
+      "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "免費・前日 16:00 前須完成 Web 預約（待核對當季運行期間）",
-      "url": "https://www.inawashiro-ski.com/access/",
+      "availability_note": "前日 16:00 前須完成 Web 事前預約",
+      "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50001&oneRoot=true",
+      "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
     },
     {
       "provider": "JR 福島站西口 無料シャトルバス（週末假日・須 Web 預約）",
       "departure_point": "JR 福島站西口",
-      "price_range_jpy": null,
+      "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "限週末假日與年末年始等運行，須事前 Web 預約（待核對當季班次）",
-      "url": "https://www.inawashiro-ski.com/access/",
+      "availability_note": "限週末假日與年末年始等運行，須事前 Web 預約",
+      "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50002&oneRoot=true",
+      "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
     }
   ],
   "gotchas": [
     {
       "severity": "high",
+      "tag": "會員除外日期",
+      "title": "年末年初（2026/12/26–2027/1/3）視為假日計費，不適用平日免費",
+      "detail": "免費加入「いなスキ！クラブ」平日 1 日券為 ¥0（免費）、六日祝半價 ¥3,300；但 2026/12/26–2027/1/3 屬於年末年初特別期間，全數比照假日計費（例如 2027/2/22 週一則正常適用 ¥0 免費）。",
+      "source_url": "https://fanclub.inawashiro-ski.com/member/"
+    },
+    {
+      "severity": "high",
       "tag": "預約規則差異",
       "title": "豬苗代站免預約，但郡山站／福島站免費接駁皆須「事前 Web 預約」",
-      "detail": "同樣是免費接駁車，JR 豬苗代站線免預約即可上車；但 JR 郡山站西口線須於前日 16:00 前完成線上預約，JR 福島站線也採預約制且多限假日運行，切勿混為一談。",
+      "detail": "JR 豬苗代站線免預約且配合磐越西線時刻發車；JR 郡山站西口線須前日 16:00 前線上預約，JR 福島站西口線亦採預約制且限假日運行。",
       "source_url": "https://www.inawashiro-ski.com/access/"
     },
     {
-      "severity": "medium",
-      "tag": "鐵路轉乘",
-      "title": "JR 豬苗代站接駁車配合磐越西線發車，留意回程銜接",
-      "detail": "班次與 JR 磐越西線上下行列車銜接，出發前請核對當季官網最新時刻表，避免錯過末班接駁或列車。",
-      "source_url": "https://www.inawashiro-ski.com/access/"
+      "severity": "low",
+      "tag": "營運主體澄清",
+      "title": "2026 年底破產新聞對象為「箕輪滑雪場」，非絶景・猪苗代滑雪場",
+      "detail": "同區域 2026 年底傳出破產的業者為「横向高原リゾート（箕輪スキー場）」；絶景・猪苗代滑雪場由 DMC Aizu／IS ホールディングス正常營運，請勿混淆。",
+      "source_url": ""
+    },
+    {
+      "severity": "low",
+      "tag": "季節免費活動",
+      "title": "Motion Recorder® AI 自動跟拍免費開放（2026/12/18–2027/3/22）",
+      "detail": "中央與ミネロ滑道 400m 區間提供 AI 自動跟拍免費活動，每日開放時間 09:00–16:00。",
+      "source_url": ""
     }
   ],
   "ticket_deals": [
     {
-      "title": "官網會員／早鳥或平日優惠雪票（待核對）",
-      "platform": "猪苗代スキー場官方（待確認最新活動）",
-      "condition": "待核對 2026–27 雪季官方雪票優惠",
-      "url": "https://www.inawashiro-ski.com/access/",
+      "title": "いなスキ！クラブ 會員優惠（平日 1 日券 ¥0／六日祝半價 ¥3,300）",
+      "platform": "猪苗代スキー場官方會員（免費註冊）",
+      "condition": "2026/12/26–2027/1/3 視為假日計費，不適用平日免費；一般平日（如 2027/2/22）正常免費。",
+      "url": "https://fanclub.inawashiro-ski.com/member/",
       "is_pr": false
     }
   ],
@@ -75,6 +92,11 @@
     {
       "label": "豬苗代滑雪場官方交通頁面",
       "url": "https://www.inawashiro-ski.com/access/",
+      "check_type": "diff"
+    },
+    {
+      "label": "いなスキ！クラブ 會員註冊頁",
+      "url": "https://fanclub.inawashiro-ski.com/member/",
       "check_type": "diff"
     }
   ]

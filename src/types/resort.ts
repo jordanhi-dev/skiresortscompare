@@ -23,6 +23,7 @@ export interface BusPackage {
   includes_rental: boolean | null;
   availability_note: string;
   url: string;
+  timetable_url?: string;
   is_pr: boolean;
 }
 

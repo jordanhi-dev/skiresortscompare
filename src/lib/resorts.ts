@@ -13,12 +13,13 @@ const resortModules = import.meta.glob<ResortData>(
 
 // Keep Hiroshima/Shimane group then Fukushima/Aizu group in a predictable order
 const SLUG_ORDER = [
-  'megahira',
   'osorakan',
+  'megahira',
   'mizuho-highland',
   'utopia-saioto',
   'nekoma-mountain',
   'inawashiro',
+  'nozawa-onsen',
 ];
 
 export function getAllResorts(): ResortData[] {
@@ -68,6 +69,7 @@ export const DEPARTURE_HUB_LABELS: Record<string, string> = {
   aizuwakamatsu_station: '會津若松站',
   inawashiro_station: '豬苗代站',
   fukushima_station: '福島站',
+  iiyama_station: '飯山站',
   tokyo_shinjuku: '東京／新宿',
 };
 

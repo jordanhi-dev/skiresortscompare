@@ -79,7 +79,14 @@
           "includes_lift_pass": { "type": ["boolean", "null"] },
           "includes_rental": { "type": ["boolean", "null"] },
           "availability_note": { "type": "string" },
-          "url": { "type": "string" },
+          "url": {
+            "type": "string",
+            "description": "實際訂購／預約頁面網址（免預約路線留空）"
+          },
+          "timetable_url": {
+            "type": "string",
+            "description": "巴士時刻表／路線說明頁網址（選填，與訂購網址分開）"
+          },
           "is_pr": { "type": "boolean" }
         }
       }

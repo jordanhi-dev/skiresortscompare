@@ -1,6 +1,6 @@
 {
   "slug": "mizuho-highland",
-  "status": "ai_draft",
+  "status": "verified",
   "category": "shuttle_tips",
   "region": {
     "zh-TW": "島根・邑南町",
@@ -10,44 +10,63 @@
     "zh-TW": "瑞穗高原滑雪場（瑞穂ハイランド）",
     "ja": "瑞穂ハイランド"
   },
-  "access_type": ["bus_package", "shuttle_from_station"],
+  "access_type": ["route_bus", "shuttle_from_station", "bus_package"],
   "departure_hubs": ["hiroshima_bus_center", "hiroshima_station"],
-  "last_verified": null,
+  "last_verified": "2026-12-29",
   "official_url": "https://www.mizuhohighland.com/",
   "bus_packages": [
     {
+      "provider": "高速巴士「いさりび号」＋瑞穗高原免費接駁車（觀光巴士停開備案）",
+      "departure_point": "廣島（06:50 發 → 08:28 抵 瑞穂IC）",
+      "price_range_jpy": "¥2,190（單程）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "いさりび号為全席自由席（無須預約、現場排隊）；抵達瑞穂IC 轉乘雪場免費接駁車須前一日 17:00 前電洽 0855-85-1111 預約",
+      "url": "",
+      "timetable_url": "https://www.chugoku-jrbus.co.jp/highway/detail/pdf/isaribi_schedule.pdf",
+      "is_pr": false
+    },
+    {
       "provider": "広交観光 スノーライナー（瑞穂ハイランド）",
       "departure_point": "廣島巴士中心等",
-      "price_range_jpy": null,
+      "price_range_jpy": "¥11,500–¥13,300（含票）／¥7,500（純車）",
       "includes_lift_pass": true,
-      "includes_rental": null,
-      "availability_note": "廣島直達日歸滑雪巴士套票（例年 12 月下旬～3 月運行，待核對當季班表）",
-      "url": "",
+      "includes_rental": false,
+      "availability_note": "大人含纜車券 S ¥11,500／A ¥11,800／B ¥13,300（現場另收纜車卡押金 ¥500，退卡退還）；純巴士 ¥7,500；特定日（例 2027/1/3）可能停開",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/mizuho/index.html",
+      "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/mizuho/index.html#jikoku",
       "is_pr": false
     }
   ],
   "gotchas": [
     {
       "severity": "high",
-      "tag": "無路線公車",
-      "title": "雪場直近無一般公共路線巴士，無車旅客須仰賴直達巴士套票",
-      "detail": "一般路線公車未直達瑞穗高原雪場入口，若不自駕，最穩妥的方式是預訂広交観光等旅行社的廣島直達滑雪巴士；待補上各預約平台的語系輸入與截止時間限制。",
-      "source_url": "https://www.mizuhohighland.com/"
+      "tag": "電話預約截止",
+      "title": "瑞穂IC 免費接駁車須電話預約（0855-85-1111），窗口僅 09:00–17:00",
+      "detail": "若改搭 06:50 早班高速巴士「いさりび号」前往瑞穂IC，因早上出發前電話窗口尚未營業，最晚務必於「前一天 17:00 前」打電話（0855-85-1111）完成免費接駁車預約。",
+      "source_url": ""
+    },
+    {
+      "severity": "high",
+      "tag": "觀光巴士停開",
+      "title": "直達觀光巴士可能於特定日期停開（例 1/3），務必預留高速巴士備案",
+      "detail": "不要預設雪季每日都有直達觀光巴士；一旦停開，需改搭高速巴士いさりび号至瑞穂IC 轉乘預約制免費接駁車。",
+      "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/mizuho/index.html"
     },
     {
       "severity": "medium",
-      "tag": "接駁變動",
-      "title": "雪場自有免費接駁車可能依雪季調整或停駛",
-      "detail": "過往部分雪季曾提供周邊 IC 或定點接駁，但不同年度常有變更或休止，規劃前請務必先確認當季官網交通公告。",
-      "source_url": "https://www.mizuhohighland.com/"
+      "tag": "滑道開放確認",
+      "title": "季初主纜車與山腳滑道未必同步開放，行前請看區域別開放表",
+      "detail": "不要只看官網顯示「營業中」，季初主纜車與山腳滑道（チェスナット／ラビット）可能分階段開放，出發前請核對各區域實際開放狀態。",
+      "source_url": ""
     }
   ],
   "ticket_deals": [
     {
-      "title": "廣島直達巴士＋纜車券日歸套票",
-      "platform": "広交観光（待確認當季預約連結）",
-      "condition": "待核對 2026–27 雪季方案與費用",
-      "url": "",
+      "title": "廣島直達巴士＋纜車券套票（大人 ¥11,500–¥13,300）",
+      "platform": "広交観光 Snow Liner",
+      "condition": "依日期等級 S ¥11,500／A ¥11,800／B ¥13,300（現場另付 ¥500 卡押金）；須確認目標出發日是否運行（部分日期如 1/3 停開）",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/mizuho/index.html#ryokoudaikin",
       "is_pr": false
     }
   ],
@@ -55,6 +74,16 @@
     {
       "label": "瑞穗高原官方網站",
       "url": "https://www.mizuhohighland.com/",
+      "check_type": "diff"
+    },
+    {
+      "label": "広交観光 Snow Liner 瑞穗方案頁",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/mizuho/index.html",
+      "check_type": "diff"
+    },
+    {
+      "label": "JR 巴士中國 いさりび号時刻表 PDF",
+      "url": "https://www.chugoku-jrbus.co.jp/highway/detail/pdf/isaribi_schedule.pdf",
       "check_type": "diff"
     }
   ]

@@ -10,30 +10,26 @@
     "zh-TW": "烏托邦賽歐托滑雪場（ユートピアサイオト）",
     "ja": "ユートピアサイオト"
   },
-  "access_type": ["bus_package"],
-  "departure_hubs": ["hiroshima_station", "hiroshima_bus_center"],
+  "access_type": [
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "hiroshima_station",
+    "hiroshima_bus_center"
+  ],
   "last_verified": null,
-  "official_url": "https://www.saioto.co.jp/",
+  "official_url": "https://www.saioto.co.jp/access/",
   "bus_packages": [
     {
       "provider": "広交観光 スノーライナー サイオト",
       "departure_point": "JR 廣島站新幹線口等",
-      "price_range_jpy": null,
+      "price_range_jpy": "¥9,500–¥10,500（含票）／¥7,500（純車）",
       "includes_lift_pass": true,
-      "includes_rental": null,
-      "availability_note": "廣島出發日歸巴士＋纜車券套票（待核對當季運行日與成團條件）",
-      "url": "",
+      "includes_rental": false,
+      "availability_note": "大人含纜車券 S ¥9,500／A ¥10,000／B ¥10,500；純巴士 ¥7,500。停開日含 1/5、6、22、29、2/3、18、3/5；不可併用サイオト割り等特別優惠日",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html",
+      "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html#jikoku",
       "is_pr": false
-    },
-    {
-      "provider": "旅行社滑雪巴士（Orion Tour 等）",
-      "departure_point": "廣島／中國地區指定集合點",
-      "price_range_jpy": null,
-      "includes_lift_pass": true,
-      "includes_rental": null,
-      "availability_note": "可依方案選擇是否加購雪具租借（待核對當季是否開團）",
-      "url": "",
-      "is_pr": true
     }
   ],
   "gotchas": [
@@ -42,29 +38,34 @@
       "tag": "成團與運行日",
       "title": "直達巴士套票須確認當季運行日與最少成團人數",
       "detail": "依星期與雪季期間，直達巴士可能僅限特定日期發車或設有最少成團人數門檻；建議預訂前確認退改條款與發車通知時間。",
-      "source_url": "https://www.saioto.co.jp/"
+      "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html"
     },
     {
       "severity": "low",
       "tag": "備用自駕提醒",
       "title": "若臨時改自駕，切勿依導航走瑞穗IC轉縣道 5／11 號",
       "detail": "縣道部分路段於 12/15–3/15 冬季封閉；官方建議改由中國道戸河内IC、加計智慧IC或千代田IC前往。",
-      "source_url": "https://www.saioto.co.jp/"
+      "source_url": "https://www.saioto.co.jp/access/"
     }
   ],
   "ticket_deals": [
     {
-      "title": "往返直達巴士＋纜車券／租借組合",
-      "platform": "広交観光／各旅行社（待確認連結）",
-      "condition": "待核對 2026–27 雪季最新方案",
-      "url": "",
-      "is_pr": true
+      "title": "往返直達巴士＋纜車券套票（大人 ¥9,500–¥10,500）",
+      "platform": "広交観光 Snow Liner",
+      "condition": "S ¥9,500／A ¥10,000／B ¥10,500；不可併用サイオト割り、學割或租借免費日等特別活動",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html#ryokoudaikin",
+      "is_pr": false
     }
   ],
   "patrol_urls": [
     {
-      "label": "ユートピアサイオト 官方網站",
-      "url": "https://www.saioto.co.jp/",
+      "label": "ユートピアサイオト 官方交通頁",
+      "url": "https://www.saioto.co.jp/access/",
+      "check_type": "diff"
+    },
+    {
+      "label": "広交観光 Snow Liner サイオト方案頁",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html",
       "check_type": "diff"
     }
   ]

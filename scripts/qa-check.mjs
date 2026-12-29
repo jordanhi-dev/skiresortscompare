@@ -1,0 +1,280 @@
+#!/usr/bin/env node
+/**
+ * Automated QA Checker for Japan Car-Free Ski Resort Index
+ *
+ * Usage:
+ *   npm run qa            # Static data, schema, copy, and link-precision checks
+ *   npm run qa:links      # Includes live HTTP status verification for all URLs
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const RESORTS_DIR = path.join(ROOT, 'src', 'data', 'resorts');
+const RESORTS_LIB = path.join(ROOT, 'src', 'lib', 'resorts.ts');
+const CHECK_LIVE_LINKS = process.argv.includes('--check-links');
+
+// Dedicated booking / registration portals whose root path is itself the target action page
+const ALLOWED_ROOT_PORTALS = new Set([
+  'fanclub.inawashiro-ski.com',
+]);
+
+// Internal/colloquial/demo wording banned from public-facing visible copy
+const BANNED_PUBLIC_TERMS = ['鬼細節', '神規則', 'MVP 佔位', '純前端結構', '結構佔位'];
+
+const errors = [];
+const warnings = [];
+const allUrls = new Map(); // url -> Set<location>
+
+function addError(scope, msg) {
+  errors.push(`[ERROR] ${scope}: ${msg}`);
+}
+
+function addWarning(scope, msg) {
+  warnings.push(`[WARN]  ${scope}: ${msg}`);
+}
+
+function trackUrl(url, location) {
+  if (!url || !url.trim()) return;
+  if (!allUrls.has(url)) allUrls.set(url, new Set());
+  allUrls.get(url).add(location);
+}
+
+function parseKnownDepartureHubs() {
+  const src = fs.readFileSync(RESORTS_LIB, 'utf8');
+  const match = src.match(/DEPARTURE_HUB_LABELS[\s\S]*?=\s*\{([\s\S]*?)\};/);
+  if (!match) return new Set();
+  const keys = new Set();
+  for (const line of match[1].split('\n')) {
+    const m = line.match(/^\s*([a-z0-9_]+)\s*:/);
+    if (m) keys.add(m[1]);
+  }
+  return keys;
+}
+
+function isBareHomepage(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    return (u.pathname === '/' || u.pathname === '') && !u.search && !u.hash;
+  } catch {
+    return false;
+  }
+}
+
+function checkDeepUrl(rawUrl, scope, { allowPdf = true, isBookingField = false } = {}) {
+  if (!rawUrl || !rawUrl.trim()) return;
+  let u;
+  try {
+    u = new URL(rawUrl);
+  } catch {
+    addError(scope, `Invalid URL format: "${rawUrl}"`);
+    return;
+  }
+
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+    addError(scope, `URL must be http/https: "${rawUrl}"`);
+    return;
+  }
+
+  if (isBookingField && u.pathname.toLowerCase().endsWith('.pdf')) {
+    addError(
+      scope,
+      `Booking "url" points to a PDF ("${rawUrl}"). Move timetable PDFs to "timetable_url" instead.`
+    );
+  }
+
+  if (!allowPdf && u.pathname.toLowerCase().endsWith('.pdf')) {
+    addWarning(scope, `Points to a PDF: "${rawUrl}"`);
+  }
+
+  if (isBareHomepage(rawUrl) && !ALLOWED_ROOT_PORTALS.has(u.hostname)) {
+    addError(
+      scope,
+      `Lazy bare homepage URL ("${rawUrl}"). Must link to the specific booking/ticket/evidence subpage, or leave "" if unavailable.`
+    );
+  }
+}
+
+function checkBannedTerms(text, scope) {
+  for (const term of BANNED_PUBLIC_TERMS) {
+    if (text.includes(term)) {
+      addError(scope, `Contains banned internal/colloquial term "${term}"`);
+    }
+  }
+}
+
+// 1. Validate all resort JSON files
+const knownHubs = parseKnownDepartureHubs();
+const jsonFiles = fs
+  .readdirSync(RESORTS_DIR)
+  .filter((f) => f.endsWith('.json') && f !== 'schema.json')
+  .sort();
+
+if (jsonFiles.length === 0) {
+  addError('resorts', 'No resort JSON files found.');
+}
+
+for (const file of jsonFiles) {
+  const fullPath = path.join(RESORTS_DIR, file);
+  const raw = fs.readFileSync(fullPath, 'utf8');
+  checkBannedTerms(raw, file);
+
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (err) {
+    addError(file, `Invalid JSON: ${err.message}`);
+    continue;
+  }
+
+  const expectedSlug = file.replace(/\.json$/, '');
+  if (data.slug !== expectedSlug) {
+    addError(file, `slug "${data.slug}" does not match filename "${expectedSlug}"`);
+  }
+
+  // Status & last_verified consistency
+  if (!['verified', 'ai_draft', 'placeholder'].includes(data.status)) {
+    addError(file, `Invalid status "${data.status}"`);
+  }
+  if (data.status === 'verified') {
+    if (!data.last_verified || !/^\d{4}-\d{2}-\d{2}$/.test(data.last_verified)) {
+      addError(file, `status is "verified" but last_verified is "${data.last_verified}" (expected YYYY-MM-DD)`);
+    }
+  } else if (data.last_verified !== null) {
+    addError(file, `status is "${data.status}" so last_verified must be null (got "${data.last_verified}")`);
+  }
+
+  // Region format check (must contain "・" for homepage region grouping)
+  const regionZh = data.region?.['zh-TW'] ?? '';
+  if (!regionZh.includes('・')) {
+    addError(file, `region["zh-TW"] "${regionZh}" must follow "縣名・市町名" format with "・"`);
+  }
+
+  // Departure hub sync check
+  for (const hub of data.departure_hubs ?? []) {
+    if (!knownHubs.has(hub)) {
+      addError(file, `Unknown departure_hub "${hub}" — add it to src/lib/resorts.ts and .pages.yml`);
+    }
+  }
+
+  // Official URL
+  if (data.official_url) {
+    trackUrl(data.official_url, `${file} official_url`);
+  }
+
+  // Bus packages
+  (data.bus_packages ?? []).forEach((pkg, idx) => {
+    const scope = `${file} bus_packages[${idx}] (${pkg.provider})`;
+    checkDeepUrl(pkg.url, `${scope}.url`, { isBookingField: true });
+    checkDeepUrl(pkg.timetable_url, `${scope}.timetable_url`);
+    trackUrl(pkg.url, `${scope}.url`);
+    trackUrl(pkg.timetable_url, `${scope}.timetable_url`);
+    if (!pkg.url && !pkg.timetable_url) {
+      addWarning(scope, 'Both url and timetable_url are empty');
+    }
+    if (pkg.url && pkg.timetable_url && pkg.url === pkg.timetable_url) {
+      addWarning(
+        scope,
+        'url and timetable_url are identical — check if there is a dedicated booking system URL or a #timetable anchor'
+      );
+    }
+  });
+
+  // Gotchas
+  (data.gotchas ?? []).forEach((g, idx) => {
+    const scope = `${file} gotchas[${idx}] (${g.tag})`;
+    checkDeepUrl(g.source_url, `${scope}.source_url`);
+    trackUrl(g.source_url, `${scope}.source_url`);
+  });
+
+  // Ticket deals
+  (data.ticket_deals ?? []).forEach((deal, idx) => {
+    const scope = `${file} ticket_deals[${idx}] (${deal.title})`;
+    checkDeepUrl(deal.url, `${scope}.url`, { isBookingField: true });
+    trackUrl(deal.url, `${scope}.url`);
+  });
+
+  // Patrol URLs
+  (data.patrol_urls ?? []).forEach((p, idx) => {
+    const scope = `${file} patrol_urls[${idx}] (${p.label})`;
+    trackUrl(p.url, `${scope}.url`);
+  });
+}
+
+// 2. Scan public Astro pages & components for banned internal copy
+function scanDir(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      scanDir(p);
+    } else if (/\.(astro|ts)$/.test(entry.name)) {
+      const content = fs.readFileSync(p, 'utf8');
+      checkBannedTerms(content, path.relative(ROOT, p));
+    }
+  }
+}
+scanDir(path.join(ROOT, 'src', 'pages'));
+scanDir(path.join(ROOT, 'src', 'components'));
+scanDir(path.join(ROOT, 'src', 'layouts'));
+
+// 3. Optional live HTTP check for every unique URL
+async function checkLiveLinks() {
+  console.log(`\nChecking ${allUrls.size} unique URLs live...\n`);
+  const entries = Array.from(allUrls.entries());
+  await Promise.all(
+    entries.map(async ([url, locations]) => {
+      const locStr = Array.from(locations).join(', ');
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        let res = await fetch(url, {
+          method: 'HEAD',
+          redirect: 'follow',
+          signal: controller.signal,
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SkiResortQA/1.0)' },
+        });
+        // Some Japanese sites reject HEAD with 403/405; retry with GET
+        if (res.status === 403 || res.status === 405) {
+          res = await fetch(url, {
+            method: 'GET',
+            redirect: 'follow',
+            signal: controller.signal,
+            headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SkiResortQA/1.0)' },
+          });
+        }
+        clearTimeout(timer);
+        if (res.status >= 400) {
+          addError(`HTTP ${res.status}`, `${url} (${locStr})`);
+        } else {
+          console.log(`  [OK ${res.status}] ${url}`);
+        }
+      } catch (err) {
+        addError('HTTP FAIL', `${url} (${locStr}) -> ${err.message}`);
+      }
+    })
+  );
+}
+
+if (CHECK_LIVE_LINKS) {
+  await checkLiveLinks();
+}
+
+console.log('\n=== QA SUMMARY ===');
+console.log(`Resorts checked: ${jsonFiles.length}`);
+console.log(`Unique URLs tracked: ${allUrls.size}`);
+console.log(`Warnings: ${warnings.length}`);
+console.log(`Errors: ${errors.length}`);
+
+if (warnings.length > 0) {
+  console.log('\n--- Warnings ---');
+  for (const w of warnings) console.log(w);
+}
+
+if (errors.length > 0) {
+  console.log('\n--- Errors ---');
+  for (const e of errors) console.error(e);
+  process.exit(1);
+}
+
+console.log('\nQA PASSED!');

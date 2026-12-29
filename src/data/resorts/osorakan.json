@@ -1,6 +1,6 @@
 {
   "slug": "osorakan",
-  "status": "ai_draft",
+  "status": "verified",
   "category": "bus_package",
   "region": {
     "zh-TW": "廣島・安藝太田町",
@@ -10,61 +10,87 @@
     "zh-TW": "恐羅漢滑雪場（恐羅漢スノーパーク）",
     "ja": "恐羅漢スノーパーク"
   },
-  "access_type": ["bus_package", "shuttle_from_station"],
-  "departure_hubs": ["hiroshima_station", "hiroshima_bus_center"],
-  "last_verified": null,
-  "official_url": "https://osorakan.co.jp/",
+  "access_type": ["bus_package", "route_bus", "shuttle_from_station"],
+  "departure_hubs": ["hiroshima_bus_center", "hiroshima_station"],
+  "last_verified": "2026-12-29",
+  "official_url": "https://osorakan.co.jp/winter/access/",
   "bus_packages": [
     {
-      "provider": "広交観光 スノーライナー恐羅漢",
-      "departure_point": "廣島站新幹線口・廣島美術館前等",
-      "price_range_jpy": null,
-      "includes_lift_pass": true,
-      "includes_rental": null,
-      "availability_note": "廣島直達日歸滑雪巴士套票（待核對當季運行日與費用）",
-      "url": "",
+      "provider": "廣電巴士三段峽線「バスノー旅」（MOBIRY 電子票）＋雪場免費接駁車",
+      "departure_point": "廣島巴士中心（広島バスセンター）⇔ 戸河内IC巴士中心",
+      "price_range_jpy": "¥1,500（來回）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "適用期間 2026/12/19–2027/3/31；抵達戸河内IC 後轉乘雪場免費接駁車上山（前日 16:00 前須預約）",
+      "url": "https://www.mobirytravel.jp/ticket/f_p8xml-hai/",
+      "timetable_url": "https://osorakan.co.jp/winter/bus/",
       "is_pr": false
     },
     {
-      "provider": "恐羅漢免費接駁巴士（戸河内IC ⇔ 恐羅漢ロッジ）",
-      "departure_point": "戸河内IC巴士中心（道之驛 来夢とごうち）",
-      "price_range_jpy": null,
-      "includes_lift_pass": false,
+      "provider": "広交観光 スノーライナー恐羅漢",
+      "departure_point": "廣島站新幹線口・廣島美術館前等",
+      "price_range_jpy": "¥11,600（含票）／¥8,000（純車）",
+      "includes_lift_pass": true,
       "includes_rental": false,
-      "availability_note": "須先從廣島搭高速巴士至戸河内IC；前日 16:00 前須電話或官網預約",
-      "url": "https://osorakan.co.jp/",
+      "availability_note": "僅限週末假日（土日祝）運行、最少成團 25 名（未成團前 3 日通知）；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00；附租借折 ¥1,000 特典",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html",
+      "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html#jikoku",
       "is_pr": false
     }
   ],
   "gotchas": [
     {
       "severity": "high",
-      "tag": "預約截止",
-      "title": "戸河内IC 免費接駁巴士須於「前日 16:00 前」預約",
-      "detail": "從廣島巴士中心搭廣電高速巴士（三段峽線等）至戸河内IC巴士中心後，需轉乘雪場免費接駁車；該接駁車為完全事前預約制，務必於前一日 16:00 前透過官網表單或電話預約（待核對當季窗口）。",
-      "source_url": "https://osorakan.co.jp/"
+      "tag": "電子票倒數",
+      "title": "MOBIRY 電子票啟用後僅有 5 分鐘使用倒數，切勿提早按下",
+      "detail": "「バスノー旅」採 MOBIRY 電子票券，按下啟用後會開始 5 分鐘倒數計時，請務必等到上車或出示前再啟用。",
+      "source_url": "https://www.mobirytravel.jp/ticket/f_p8xml-hai/"
+    },
+    {
+      "severity": "high",
+      "tag": "跨日與公休",
+      "title": "道の駅「来夢とごうち」於 12/31、1/1 及每週二公休",
+      "detail": "套票附贈優惠可於適用期間內不同天使用，但轉乘點「道の駅来夢とごうち」在 12/31、1/1 與每週二公休，跨年或週二前往請留意補給與用餐安排。另外戸河内IC 免費接駁車須於前日 16:00 前預約。",
+      "source_url": "https://osorakan.co.jp/winter/bus/"
     },
     {
       "severity": "medium",
-      "tag": "直達 vs 轉乘",
-      "title": "直達巴士套票與路線巴士轉乘的上車點不同",
-      "detail": "広交観光 Snow Liner 可從廣島站新幹線口等直達免轉車，但需配合套票發車日；路線巴士轉免費接駁車則需自行銜接高速巴士時刻。",
+      "tag": "市區銜接",
+      "title": "廣島站轉往廣島巴士中心動線（市電／市區巴士）",
+      "detail": "從廣島站 2F 高架市電搭 1、2、6 號線至「紙屋町東」或「紙屋町西」（約 10 分鐘，¥240／MOBIRY DAYS ¥220），再走 SOGO 電梯上 3F 即為廣島巴士中心；若搭市區巴士 2-6、2-7、3-3、4 則停靠「紙屋町県庁前」。",
       "source_url": ""
     }
   ],
   "ticket_deals": [
     {
-      "title": "往返直達巴士＋纜車券日歸套票",
-      "platform": "広交観光（待確認當季預約連結）",
-      "condition": "待核對 2026–27 雪季方案與運行日",
-      "url": "",
+      "title": "廣電巴士三段峽線「バスノー旅」來回電子票（¥1,500）",
+      "platform": "MOBIRY TRAVEL（廣島電鐵）",
+      "condition": "2026/12/19–2027/3/31 適用；附贈優惠可於期間內不同日使用，注意道の駅公休日與 5 分鐘啟用倒數",
+      "url": "https://www.mobirytravel.jp/ticket/f_p8xml-hai/",
+      "is_pr": false
+    },
+    {
+      "title": "広交観光 Snow Liner 恐羅漢方案（含票 ¥11,600／純車 ¥8,000）",
+      "platform": "広交観光 Snow Liner",
+      "condition": "限土日祝運行（最少成團 25 名），附大人雪具／雪衣租借組現場折 ¥1,000 特典",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html#ryokoudaikin",
       "is_pr": false
     }
   ],
   "patrol_urls": [
     {
-      "label": "恐羅漢官方網站",
-      "url": "https://osorakan.co.jp/",
+      "label": "恐羅漢官方送迎巴士專頁",
+      "url": "https://osorakan.co.jp/winter/bus/",
+      "check_type": "diff"
+    },
+    {
+      "label": "MOBIRY 電子票商品頁（バスノー旅）",
+      "url": "https://www.mobirytravel.jp/ticket/f_p8xml-hai/",
+      "check_type": "diff"
+    },
+    {
+      "label": "広交観光 Snow Liner 恐羅漢方案頁",
+      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html",
       "check_type": "diff"
     }
   ]

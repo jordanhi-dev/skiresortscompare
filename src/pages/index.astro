@@ -23,22 +23,40 @@ const availableRegions = Array.from(
 const categories: ResortCategory[] = ['bus_package', 'shuttle_tips'];
 const hasPlaceholder = resorts.some((r) => r.status === 'placeholder');
 const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
+const verifiedCount = resorts.filter((r) => r.status === 'verified').length;
 ---
 
 <BaseLayout
   title="找交通｜巴士套票與接駁注意事項"
-  description="日本無車滑雪：廣島・島根與福島・會津雪場的巴士套票比價與接駁注意事項索引（繁體中文 MVP）"
+  description="日本無車滑雪交通索引：整理廣島・島根、福島・會津與長野雪場的日歸直達巴士、車站接駁與雪票優惠。"
 >
-  <header class="page-head">
-    <h1>找交通：巴士套票與接駁注意事項</h1>
-    <p>先收錄本雪季重點雪場（廣島・島根、福島・會津），快速篩選無車出發方式與接駁乘車注意事項。</p>
-  </header>
+  <section class="hero-banner">
+    <div class="hero-banner__eyebrow">2026–27 雪季無車交通索引</div>
+    <h1>不開車去日本滑雪，<br class="mobile-br" />一眼比完巴士、接駁與雪票</h1>
+    <p class="hero-banner__sub">
+      聚焦「怎麼到雪場＋雪票怎麼買最省」：整理當日來回直達巴士、車站接駁時刻、預約截止陷阱與實測省錢買法（不含過夜住宿套裝比價）。
+    </p>
+    <div class="hero-banner__stats">
+      <div class="hero-stat">
+        <strong>{resorts.length}</strong>
+        <span>收錄雪場</span>
+      </div>
+      <div class="hero-stat">
+        <strong>{verifiedCount}</strong>
+        <span>已實查核對</span>
+      </div>
+      <div class="hero-stat">
+        <strong>{availableRegions.length}</strong>
+        <span>涵蓋地區</span>
+      </div>
+    </div>
+  </section>
 
   {(hasPlaceholder || hasAiDraft) && (
     <div class="notice-strip" role="note">
       <strong>資料提示</strong>
       <span>
-        目前收錄的 {resorts.length} 個雪場含 AI 初步整理（<code>ai_draft</code>）或待補資料，價格與發車時刻請以各官方網站公告為準。
+        目前部分雪場標示為「AI 整理（待核對）」或「待核對」，實際價格與發車時刻請以各官方網站公告為準。
       </span>
     </div>
   )}
@@ -80,7 +98,7 @@ const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
       <span data-filter-count aria-live="polite">
         共 <strong>{resorts.length}</strong> 個雪場
       </span>
-      <button type="button" class="reset-btn" data-filter-reset>重設</button>
+      <button type="button" class="reset-btn" data-filter-reset>重設條件</button>
     </div>
   </section>
 
@@ -91,7 +109,7 @@ const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
   </section>
 
   <p class="empty-state" data-empty-state hidden>
-    找不到符合條件的雪場，請調整篩選或點選「重設」。
+    找不到符合條件的雪場，請調整篩選或點選「重設條件」。
   </p>
 
   <ResortRequestForm />
@@ -146,44 +164,116 @@ const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
 </script>
 
 <style>
-  .page-head {
+  .hero-banner {
+    background: var(--alpine-gradient);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.35rem;
     margin-bottom: 1.15rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
   }
 
-  .page-head h1 {
-    margin: 0 0 0.35rem;
-    font-size: 1.4rem;
-    font-weight: 800;
-    letter-spacing: -0.015em;
+  .hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 88% 18%, rgba(186, 230, 253, 0.22), transparent 50%);
+    pointer-events: none;
   }
 
   @media (min-width: 768px) {
-    .page-head h1 {
-      font-size: 1.65rem;
+    .hero-banner {
+      padding: 1.45rem 1.75rem;
     }
   }
 
-  .page-head p {
+  .hero-banner__eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #e0f2fe;
+    margin-bottom: 0.55rem;
+  }
+
+  .hero-banner h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    position: relative;
+  }
+
+  @media (min-width: 768px) {
+    .hero-banner h1 {
+      font-size: 1.6rem;
+    }
+
+    .mobile-br {
+      display: none;
+    }
+  }
+
+  .hero-banner__sub {
     margin: 0;
-    font-size: 0.92rem;
-    color: var(--text-secondary);
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    max-width: 72ch;
+    line-height: 1.55;
+    position: relative;
+  }
+
+  .hero-banner__stats {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    position: relative;
+  }
+
+  .hero-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .hero-stat strong {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-stat span {
+    font-size: 0.8rem;
+    color: #bae6fd;
+    font-weight: 600;
   }
 
   .filter-bar {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
-    padding: 0.9rem 1rem;
-    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.35rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.8rem;
   }
 
   .filter-bar__controls {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.65rem;
+    gap: 0.7rem;
   }
 
   @media (min-width: 640px) {
@@ -195,7 +285,7 @@ const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
   .filter-item {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.28rem;
   }
 
   .filter-item span {
@@ -206,9 +296,10 @@ const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
 
   .filter-item select {
     width: 100%;
-    padding: 0.48rem 0.65rem;
+    padding: 0.52rem 0.7rem;
     font-size: 0.9rem;
     font-family: inherit;
+    font-weight: 600;
     color: var(--text-primary);
     background-color: var(--bg-page);
     border: 1px solid var(--border-default);
@@ -233,7 +324,7 @@ const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
   }
 
   .reset-btn {
-    padding: 0.28rem 0.65rem;
+    padding: 0.3rem 0.75rem;
     font-size: 0.8rem;
     font-weight: 700;
     font-family: inherit;
@@ -252,19 +343,19 @@ const hasAiDraft = resorts.some((r) => r.status === 'ai_draft');
   .resort-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.95rem;
+    gap: 1.05rem;
   }
 
   @media (min-width: 720px) {
     .resort-grid {
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.05rem;
+      gap: 1.15rem;
     }
   }
 
   .empty-state {
     margin: 1.5rem 0 0;
-    padding: 1.5rem;
+    padding: 1.75rem;
     text-align: center;
     background-color: var(--bg-surface);
     border: 1px dashed var(--border-default);

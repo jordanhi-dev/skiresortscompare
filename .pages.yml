@@ -117,6 +117,8 @@ content:
               label: 豬苗代站
             - value: fukushima_station
               label: 福島站
+            - value: iiyama_station
+              label: 飯山站
             - value: tokyo_shinjuku
               label: 東京／新宿
 
@@ -149,7 +151,10 @@ content:
             label: 預約規則／備註
             type: text
           - name: url
-            label: 方案或預約網址
+            label: 訂購／預約頁面網址（免預約路線請留空）
+            type: string
+          - name: timetable_url
+            label: 時刻表／路線說明網址（選填，與訂購網址分開）
             type: string
           - name: is_pr
             label: 聯盟行銷／PR 連結（勾選會自動加上 [PR] 與 rel=sponsored）

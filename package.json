@@ -3,12 +3,14 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "日本無車滑雪：巴士套票比價與接駁鬼細節索引站 (MVP)",
+  "description": "日本無車滑雪攻略：巴士套票比價與大眾交通接駁細節索引站 (MVP)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "qa": "node scripts/qa-check.mjs",
+    "qa:links": "node scripts/qa-check.mjs --check-links"
   },
   "dependencies": {
     "astro": "^5.1.0"
