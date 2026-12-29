@@ -15,6 +15,7 @@
 
 ## 2. 目前完成狀態（截至 2026-12-29）
 
+- **正式線上網址**：https://skiresortscompare.pages.dev/ （Cloudflare Pages，已綁定 GitHub `jordanhi-dev/skiresortscompare` `main` 分支自動部署）
 - **網站骨架**：Astro 5 + TypeScript 純靜態輸出（`output: 'static'`），零後端、零資料庫、極簡依賴（僅 `astro`）。
 - **版型與互動**：
   - 首頁（`/`）：緊湊雪景漸層導引條、出發地／類型／地區即時篩選、含地區色條與參考價膠囊的雙欄雪場卡、首頁「找不到你想去的雪場？」許願表單。
@@ -52,10 +53,9 @@ npm run build        # 靜態建置輸出至 dist/
 
 ## 4. 接下來待辦事項（優先順序）
 
-1. **部署到 Cloudflare Pages**：連結 GitHub repository（Build command：`npm run build`、Output directory：`dist`、Node 版本 20+），取得正式公開網址。
-2. **串接零後端表單收單**：替換 `src/components/ResortRequestForm.astro`（首頁許願）與 `src/components/NotifyForm.astro`（內頁通知）的 `action="#placeholder"` 為 Formspree / Tally / Google Form 或 Cloudflare Worker 端點。
-3. **審核 `utopia-saioto`**：確認資料無誤後，透過 Pages CMS 將 `status` 改為 `verified` 並押上 `last_verified` 日期。
-4. **擴充更多雪場**：依 `docs/RESORT_AI_GUIDE.md` 4 大類通則清單新增下一批雪場，每次新增後必跑 `npm run qa:links` 與 `npm run build`。
-5. **第二輪規劃**：
+1. **串接零後端表單收單**：替換 `src/components/ResortRequestForm.astro`（首頁許願）與 `src/components/NotifyForm.astro`（內頁通知）的 `action="#placeholder"` 為 Formspree / Tally / Google Form 或 Cloudflare Worker 端點。
+2. **審核 `utopia-saioto`**：確認資料無誤後，透過 Pages CMS 將 `status` 改為 `verified` 並押上 `last_verified` 日期（Save 後會自動觸發 Cloudflare Pages 更新）。
+3. **擴充更多雪場**：依 `docs/RESORT_AI_GUIDE.md` 4 大類通則清單新增下一批雪場，每次新增後必跑 `npm run qa:links` 與 `npm run build`。
+4. **第二輪規劃**：
    - 於 `scripts/` 實作針對 `patrol_urls` 的 diff 巡邏腳本（有實質異動才呼叫 LLM 開 GitHub PR）。
    - 依需要逐步開放頂部導覽預留的「找雪場」「找教練」模組與日文（`ja`）語系切換。

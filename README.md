@@ -1,6 +1,6 @@
 # 日本無車滑雪：巴士套票比價／接駁鬼細節索引站（MVP 第一輪）
 
-純靜態網站骨架（Astro + TypeScript），不依賴後端資料庫，可直接部署至 Cloudflare Pages。
+純靜態網站骨架（Astro + TypeScript），不依賴後端資料庫，已部署至 Cloudflare Pages：https://skiresortscompare.pages.dev/
 
 ## 專案規格與設計文件
 
