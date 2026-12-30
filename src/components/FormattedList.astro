@@ -1,5 +1,6 @@
 ---
 import { parseFormattedBullets } from '../lib/format';
+import InlineTokens from './InlineTokens.astro';
 
 interface Props {
   text: string | null | undefined;
@@ -31,17 +32,7 @@ const useParagraph =
   fallback ? <p class="fmt-p">{fallback}</p> : null
 ) : useParagraph ? (
   <p class={`fmt-p ${compact ? 'fmt-p--compact' : ''}`}>
-    {items[0].lines[0]?.map((tok) =>
-      tok.type === 'time' ? (
-        <strong class="fmt-time">{tok.value}</strong>
-      ) : tok.type === 'price' ? (
-        <strong class="fmt-price">{tok.value}</strong>
-      ) : tok.type === 'arrow' ? (
-        <span class="fmt-arrow">{tok.value}</span>
-      ) : (
-        tok.value
-      )
-    )}
+    <InlineTokens tokens={items[0].lines[0] ?? []} />
   </p>
 ) : (
   <ul class={`fmt-list ${compact ? 'fmt-list--compact' : ''}`}>
@@ -50,34 +41,14 @@ const useParagraph =
         {item.label && item.lines.length <= 1 && !breakAfterLabel ? (
           <div class="fmt-line">
             <strong class="fmt-label">{item.label}：</strong>
-            {item.lines[0]?.map((tok) =>
-              tok.type === 'time' ? (
-                <strong class="fmt-time">{tok.value}</strong>
-              ) : tok.type === 'price' ? (
-                <strong class="fmt-price">{tok.value}</strong>
-              ) : tok.type === 'arrow' ? (
-                <span class="fmt-arrow">{tok.value}</span>
-              ) : (
-                tok.value
-              )
-            )}
+            <InlineTokens tokens={item.lines[0] ?? []} />
           </div>
         ) : (
           <>
             {item.label && <strong class="fmt-label fmt-label--block">{item.label}</strong>}
             {item.lines.map((line) => (
               <div class="fmt-line">
-                {line.map((tok) =>
-                  tok.type === 'time' ? (
-                    <strong class="fmt-time">{tok.value}</strong>
-                  ) : tok.type === 'price' ? (
-                    <strong class="fmt-price">{tok.value}</strong>
-                  ) : tok.type === 'arrow' ? (
-                    <span class="fmt-arrow">{tok.value}</span>
-                  ) : (
-                    tok.value
-                  )
-                )}
+                <InlineTokens tokens={line} />
               </div>
             ))}
           </>
@@ -114,6 +85,7 @@ const useParagraph =
     font-size: 0.88rem;
     color: var(--text-secondary);
     line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .fmt-p--compact {
@@ -132,28 +104,11 @@ const useParagraph =
     font-size: 0.84rem;
   }
 
+  .fmt-line {
+    text-wrap: pretty;
+  }
+
   .fmt-line + .fmt-line {
     margin-top: 0.18rem;
-  }
-
-  .fmt-time {
-    color: var(--text-primary);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    background-color: #eef4fa;
-    padding: 0.02rem 0.28rem;
-    border-radius: 4px;
-  }
-
-  .fmt-price {
-    color: var(--accent);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .fmt-arrow {
-    color: var(--text-muted);
-    margin: 0 0.14rem;
-    font-weight: 700;
   }
 </style>

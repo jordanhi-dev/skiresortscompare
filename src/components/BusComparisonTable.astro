@@ -4,6 +4,7 @@ import { splitRouteChunks } from '../lib/format';
 import { resolveTransportMode } from '../lib/resorts';
 import ExternalLink from './ExternalLink.astro';
 import FormattedList from './FormattedList.astro';
+import InlineTokens from './InlineTokens.astro';
 import ScheduleCard from './ScheduleCard.astro';
 import ShuttleTrapCard from './ShuttleTrapCard.astro';
 
@@ -161,7 +162,9 @@ const defaultMode: TransportMode =
                         <div class="plan-card__titles">
                           <h3 class="plan-card__title">{pkg.provider}</h3>
                           {pkg.provider_sub?.trim() && (
-                            <p class="plan-card__sub">{pkg.provider_sub}</p>
+                            <p class="plan-card__sub">
+                              <InlineTokens text={pkg.provider_sub} highlight={false} />
+                            </p>
                           )}
                         </div>
                       </div>

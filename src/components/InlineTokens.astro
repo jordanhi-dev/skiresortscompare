@@ -1,0 +1,96 @@
+---
+import { tokenizeInline, type InlineToken } from '../lib/format';
+
+interface Props {
+  tokens?: InlineToken[];
+  text?: string;
+  /** 是否套用金額／時間高亮（備註細字模式可設為 false，僅保留不拆行保護） */
+  highlight?: boolean;
+}
+
+const { tokens, text, highlight = true } = Astro.props;
+const resolvedTokens: InlineToken[] = tokens ?? (text ? tokenizeInline(text) : []);
+---
+
+{resolvedTokens.map((tok) =>
+  tok.type === 'group' ? (
+    <span class="it-nowrap">
+      {(tok.children ?? []).map((child) =>
+        child.type === 'price' ? (
+          highlight ? (
+            <>
+              {child.prefix ?? ''}
+              <strong class="it-price">{child.value}</strong>
+            </>
+          ) : (
+            `${child.prefix ?? ''}${child.value}`
+          )
+        ) : child.type === 'time' ? (
+          highlight ? (
+            <strong class="it-time">{child.value}</strong>
+          ) : (
+            child.value
+          )
+        ) : child.type === 'arrow' ? (
+          <span class="it-arrow">{child.value}</span>
+        ) : (
+          child.value
+        )
+      )}
+    </span>
+  ) : tok.type === 'price' ? (
+    highlight ? (
+      tok.prefix ? (
+        <span class="it-nowrap">
+          {tok.prefix}
+          <strong class="it-price">{tok.value}</strong>
+        </span>
+      ) : (
+        <strong class="it-price">{tok.value}</strong>
+      )
+    ) : (
+      <span class="it-nowrap">{`${tok.prefix ?? ''}${tok.value}`}</span>
+    )
+  ) : tok.type === 'time' ? (
+    highlight ? (
+      <strong class="it-time">{tok.value}</strong>
+    ) : (
+      <span class="it-nowrap">{tok.value}</span>
+    )
+  ) : tok.type === 'nowrap' ? (
+    <span class="it-nowrap">{tok.value}</span>
+  ) : tok.type === 'arrow' ? (
+    <span class="it-arrow">{tok.value}</span>
+  ) : (
+    tok.value
+  )
+)}
+
+<style>
+  .it-nowrap {
+    white-space: nowrap;
+  }
+
+  .it-time {
+    color: var(--text-primary);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background-color: #eef4fa;
+    padding: 0.02rem 0.28rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .it-price {
+    color: var(--accent);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .it-arrow {
+    color: var(--text-muted);
+    margin: 0 0.14rem;
+    font-weight: 700;
+  }
+</style>

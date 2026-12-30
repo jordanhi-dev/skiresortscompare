@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import VerificationBadge from '../../components/VerificationBadge.astro';
+import InlineTokens from '../../components/InlineTokens.astro';
+import { splitRouteChunks } from '../../lib/format';
 import {
   DEPARTURE_CITIES,
   getAllResorts,
@@ -200,7 +202,9 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
                   </div>
 
                   {taglineText && (
-                    <p class="city-card__tagline">{taglineText}</p>
+                    <p class="city-card__tagline">
+                      <InlineTokens text={taglineText} highlight={false} />
+                    </p>
                   )}
 
                   {highlights.length > 0 && (
@@ -247,7 +251,18 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
                             {pkg.provider_sub?.trim() && (
                               <div class="route-row__sub">{pkg.provider_sub}</div>
                             )}
-                            <div class="route-row__path">{pkg.departure_point}</div>
+                            <div class="route-row__path">
+                              {splitRouteChunks(pkg.departure_point).map((chunk) => (
+                                <span class="route-chunk">
+                                  {chunk.sep && (
+                                    <span class={chunk.sep.includes('→') || chunk.sep.includes('⇔') ? 'route-chunk__arrow' : 'route-chunk__dot'}>
+                                      {chunk.sep}
+                                    </span>
+                                  )}
+                                  <span>{chunk.text}</span>
+                                </span>
+                              ))}
+                            </div>
                           </a>
                         </li>
                       );
@@ -1034,9 +1049,29 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
   }
 
   .route-row__path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.25rem;
     font-size: 0.78rem;
     color: var(--text-secondary);
     line-height: 1.45;
+  }
+
+  .route-chunk {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+
+  .route-chunk__arrow {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 0.15rem;
+  }
+
+  .route-chunk__dot {
+    color: var(--text-muted);
   }
 
   .city-card__footer {

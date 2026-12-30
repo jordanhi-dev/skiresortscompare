@@ -104,6 +104,25 @@ function checkBannedTerms(text, scope) {
   }
 }
 
+function checkFormattingRules(text, scope) {
+  if (!text || !text.trim()) return;
+  if (/<br\s*\/?>/i.test(text)) {
+    addError(scope, 'Contains HTML <br> tag — use "；" or "\\n" instead');
+  }
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '（' || ch === '(') {
+      depth++;
+    } else if (ch === '）' || ch === ')') {
+      depth = Math.max(0, depth - 1);
+    } else if (depth > 0 && (ch === '；' || ch === ';')) {
+      addError(scope, 'Contains semicolon "；" inside parentheses — split into a separate bullet or use "、" inside parens');
+      break;
+    }
+  }
+}
+
 // 1. Validate all resort JSON files
 const knownHubs = parseKnownDepartureHubs();
 const jsonFiles = fs
@@ -166,6 +185,8 @@ for (const file of jsonFiles) {
   // Bus packages
   (data.bus_packages ?? []).forEach((pkg, idx) => {
     const scope = `${file} bus_packages[${idx}] (${pkg.provider})`;
+    checkFormattingRules(pkg.availability_note, `${scope}.availability_note`);
+    checkFormattingRules(pkg.schedule_note, `${scope}.schedule_note`);
     checkDeepUrl(pkg.url, `${scope}.url`, { isBookingField: true });
     checkDeepUrl(pkg.info_url, `${scope}.info_url`);
     checkDeepUrl(pkg.timetable_url, `${scope}.timetable_url`);
@@ -208,6 +229,7 @@ for (const file of jsonFiles) {
   // Gotchas
   (data.gotchas ?? []).forEach((g, idx) => {
     const scope = `${file} gotchas[${idx}] (${g.tag})`;
+    checkFormattingRules(g.detail, `${scope}.detail`);
     checkDeepUrl(g.source_url, `${scope}.source_url`);
     trackUrl(g.source_url, `${scope}.source_url`);
   });
@@ -215,6 +237,7 @@ for (const file of jsonFiles) {
   // Ticket deals
   (data.ticket_deals ?? []).forEach((deal, idx) => {
     const scope = `${file} ticket_deals[${idx}] (${deal.title})`;
+    checkFormattingRules(deal.condition, `${scope}.condition`);
     checkDeepUrl(deal.url, `${scope}.url`, { isBookingField: true });
     trackUrl(deal.url, `${scope}.url`);
   });

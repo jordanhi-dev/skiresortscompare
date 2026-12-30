@@ -2,6 +2,7 @@
 import type { ScheduleGroup, TimetableLink } from '../types/resort';
 import { parseNoteLines, splitRouteChunks } from '../lib/format';
 import FormattedList from './FormattedList.astro';
+import InlineTokens from './InlineTokens.astro';
 
 interface Props {
   groups?: ScheduleGroup[];
@@ -136,11 +137,9 @@ const noteLines = parseNoteLines(note);
 
             {g.note?.trim() && (
               <div class="sched-notes sched-notes--group">
-                {parseNoteLines(g.note).map((segs) => (
+                {parseNoteLines(g.note).map((tokens) => (
                   <p class="sched-note">
-                    {segs.map((seg) =>
-                      seg.nowrap ? <span class="sched-nowrap">{seg.text}</span> : seg.text
-                    )}
+                    <InlineTokens tokens={tokens} highlight={false} />
                   </p>
                 ))}
               </div>
@@ -154,11 +153,9 @@ const noteLines = parseNoteLines(note);
 
     {noteLines.length > 0 && (
       <div class="sched-notes">
-        {noteLines.map((segs) => (
+        {noteLines.map((tokens) => (
           <p class="sched-note">
-            {segs.map((seg) =>
-              seg.nowrap ? <span class="sched-nowrap">{seg.text}</span> : seg.text
-            )}
+            <InlineTokens tokens={tokens} highlight={false} />
           </p>
         ))}
       </div>
@@ -475,10 +472,7 @@ const noteLines = parseNoteLines(note);
     font-size: 0.76rem;
     color: var(--text-muted);
     line-height: 1.5;
-  }
-
-  .sched-nowrap {
-    white-space: nowrap;
+    text-wrap: pretty;
   }
 
   .sched-links {

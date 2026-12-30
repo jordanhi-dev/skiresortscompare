@@ -1,5 +1,6 @@
 ---
 import type { ResortData } from '../types/resort';
+import InlineTokens from './InlineTokens.astro';
 import {
   formatVerifiedDate,
   getDepartureLabel,
@@ -70,7 +71,9 @@ const departureSummary = resort.departure_hubs
     </div>
 
     {tagline && (
-      <p class="resort-card__tagline">{tagline}</p>
+      <p class="resort-card__tagline">
+        <InlineTokens text={tagline} highlight={false} />
+      </p>
     )}
 
     {highlights.length > 0 && (

@@ -1,6 +1,7 @@
 ---
 import type { TicketDeal } from '../types/resort';
 import FormattedList from './FormattedList.astro';
+import InlineTokens from './InlineTokens.astro';
 
 interface Props {
   deals: TicketDeal[];
@@ -34,7 +35,7 @@ function getShortPlatform(platform: string): string {
 }
 
 function resolveActionLabel(deal: TicketDeal): string {
-  if (/【原價基準】/.test(deal.title)) return '查看票價 ↗';
+  if (/【原價基準】/.test(deal.title) || deal.deal_tag?.trim() === '原價') return '查看票價 ↗';
   if (/會員/.test(deal.platform)) return '免費註冊 ↗';
   if (/加盟旅宿|LINE/.test(deal.platform)) return '查看方式 ↗';
   if (/Snow Liner|広交|廣交/.test(deal.platform)) return '前往預約 ↗';
@@ -46,6 +47,10 @@ function extractPrice(deal: TicketDeal): { num: string; unit: string; hasYen: bo
     const raw = deal.min_price_jpy.trim();
     const m = raw.match(/^¥?([\d,]+)(.*)$/);
     if (m) return { num: m[1], unit: m[2].trim() || '/日', hasYen: raw.includes('¥') };
+    const offMatch = raw.match(/^(折\s*¥[\d,]+)\s+(.+)$/);
+    if (offMatch) return { num: offMatch[1], unit: offMatch[2].trim(), hasYen: false };
+    const labelMatch = raw.match(/^([^\s]+)\s+(.+)$/);
+    if (labelMatch) return { num: labelMatch[1], unit: labelMatch[2].trim(), hasYen: false };
     return { num: raw, unit: '', hasYen: false };
   }
 
@@ -218,7 +223,9 @@ const rows: DealDisplay[] = deals.map((deal) => {
             </div>
 
             <div id={panelId} class="deal-row__detail" data-deal-panel hidden>
-              <div class="deal-detail-title">{row.deal.title}</div>
+              <div class="deal-detail-title">
+                <InlineTokens text={row.deal.title} />
+              </div>
               <FormattedList text={row.deal.condition} fallback="待核對" compact={true} />
             </div>
           </div>
@@ -490,6 +497,7 @@ const rows: DealDisplay[] = deals.map((deal) => {
     font-size: 0.88rem;
     font-weight: 800;
     color: var(--text-primary);
-    line-height: 1.45;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 </style>

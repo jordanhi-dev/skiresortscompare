@@ -1,6 +1,7 @@
 ---
 import type { GotchaItem } from '../types/resort';
 import FormattedList from './FormattedList.astro';
+import InlineTokens from './InlineTokens.astro';
 
 interface Props {
   gotcha: GotchaItem;
@@ -25,7 +26,9 @@ const badgeText = gotcha.tag?.trim() || meta.fallbackTag;
       <span aria-hidden="true">{meta.icon}</span>
       <span>{badgeText}</span>
     </span>
-    <span class="alert-strip__title">{gotcha.title}</span>
+    <span class="alert-strip__title">
+      <InlineTokens text={gotcha.title} highlight={false} />
+    </span>
     <svg
       class="alert-strip__chevron"
       width="15"
