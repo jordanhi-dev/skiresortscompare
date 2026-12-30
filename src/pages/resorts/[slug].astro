@@ -125,7 +125,7 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
       <section class="panel-section" aria-labelledby="deals-heading">
         <div class="section-header">
           <h2 id="deals-heading">雪票優惠比價</h2>
-          <span class="section-meta">{resort.ticket_deals.length} 筆</span>
+          <span class="section-meta" data-deals-active-count>{resort.ticket_deals.length} 筆</span>
         </div>
         <TicketDealsTable deals={resort.ticket_deals} />
       </section>

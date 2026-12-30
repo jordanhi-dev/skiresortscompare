@@ -1,60 +1,134 @@
 ---
-/**
- * MVP 零後端收單：將下方 FORM_ACTION 替換成 Formspree / Tally / Google Form 端點即可開放表單收單。
- * 例如：const FORM_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
- * 尚未接入端點前，不顯示假輸入框，避免訪客填完才看到「敬請期待」。
- */
-const FORM_ACTION = '';
-const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
+const FORM_ACTION = '/api/request-resort';
 ---
 
 <section class="request-box" aria-labelledby="request-resort-heading">
   <div class="request-box__head">
     <h2 id="request-resort-heading">找不到你想去的雪場？</h2>
-    <span class={`tag ${isFormEnabled ? '' : 'tag--soon'}`}>
-      {isFormEnabled ? '許願收錄' : '許願功能準備中'}
-    </span>
+    <span class="tag tag--accent">許願收錄</span>
   </div>
 
-  {isFormEnabled ? (
-    <>
-      <p class="request-box__desc">
-        留下想查搭車交通與雪票優惠的雪場名稱與 Email，我們每週整理清單並優先補上；上線時會通知你。
-      </p>
+  <p class="request-box__desc">
+    留下想查搭車交通與雪票優惠的雪場名稱與 Email，我們每週整理清單並優先補上；上線時會寄信通知你。
+  </p>
 
-      <form class="request-form" method="post" action={FORM_ACTION}>
-        <div class="request-form__grid">
-          <label class="req-field">
-            <span>雪場名稱</span>
-            <input
-              name="resort_name"
-              type="text"
-              placeholder="例如：藏王溫泉、白馬五龍、妙高杉之原"
-              required
-            />
-          </label>
+  <form
+    class="request-form"
+    method="post"
+    action={FORM_ACTION}
+    data-ajax-form
+    novalidate
+  >
+    <!-- Anti-spam honeypot field (hidden from humans) -->
+    <div class="hp-field" aria-hidden="true">
+      <label for="request-hp-website">Website</label>
+      <input
+        id="request-hp-website"
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
 
-          <label class="req-field">
-            <span>Email</span>
-            <input
-              name="email"
-              type="email"
-              placeholder="整理完成時通知你"
-              autocomplete="email"
-              required
-            />
-          </label>
+    <div class="request-form__grid">
+      <label class="req-field">
+        <span>雪場名稱</span>
+        <input
+          name="resort_name"
+          type="text"
+          placeholder="例如：藏王溫泉、白馬五龍、越後湯澤"
+          minlength="2"
+          maxlength="80"
+          required
+        />
+      </label>
 
-          <button type="submit" class="req-submit">送出申請</button>
-        </div>
-      </form>
-    </>
-  ) : (
-    <p class="request-box__desc request-box__desc--solo">
-      我們正持續擴充日本各區不自駕雪場攻略。線上雪場許願表單正在準備中，開放後即可直接點名想查的雪場，目前暫不需填寫資料。
-    </p>
-  )}
+      <label class="req-field">
+        <span>Email</span>
+        <input
+          name="email"
+          type="email"
+          placeholder="整理完成時通知你"
+          autocomplete="email"
+          required
+        />
+      </label>
+
+      <button type="submit" class="req-submit" data-submit-btn>送出申請</button>
+    </div>
+
+    <p class="form-feedback" data-form-feedback role="status" aria-live="polite" hidden></p>
+  </form>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.request-form[data-ajax-form]').forEach((form) => {
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+    const feedback = form.querySelector<HTMLElement>('[data-form-feedback]');
+    const resortInput = form.querySelector<HTMLInputElement>('input[name="resort_name"]');
+    const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+    if (!btn || !feedback || !resortInput || !emailInput) return;
+
+    const showFeedback = (msg: string, tone: 'success' | 'error') => {
+      feedback.textContent = msg;
+      feedback.className = `form-feedback form-feedback--${tone}`;
+      feedback.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resortName = resortInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if (resortName.length < 2) {
+        showFeedback('請輸入想查詢的雪場名稱（至少 2 字）。', 'error');
+        resortInput.focus();
+        return;
+      }
+      if (!email || !emailInput.checkValidity()) {
+        showFeedback('請輸入正確的 Email 格式。', 'error');
+        emailInput.focus();
+        return;
+      }
+
+      const defaultLabel = btn.textContent || '送出申請';
+      btn.disabled = true;
+      btn.textContent = '送出中…';
+      feedback.hidden = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            resort_name: resortName,
+            email,
+            website: form.querySelector<HTMLInputElement>('input[name="website"]')?.value ?? '',
+          }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          message?: string;
+          error?: string;
+        };
+
+        if (res.ok && data.ok) {
+          showFeedback(`✓ ${data.message || '已收到您的許願！'}`, 'success');
+          resortInput.value = '';
+          emailInput.value = '';
+        } else {
+          showFeedback(data.error || '送出失敗，請稍後再試。', 'error');
+        }
+      } catch {
+        showFeedback('網路連線異常，請稍後再試。', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultLabel;
+      }
+    });
+  });
+</script>
 
 <style>
   .request-box {
@@ -80,12 +154,6 @@ const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
     color: var(--text-primary);
   }
 
-  .tag--soon {
-    background-color: var(--bg-subtle);
-    color: var(--text-muted);
-    border: 1px solid var(--border-light);
-  }
-
   .request-box__desc {
     margin: 0 0 0.9rem;
     font-size: 0.86rem;
@@ -93,8 +161,12 @@ const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
     line-height: 1.6;
   }
 
-  .request-box__desc--solo {
-    margin-bottom: 0;
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .request-form__grid {
@@ -150,10 +222,37 @@ const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
     font-family: inherit;
     cursor: pointer;
     white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
   }
 
-  .req-submit:hover {
+  .req-submit:hover:not(:disabled) {
     background-color: var(--accent);
     border-color: var(--accent);
+  }
+
+  .req-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .form-feedback {
+    margin: 0.7rem 0 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .form-feedback--success {
+    background-color: var(--green-bg);
+    color: var(--green-text);
+    border: 1px solid #a7f3d0;
+  }
+
+  .form-feedback--error {
+    background-color: var(--red-bg);
+    color: var(--red-text);
+    border: 1px solid #fecaca;
   }
 </style>

@@ -117,6 +117,13 @@ function resolveTag(deal: TicketDeal): { label: string; tone: DealDisplay['tagTo
   return { label: '常時', tone: 'regular' };
 }
 
+const buildTodayJst = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Tokyo',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(new Date());
+
 const rows: DealDisplay[] = deals.map((deal) => {
   const price = extractPrice(deal);
   const tag = resolveTag(deal);
@@ -131,12 +138,19 @@ const rows: DealDisplay[] = deals.map((deal) => {
     actionLabel: resolveActionLabel(deal),
   };
 });
+
+const initialActiveRows = rows.filter(
+  (r) => !r.deal.expires_at || buildTodayJst <= r.deal.expires_at
+);
+const initialExpiredRows = rows.filter(
+  (r) => Boolean(r.deal.expires_at) && buildTodayJst > (r.deal.expires_at as string)
+);
 ---
 
 {rows.length === 0 ? (
   <p class="empty-inline">目前尚未收錄優惠票組合。</p>
 ) : (
-  <div class="deals-table" role="region" aria-label="雪票比價清單">
+  <div class="deals-table" role="region" aria-label="雪票比價清單" data-deals-table>
     <div class="deals-head" aria-hidden="true">
       <span>網站</span>
       <span class="deals-head__price">最低價</span>
@@ -144,8 +158,8 @@ const rows: DealDisplay[] = deals.map((deal) => {
       <span class="deals-head__act">動作</span>
     </div>
 
-    <div class="deals-rows">
-      {rows.map((row, idx) => {
+    <div class="deals-rows" data-deals-active>
+      {initialActiveRows.map((row, idx) => {
         const panelId = `deal-detail-${idx}`;
         const hasUrl = Boolean(row.deal.url?.trim());
         const relAttr = row.deal.is_pr
@@ -153,7 +167,11 @@ const rows: DealDisplay[] = deals.map((deal) => {
           : 'noopener noreferrer';
 
         return (
-          <div class="deal-row" data-deal-row>
+          <div
+            class="deal-row"
+            data-deal-row
+            data-expires-at={row.deal.expires_at ?? ''}
+          >
             <div class="deal-row__main">
               <div class="deal-col-site">
                 <strong class="deal-site">{row.shortSite}</strong>
@@ -173,7 +191,7 @@ const rows: DealDisplay[] = deals.map((deal) => {
               </div>
 
               <div class="deal-col-tag">
-                <span class={`deal-badge deal-badge--${row.tagTone}`}>
+                <span class={`deal-badge deal-badge--${row.tagTone}`} data-deal-badge>
                   {row.tagLabel}
                 </span>
               </div>
@@ -233,10 +251,109 @@ const rows: DealDisplay[] = deals.map((deal) => {
         );
       })}
     </div>
+
+    <details
+      class="deals-expired"
+      data-deals-expired
+      hidden={initialExpiredRows.length === 0}
+    >
+      <summary class="deals-expired__summary">
+        <span>已截止優惠（<span data-deals-expired-count>{initialExpiredRows.length}</span> 筆）</span>
+        <span class="deals-expired__hint">依日本時間自動隱藏</span>
+      </summary>
+      <div class="deals-rows deals-rows--expired" data-deals-expired-list>
+        {initialExpiredRows.map((row, idx) => {
+          const panelId = `deal-detail-exp-${idx}`;
+          const hasUrl = Boolean(row.deal.url?.trim());
+          const relAttr = row.deal.is_pr
+            ? 'sponsored noopener noreferrer'
+            : 'noopener noreferrer';
+
+          return (
+            <div class="deal-row deal-row--expired" data-deal-row>
+              <div class="deal-row__main">
+                <div class="deal-col-site">
+                  <strong class="deal-site">{row.shortSite}</strong>
+                  {row.deal.is_pr && (
+                    <span class="pr-tag" title="聯盟行銷／PR 連結">[PR]</span>
+                  )}
+                </div>
+
+                <div class="deal-col-price">
+                  <span class="deal-price">
+                    {row.hasYen && <span class="deal-unit">¥</span>}
+                    <span class="deal-num">{row.priceNum}</span>
+                  </span>
+                  {row.priceUnit && (
+                    <span class="deal-unit deal-unit--suffix">{row.priceUnit}</span>
+                  )}
+                </div>
+
+                <div class="deal-col-tag">
+                  <span class="deal-badge deal-badge--expired" data-deal-badge>已截止</span>
+                </div>
+
+                <div class="deal-col-actions">
+                  <button
+                    type="button"
+                    class="deal-detail-btn"
+                    data-deal-toggle
+                    aria-expanded="false"
+                    aria-controls={panelId}
+                  >
+                    <svg
+                      class="deal-help-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" />
+                      <path
+                        d="M6.25 6.35a1.85 1.85 0 0 1 3.55.72c0 1.05-1.3 1.4-1.65 2.08a1.2 1.2 0 0 0-.15.55"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="8" cy="11.75" r="0.85" fill="currentColor" />
+                    </svg>
+                    <span data-deal-toggle-text>詳情</span>
+                  </button>
+
+                  {hasUrl ? (
+                    <a
+                      href={row.deal.url}
+                      target="_blank"
+                      rel={relAttr}
+                      class="deal-go-btn deal-go-btn--expired"
+                    >
+                      查看頁面 ↗
+                    </a>
+                  ) : (
+                    <span class="deal-go-btn deal-go-btn--disabled" aria-disabled="true">
+                      已截止
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div id={panelId} class="deal-row__detail" data-deal-panel hidden>
+                <div class="deal-detail-title">
+                  <InlineTokens text={row.deal.title} />
+                </div>
+                <FormattedList text={row.deal.condition} fallback="待核對" compact={true} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </details>
   </div>
 )}
 
 <script>
+  // 1. Expand/collapse detail toggle
   document.querySelectorAll<HTMLElement>('[data-deal-row]').forEach((row) => {
     const btn = row.querySelector<HTMLButtonElement>('[data-deal-toggle]');
     const panel = row.querySelector<HTMLElement>('[data-deal-panel]');
@@ -251,6 +368,50 @@ const rows: DealDisplay[] = deals.map((deal) => {
       panel.hidden = !next;
       if (txt) txt.textContent = next ? '收合' : '詳情';
     });
+  });
+
+  // 2. Client-side JST auto-expiry check (so static builds hide expired early-bird deals immediately at 00:00 JST)
+  const todayJst = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+
+  document.querySelectorAll<HTMLElement>('[data-deals-table]').forEach((table) => {
+    const activeWrap = table.querySelector<HTMLElement>('[data-deals-active]');
+    const expiredDetails = table.querySelector<HTMLElement>('[data-deals-expired]');
+    const expiredList = table.querySelector<HTMLElement>('[data-deals-expired-list]');
+    const expiredCountEl = table.querySelector<HTMLElement>('[data-deals-expired-count]');
+    if (!activeWrap || !expiredDetails || !expiredList) return;
+
+    const activeRows = Array.from(activeWrap.querySelectorAll<HTMLElement>('[data-deal-row]'));
+    activeRows.forEach((row) => {
+      const exp = row.dataset.expiresAt?.trim();
+      if (exp && todayJst > exp) {
+        row.classList.add('deal-row--expired');
+        const badge = row.querySelector<HTMLElement>('[data-deal-badge]');
+        if (badge) {
+          badge.className = 'deal-badge deal-badge--expired';
+          badge.textContent = '已截止';
+        }
+        const goBtn = row.querySelector<HTMLAnchorElement>('.deal-go-btn');
+        if (goBtn) {
+          goBtn.classList.add('deal-go-btn--expired');
+          goBtn.textContent = '查看頁面 ↗';
+        }
+        expiredList.appendChild(row);
+      }
+    });
+
+    const remainingActive = activeWrap.querySelectorAll('[data-deal-row]').length;
+    const totalExpired = expiredList.querySelectorAll('[data-deal-row]').length;
+    if (expiredCountEl) expiredCountEl.textContent = String(totalExpired);
+    expiredDetails.hidden = totalExpired === 0;
+
+    const section = table.closest('section');
+    const countMeta = section?.querySelector<HTMLElement>('[data-deals-active-count]');
+    if (countMeta) countMeta.textContent = `${remainingActive} 筆`;
   });
 </script>
 
@@ -422,6 +583,12 @@ const rows: DealDisplay[] = deals.map((deal) => {
     color: var(--text-muted);
   }
 
+  .deal-badge--expired {
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+
   .deal-col-actions {
     grid-area: actions;
     display: flex;
@@ -480,10 +647,57 @@ const rows: DealDisplay[] = deals.map((deal) => {
     color: #ffffff;
   }
 
+  .deal-go-btn--expired {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+  }
+
+  .deal-go-btn--expired:hover {
+    background-color: var(--border-light);
+    color: var(--text-primary);
+  }
+
   .deal-go-btn--disabled {
     background-color: var(--bg-subtle);
     color: var(--text-muted);
     cursor: not-allowed;
+  }
+
+  .deals-expired {
+    border-top: 1px dashed var(--border-default);
+    background-color: #fafbfc;
+  }
+
+  .deals-expired__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.62rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .deals-expired__summary:hover {
+    color: var(--text-secondary);
+  }
+
+  .deals-expired__hint {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+
+  .deal-row--expired {
+    opacity: 0.72;
+  }
+
+  .deal-row--expired .deal-num {
+    text-decoration: line-through;
+    color: var(--text-muted);
   }
 
   .deal-row__detail {

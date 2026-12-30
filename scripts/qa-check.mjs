@@ -235,11 +235,25 @@ for (const file of jsonFiles) {
   });
 
   // Ticket deals
+  const todayJst = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+
   (data.ticket_deals ?? []).forEach((deal, idx) => {
     const scope = `${file} ticket_deals[${idx}] (${deal.title})`;
     checkFormattingRules(deal.condition, `${scope}.condition`);
     checkDeepUrl(deal.url, `${scope}.url`, { isBookingField: true });
     trackUrl(deal.url, `${scope}.url`);
+    if (deal.expires_at) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(deal.expires_at)) {
+        addError(`${scope}.expires_at`, `Invalid date "${deal.expires_at}" (expected YYYY-MM-DD)`);
+      } else if (todayJst > deal.expires_at) {
+        addWarning(`${scope}.expires_at`, `Expired on ${deal.expires_at} (today JST: ${todayJst}) — consider removing or updating`);
+      }
+    }
   });
 
   // Patrol URLs

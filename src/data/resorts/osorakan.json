@@ -162,6 +162,7 @@
       "platform": "樂天旅遊體驗（Rakuten Travel Experiences）",
       "min_price_jpy": "¥4,400/張 券後",
       "deal_tag": "限時",
+      "expires_at": "2027-02-01",
       "condition": "單張特價：原價 ¥7,200（1 日券 ¥6,200＋餐券 ¥1,000）特價 ¥5,400；折抵試算：單張未達滿 ¥8,000 門檻，買 2 張 ¥10,800 折 ¥2,000 → ¥8,800；限量波段：第 1 波 2026/12/15 10:00–2027/2/1 09:59（須先領券並於結帳勾選）；取票與押金：支援當日即時電子票（到窗口前勿提早滑動使用），現場另付押金 ¥500",
       "url": "https://experiences.travel.rakuten.co.jp/experiences/63534",
       "is_pr": false
@@ -171,6 +172,7 @@
       "platform": "SURF&SNOW（電子雪票 スマリフ）",
       "min_price_jpy": "¥4,000/日",
       "deal_tag": "早鳥",
+      "expires_at": "2026-12-31",
       "condition": "含餐券方案：平日 ¥4,700／全日 ¥5,400；優惠幅度：較原價省 ¥1,300–¥1,500（20%–27% OFF）；早鳥截止：2026/12/31 止；IC 卡押金：現場兌換另付 ¥500",
       "url": "https://surfsnow.jp/guide/htm/r0922tk.htm",
       "is_pr": false
@@ -180,6 +182,7 @@
       "platform": "WINTER PLUS",
       "min_price_jpy": "¥4,000/日",
       "deal_tag": "早鳥",
+      "expires_at": "2027-03-31",
       "condition": "含餐券方案：平日 ¥4,700／全日 ¥5,400（20%–27% OFF）；適用期間：2026/12/1–2027/3/31；取票與押金：可選電子兌換券免運費，現場兌換另付押金 ¥500",
       "url": "https://www.winterplus.jp/ski/ski_detail.cfm?skiarea_code=osorakan",
       "is_pr": false

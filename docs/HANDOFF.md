@@ -23,7 +23,8 @@
   - **雪場內頁（`/resorts/[slug]/`）**：
     - 精簡手機首屏頂部列：雪場名稱旁直接附 **`雪場官網 ↗`** 膠囊連結與驗證狀態標籤；長篇說明推至頁底。
     - 交通二選一 Segmented Tab（`BusComparisonTable.astro` + `ScheduleCard.astro`）：**「滑雪巴士團（套票比價）」** vs **「大眾交通＋雪場接駁（自行轉乘 JR／巴士）」**（全面移除「交通自理」字眼）；方案標題採中文主標（`provider`）＋次要日文／票種副標（`provider_sub`）防斷行，路線統一為純 `地點 → 地點`（全站含 `/cities/` 皆於 `src/lib/format.ts` 限制僅在箭頭／頓點處換行）；**「🕒 去回程關鍵班次」**採結構化對齊排表（`schedule_groups`），支援 **`假日｜平日`** 切換鈕（含各日型專屬 `note` 同步切換）、固定欄寬對齊（`去`／`回`／`↳` ＋交通工具編號＋等寬時間＋純起訖地點）、多班次不拆行時間膠囊與分號自動換行備註；有停靠站一律置於備註首行並統一以 **`停靠：`** 開頭（每站含專屬備註整體防拆行）；右側主按鈕直連訂票系統（`前往預約 ↗`／`前往購票 ↗`），業者完整說明頁（`info_url`）與時刻表降級為次要小字連結。
-    - 雪票 4 欄漸進式比價表（`TicketDealsTable.astro`）：預設只顯示 **網站、最低價、標籤（限時／早鳥／限定／常時）、詳情展開＋情境按鈕（前往購買／前往預約／免費註冊／查看方式／查看票價 ↗）**，9 個雪場皆已補齊 `min_price_jpy`／`deal_tag`、精簡展開標題，並將完整條件重整為 **`短標籤：精簡事實`** 逐條換行。
+    - 雪票 4 欄漸進式比價表（`TicketDealsTable.astro`）：預設只顯示 **網站、最低價、標籤（限時／早鳥／限定／常時）、詳情展開（問號圖示）＋情境按鈕（前往購買／前往預約／免費註冊／查看方式／查看票價 ↗）**，9 個雪場皆已補齊 `min_price_jpy`／`deal_tag`、精簡展開標題，並將完整條件重整為 **`短標籤：精簡事實`** 逐條換行；支援 `expires_at`（`YYYY-MM-DD`，依日本時間 JST 於建置與瀏覽器端雙重判斷），逾期優惠自動收至底部「已截止優惠」折疊區，且 `npm run qa` 會發出提醒。
+    - **表單收單（Cloudflare Pages Functions + D1）**：已實作 `functions/api/subscribe.ts`（內頁訂閱）與 `functions/api/request-resort.ts`（首頁許願），搭配 `migrations/0001_init.sql`（`subscriptions`、`resort_requests` 兩張表）與前端 `fetch` 送出不跳轉、防重複與蜜罐防呆；於 Cloudflare 後台建好 D1 並將 Binding 名稱設為 `DB` 即可正式寫入。
     - **全站斷字保護引擎（`src/lib/format.ts` + `InlineTokens.astro`，詳見 `docs/DESIGN_SYSTEM.md` §3.5）**：統一套用於全站內文、標題、簡介與備註，自動保護短括弧、短引號、兩字英文專名（如 `BunkLodge NEKOMA`）、金額與前綴／單位（如 `平日 ¥4,000`、`折 ¥2,000`、`¥4,400／張`）、時間／日期區間與 `% OFF` 不折斷，並於 `qa-check.mjs` 加入 `<br>` 與括弧內分號防呆。
     - 所有注意事項（`ShuttleTrapCard.astro`）改為 **「前置徽章＋單行短標題」1 行可展開警示條**；全站日文專有名詞採 **「繁體中文（日文原名）」** 雙語標註。
     - 右固定側欄：**一日總花費參考卡（`budget_summary`）**採精簡單行加總列（多項以藍色圓形 `+` 圖示對齊、金額保留藍色粗體高亮且不換行）、**雪場推薦（優先列同區雪場，再列其他地區）**、**精簡通知訂閱卡**。
@@ -65,7 +66,7 @@ npm run build        # 靜態建置輸出至 dist/
 ## 4. 接下來待辦事項（優先順序）
 
 1. **逐一人工核對 9 個雪場**：親身確認或於 Pages CMS 審核無誤後，將 `status` 改為 `verified` 並押上 `last_verified` 日期（Save 後自動觸發 Cloudflare Pages 更新）。
-2. **串接零後端表單收單**：於 `src/components/ResortRequestForm.astro`（首頁許願）與 `src/components/NotifyForm.astro`（內頁通知）填入 `FORM_ACTION`（Formspree / Tally / Google Form 或 Cloudflare Worker 端點）即可自動顯示表單收單；未填入前不顯示假輸入框。
+2. **於 Cloudflare 後台完成 D1 綁定（一次性 2 分鐘設定）**：建立 D1 資料庫（例 `skiresortscompare-db`）→ 執行 `migrations/0001_init.sql` → 至 Pages 專案 `Settings > Bindings` 新增 D1 Binding（Variable name 填 `DB`）後重新部署。
 3. **擴充下一批熱門雪場與城市樞紐**：依 `docs/RESORT_AI_GUIDE.md` 批次新增越後湯澤（新潟）、白馬／志賀高原（長野）、札幌（北海道）、山形藏王（東北）等熱門出發城市與雪場。
 4. **第二輪規劃**：
    - 於 `scripts/` 實作針對 `patrol_urls` 的定期 diff 巡邏腳本（有實質異動才開 GitHub PR）。

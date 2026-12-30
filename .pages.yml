@@ -293,6 +293,11 @@ content:
           - name: deal_tag
             label: 標籤（選填，例：早鳥、限時、常時）
             type: string
+          - name: expires_at
+            label: 優惠截止日（YYYY-MM-DD，選填；逾期自動移至已截止區）
+            type: date
+            options:
+              format: yyyy-MM-dd
           - name: condition
             label: 適用條件／備註
             type: text

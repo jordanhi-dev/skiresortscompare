@@ -233,6 +233,11 @@
             "type": "string",
             "description": "比價表標籤（選填，例：早鳥、限時、常時、限定）"
           },
+          "expires_at": {
+            "type": ["string", "null"],
+            "format": "date",
+            "description": "優惠販售或適用截止日（YYYY-MM-DD，日本時間含當日有效；逾期後前端自動移至底部已截止區）"
+          },
           "condition": { "type": "string" },
           "url": { "type": "string" },
           "is_pr": { "type": "boolean" }

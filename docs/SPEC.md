@@ -54,11 +54,11 @@
 
 ---
 
-## 5. 零後端表單與驗證迴圈
+## 5. 輕量表單收單與驗證迴圈（Cloudflare Pages Functions + D1）
 
-- **首頁許願表單**（`src/components/ResortRequestForm.astro`）：收集「雪場名稱＋Email」，用來驗證使用者是否真的有新雪場查詢需求。
-- **內頁通知表單**（`src/components/NotifyForm.astro`）：收集「Email＋隱藏欄位 `resort_slug`」，供未來通知空位與新優惠。
-- **串接方式**：兩者皆採標準 HTML `<form method="post" action="#placeholder">`，待取得 Formspree / Tally / Google Form / Cloudflare Worker 端點後，直接替換 `action` 即可零後端收單。
+- **首頁許願表單**（`src/components/ResortRequestForm.astro` → `POST /api/request-resort`）：收集「雪場名稱＋Email」寫入 D1 `resort_requests` 表，送出不跳轉、自動防重複與蜜罐防機器人。
+- **內頁通知表單**（`src/components/NotifyForm.astro` → `POST /api/subscribe`）：收集「Email＋隱藏欄位 `resort_slug`」寫入 D1 `subscriptions` 表，供後續優惠／班次更新時發信通知（預留 `unsubscribed_at` 供一鍵退訂）。
+- **靜態架構不變**：Astro 維持 `output: 'static'`，僅由 Cloudflare Pages 自動部署根目錄 `functions/api/*.ts` 並綁定 D1（變數名稱 `DB`，建表腳本位於 `migrations/0001_init.sql`）。
 
 ---
 

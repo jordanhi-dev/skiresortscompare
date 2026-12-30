@@ -6,59 +6,121 @@ interface Props {
 }
 
 const { resortSlug, resortName, compact = false } = Astro.props;
-
-/**
- * 表單串接預留：將下方 FORM_ACTION 改為 Formspree / Tally / Cloudflare Worker 端點即可啟用。
- * 尚未接入端點前，不顯示假輸入框，避免訪客填完才看到「敬請期待」。
- */
-const FORM_ACTION = '';
-const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
+const FORM_ACTION = '/api/subscribe';
 ---
 
 <section class={`notify-box ${compact ? 'notify-box--compact' : ''}`} aria-labelledby="notify-heading">
   <div class="notify-box__head">
-    <h2 id="notify-heading">有空位／新優惠通知我</h2>
-    <span class={`tag ${isFormEnabled ? '' : 'tag--soon'}`}>
-      {isFormEnabled ? '即時通知' : '準備中'}
-    </span>
+    <h2 id="notify-heading">有新優惠／班次異動通知我</h2>
+    <span class="tag tag--accent">免費登記</span>
   </div>
 
-  {isFormEnabled ? (
-    <>
-      <p class="notify-box__desc">
-        「{resortName}」有新班次或雪票優惠更新時通知我。
-      </p>
+  <p class="notify-box__desc">
+    「{resortName}」有新早鳥優惠、時刻表或接駁規則更新時寄信通知你。
+  </p>
 
-      <form class="notify-form" method="post" action={FORM_ACTION}>
-        <input type="hidden" name="resort_slug" value={resortSlug} />
+  <form
+    class="notify-form"
+    method="post"
+    action={FORM_ACTION}
+    data-ajax-form
+    novalidate
+  >
+    <input type="hidden" name="resort_slug" value={resortSlug} />
 
-        <div class="notify-form__fields">
-          <label class="sr-only" for={`notify-email-${resortSlug}`}>Email</label>
-          <input
-            id={`notify-email-${resortSlug}`}
-            name="email"
-            type="email"
-            placeholder="輸入您的 Email"
-            autocomplete="email"
-            required
-          />
-          <button type="submit" class="notify-btn">登記通知</button>
-        </div>
-      </form>
-    </>
-  ) : (
-    <p class="notify-box__desc notify-box__desc--solo">
-      「{resortName}」新班次與雪票優惠 Email 通知功能正在準備中，開放後即可登記，目前暫不需填寫 Email。
-    </p>
-  )}
+    <!-- Anti-spam honeypot field (hidden from humans) -->
+    <div class="hp-field" aria-hidden="true">
+      <label for={`notify-hp-${resortSlug}`}>Website</label>
+      <input
+        id={`notify-hp-${resortSlug}`}
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="notify-form__fields">
+      <label class="sr-only" for={`notify-email-${resortSlug}`}>Email</label>
+      <input
+        id={`notify-email-${resortSlug}`}
+        name="email"
+        type="email"
+        placeholder="輸入您的 Email"
+        autocomplete="email"
+        required
+      />
+      <button type="submit" class="notify-btn" data-submit-btn>登記通知</button>
+    </div>
+
+    <p class="form-feedback" data-form-feedback role="status" aria-live="polite" hidden></p>
+  </form>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.notify-form[data-ajax-form]').forEach((form) => {
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+    const feedback = form.querySelector<HTMLElement>('[data-form-feedback]');
+    const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+    if (!btn || !feedback || !emailInput) return;
+
+    const showFeedback = (msg: string, tone: 'success' | 'error') => {
+      feedback.textContent = msg;
+      feedback.className = `form-feedback form-feedback--${tone}`;
+      feedback.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email || !emailInput.checkValidity()) {
+        showFeedback('請輸入正確的 Email 格式。', 'error');
+        emailInput.focus();
+        return;
+      }
+
+      const defaultLabel = btn.textContent || '登記通知';
+      btn.disabled = true;
+      btn.textContent = '送出中…';
+      feedback.hidden = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            resort_slug: form.querySelector<HTMLInputElement>('input[name="resort_slug"]')?.value ?? '',
+            website: form.querySelector<HTMLInputElement>('input[name="website"]')?.value ?? '',
+          }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          message?: string;
+          error?: string;
+        };
+
+        if (res.ok && data.ok) {
+          showFeedback(`✓ ${data.message || '已登記通知！'}`, 'success');
+          emailInput.value = '';
+        } else {
+          showFeedback(data.error || '送出失敗，請稍後再試。', 'error');
+        }
+      } catch {
+        showFeedback('網路連線異常，請稍後再試。', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultLabel;
+      }
+    });
+  });
+</script>
 
 <style>
   .notify-box {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
     padding: 1rem 1.1rem;
   }
 
@@ -72,15 +134,9 @@ const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
 
   .notify-box__head h2 {
     margin: 0;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     font-weight: 800;
     color: var(--text-primary);
-  }
-
-  .tag--soon {
-    background-color: var(--bg-subtle);
-    color: var(--text-muted);
-    border: 1px solid var(--border-light);
   }
 
   .notify-box__desc {
@@ -90,8 +146,12 @@ const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
     line-height: 1.55;
   }
 
-  .notify-box__desc--solo {
-    margin-bottom: 0;
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .notify-form__fields {
@@ -129,11 +189,38 @@ const isFormEnabled = Boolean(FORM_ACTION && FORM_ACTION !== '#placeholder');
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
   }
 
-  .notify-btn:hover {
+  .notify-btn:hover:not(:disabled) {
     background-color: var(--accent);
     border-color: var(--accent);
+  }
+
+  .notify-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .form-feedback {
+    margin: 0.55rem 0 0;
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .form-feedback--success {
+    background-color: var(--green-bg);
+    color: var(--green-text);
+    border: 1px solid #a7f3d0;
+  }
+
+  .form-feedback--error {
+    background-color: var(--red-bg);
+    color: var(--red-text);
+    border: 1px solid #fecaca;
   }
 
   .sr-only {

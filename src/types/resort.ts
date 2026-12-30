@@ -90,6 +90,8 @@ export interface TicketDeal {
   platform: string;
   min_price_jpy?: string;
   deal_tag?: string;
+  /** 優惠販售或適用截止日（YYYY-MM-DD，依日本時間 JST 含當日有效；逾期後前端自動移至「已截止」折疊區） */
+  expires_at?: string | null;
   condition: string;
   url: string;
   is_pr: boolean;

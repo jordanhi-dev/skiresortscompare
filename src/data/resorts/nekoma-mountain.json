@@ -111,6 +111,7 @@
       "platform": "樂天旅遊體驗（Rakuten Travel Experiences）",
       "min_price_jpy": "¥4,900/張 券後",
       "deal_tag": "限時",
+      "expires_at": "2027-03-31",
       "condition": "比價基準：窗口 ¥6,500／預售 ¥5,900／套券後約 ¥4,900（效期至 2027/3/31）；折抵試算：單張 ¥5,900 未達門檻，買 2 張 ¥11,800 折 ¥2,000 → ¥9,800；限量波段：第 1 波 2026/12/15 10:00–2027/2/1 09:59（4,000 名），第 2 波 2027/2/1 10:00 起；使用方式：須先領券並於結帳時手動勾選",
       "url": "https://experiences.travel.rakuten.co.jp/experiences/63432",
       "is_pr": true
@@ -120,6 +121,7 @@
       "platform": "SURF&SNOW（電子雪票 スマリフ）",
       "min_price_jpy": "¥5,900/日",
       "deal_tag": "早鳥",
+      "expires_at": "2027-03-31",
       "condition": "單券票價：大人 ¥6,500 → ¥5,900（9% OFF），中高生 ¥4,200、小學生 ¥2,700；含租借套組：1 日券＋雪具租借 ¥12,000 → ¥10,900；取票與售期：免運電子票，販售至 2027/3/31",
       "url": "https://surfsnow.jp/guide/htm/r0275tk.htm",
       "is_pr": false

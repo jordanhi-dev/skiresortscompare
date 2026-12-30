@@ -93,6 +93,7 @@
       "platform": "SURF&SNOW",
       "min_price_jpy": "¥7,000/日",
       "deal_tag": "早鳥",
+      "expires_at": "2027-01-31",
       "condition": "適用範圍：斑尾高原＋東急唐格拉姆（タングラム）全山（含樹林粉雪區）；早鳥截止：2027/1/31 止（限量售完為止）；IC 卡押金：現場領卡另付 ¥500（歸還退還）",
       "url": "https://surfsnow.jp/guide/htm/r0202tk.htm",
       "is_pr": false
@@ -102,6 +103,7 @@
       "platform": "WINTER PLUS",
       "min_price_jpy": "¥7,000/日",
       "deal_tag": "早鳥",
+      "expires_at": "2026-12-31",
       "condition": "適用對象：大人（中學生以上），2026–27 全季有效；早鳥截止：2026/12/31 止；郵寄提醒：實體 IC 卡須日本境內收件，約 3 營業日出貨",
       "url": "https://www.winterplus.jp/ski/ski_detail.cfm?skiarea_code=madarao",
       "is_pr": false
