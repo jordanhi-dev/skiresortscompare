@@ -1,0 +1,495 @@
+---
+import type { TicketDeal } from '../types/resort';
+import FormattedList from './FormattedList.astro';
+
+interface Props {
+  deals: TicketDeal[];
+}
+
+const { deals } = Astro.props;
+
+interface DealDisplay {
+  deal: TicketDeal;
+  shortSite: string;
+  priceNum: string;
+  priceUnit: string;
+  hasYen: boolean;
+  tagLabel: string;
+  tagTone: 'limited' | 'early' | 'special' | 'regular';
+  actionLabel: string;
+}
+
+function getShortPlatform(platform: string): string {
+  const p = platform?.trim() || '雪場官網';
+  if (/樂天|Rakuten/i.test(p)) return '樂天體驗';
+  if (/SURF&SNOW/i.test(p)) return 'SURF&SNOW';
+  if (/WINTER PLUS/i.test(p)) return 'WINTER PLUS';
+  if (/アソビュー|asoview/i.test(p)) return 'Asoview';
+  if (/Snow Liner|広交|廣交/i.test(p)) return '廣交套票';
+  if (/會員/i.test(p)) return '官網會員';
+  if (/LINE/i.test(p)) return '官方 LINE';
+  if (/加盟旅宿|住宿/i.test(p)) return '加盟旅宿';
+  if (/現場窗口|官網|官方/i.test(p)) return '雪場官網';
+  return p.replace(/（.*?）/g, '').trim();
+}
+
+function resolveActionLabel(deal: TicketDeal): string {
+  if (/【原價基準】/.test(deal.title)) return '查看票價 ↗';
+  if (/會員/.test(deal.platform)) return '免費註冊 ↗';
+  if (/加盟旅宿|LINE/.test(deal.platform)) return '查看方式 ↗';
+  if (/Snow Liner|広交|廣交/.test(deal.platform)) return '前往預約 ↗';
+  return '前往購買 ↗';
+}
+
+function extractPrice(deal: TicketDeal): { num: string; unit: string; hasYen: boolean } {
+  if (deal.min_price_jpy?.trim()) {
+    const raw = deal.min_price_jpy.trim();
+    const m = raw.match(/^¥?([\d,]+)(.*)$/);
+    if (m) return { num: m[1], unit: m[2].trim() || '/日', hasYen: raw.includes('¥') };
+    return { num: raw, unit: '', hasYen: false };
+  }
+
+  const title = deal.title;
+
+  // 1. Bus+lift converted ski ticket price (e.g. 換算雪票 ¥2,500–¥3,800)
+  const convMatch = title.match(/換算雪票(?:約)?\s*¥([\d,]+)/);
+  if (convMatch) return { num: convMatch[1], unit: '/日 換算', hasYen: true };
+
+  // 2. Per-ticket coupon price (e.g. 約 ¥4,900／張)
+  const perTicketMatch = title.match(/約\s*¥([\d,]+)[／/]張/);
+  if (perTicketMatch) return { num: perTicketMatch[1], unit: '/張 券後', hasYen: true };
+
+  // 3. Free weekday member pass (¥0)
+  if (/¥0/.test(title)) return { num: '0', unit: '/日 平日', hasYen: true };
+
+  // 4. Coupon-only discount without base price (e.g. 最高折 ¥2,000)
+  const offOnlyMatch = title.match(/折\s*¥([\d,]+)/);
+  const allPrices = [...title.matchAll(/¥([\d,]+)/g)].map((m) => ({
+    str: m[1],
+    val: Number(m[1].replace(/,/g, '')),
+    idx: m.index ?? 0,
+  }));
+
+  // Filter out meal coupon values (e.g. 含 ¥1,000 餐券), thresholds (滿 ¥8,000), and discount deltas (省/折 ¥2,000)
+  const candidatePrices = allPrices.filter((p) => {
+    const before = title.slice(Math.max(0, p.idx - 6), p.idx);
+    const after = title.slice(p.idx, p.idx + p.str.length + 6);
+    if (/省|折|押金|滿/.test(before)) return false;
+    if (/餐券|商品券/.test(after)) return false;
+    return true;
+  });
+
+  if (candidatePrices.length > 0) {
+    const min = candidatePrices.reduce((a, b) => (a.val < b.val ? a : b));
+    const unit = /2\s*日/.test(title) && min.val >= 10000 ? '/2日' : '/日';
+    return { num: min.str, unit, hasYen: true };
+  }
+
+  if (offOnlyMatch) {
+    return { num: `折 ¥${offOnlyMatch[1]}`, unit: '滿額領券', hasYen: false };
+  }
+
+  if (/宿泊者割引|房客專屬折扣/.test(title)) {
+    return { num: '旅宿價', unit: '洽加盟宿', hasYen: false };
+  }
+
+  return { num: '待核對', unit: '', hasYen: false };
+}
+
+function resolveTag(deal: TicketDeal): { label: string; tone: DealDisplay['tagTone'] } {
+  if (deal.deal_tag?.trim()) {
+    const lbl = deal.deal_tag.trim();
+    if (/限時/.test(lbl)) return { label: lbl, tone: 'limited' };
+    if (/早鳥/.test(lbl)) return { label: lbl, tone: 'early' };
+    if (/常時|原價/.test(lbl)) return { label: lbl, tone: 'regular' };
+    return { label: lbl, tone: 'special' };
+  }
+
+  const combined = `${deal.title} ${deal.condition}`;
+  if (/期間限定|折價券|限時|名額/.test(combined)) return { label: '限時', tone: 'limited' };
+  if (/早鳥/.test(combined)) return { label: '早鳥', tone: 'early' };
+  if (/會員|LINE|宿泊者|房客|套票/.test(deal.title)) return { label: '限定', tone: 'special' };
+  return { label: '常時', tone: 'regular' };
+}
+
+const rows: DealDisplay[] = deals.map((deal) => {
+  const price = extractPrice(deal);
+  const tag = resolveTag(deal);
+  return {
+    deal,
+    shortSite: getShortPlatform(deal.platform),
+    priceNum: price.num,
+    priceUnit: price.unit,
+    hasYen: price.hasYen,
+    tagLabel: tag.label,
+    tagTone: tag.tone,
+    actionLabel: resolveActionLabel(deal),
+  };
+});
+---
+
+{rows.length === 0 ? (
+  <p class="empty-inline">目前尚未收錄優惠票組合。</p>
+) : (
+  <div class="deals-table" role="region" aria-label="雪票比價清單">
+    <div class="deals-head" aria-hidden="true">
+      <span>網站</span>
+      <span class="deals-head__price">最低價</span>
+      <span class="deals-head__tag">標籤</span>
+      <span class="deals-head__act">動作</span>
+    </div>
+
+    <div class="deals-rows">
+      {rows.map((row, idx) => {
+        const panelId = `deal-detail-${idx}`;
+        const hasUrl = Boolean(row.deal.url?.trim());
+        const relAttr = row.deal.is_pr
+          ? 'sponsored noopener noreferrer'
+          : 'noopener noreferrer';
+
+        return (
+          <div class="deal-row" data-deal-row>
+            <div class="deal-row__main">
+              <div class="deal-col-site">
+                <strong class="deal-site">{row.shortSite}</strong>
+                {row.deal.is_pr && (
+                  <span class="pr-tag" title="聯盟行銷／PR 連結">[PR]</span>
+                )}
+              </div>
+
+              <div class="deal-col-price">
+                <span class="deal-price">
+                  {row.hasYen && <span class="deal-unit">¥</span>}
+                  <span class="deal-num">{row.priceNum}</span>
+                </span>
+                {row.priceUnit && (
+                  <span class="deal-unit deal-unit--suffix">{row.priceUnit}</span>
+                )}
+              </div>
+
+              <div class="deal-col-tag">
+                <span class={`deal-badge deal-badge--${row.tagTone}`}>
+                  {row.tagLabel}
+                </span>
+              </div>
+
+              <div class="deal-col-actions">
+                <button
+                  type="button"
+                  class="deal-detail-btn"
+                  data-deal-toggle
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                >
+                  <span data-deal-toggle-text>詳情</span>
+                  <svg
+                    class="deal-chevron"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 6L8 10L12 6"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+
+                {hasUrl ? (
+                  <a
+                    href={row.deal.url}
+                    target="_blank"
+                    rel={relAttr}
+                    class="deal-go-btn"
+                  >
+                    {row.actionLabel}
+                  </a>
+                ) : (
+                  <span class="deal-go-btn deal-go-btn--disabled" aria-disabled="true">
+                    待補連結
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div id={panelId} class="deal-row__detail" data-deal-panel hidden>
+              <div class="deal-detail-title">{row.deal.title}</div>
+              <FormattedList text={row.deal.condition} fallback="待核對" compact={true} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-deal-row]').forEach((row) => {
+    const btn = row.querySelector<HTMLButtonElement>('[data-deal-toggle]');
+    const panel = row.querySelector<HTMLElement>('[data-deal-panel]');
+    const txt = row.querySelector<HTMLElement>('[data-deal-toggle-text]');
+    if (!btn || !panel) return;
+
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      const next = !open;
+      btn.setAttribute('aria-expanded', String(next));
+      row.classList.toggle('is-open', next);
+      panel.hidden = !next;
+      if (txt) txt.textContent = next ? '收合' : '詳情';
+    });
+  });
+</script>
+
+<style>
+  .empty-inline {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .deals-table {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .deals-head {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .deals-head {
+      display: grid;
+      grid-template-columns: minmax(110px, 1.15fr) 130px 76px 170px;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 1rem;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .deals-head__price {
+      text-align: right;
+    }
+
+    .deals-head__tag {
+      text-align: center;
+    }
+
+    .deals-head__act {
+      text-align: right;
+    }
+  }
+
+  .deals-rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .deal-row {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .deal-row:last-child {
+    border-bottom: none;
+  }
+
+  .deal-row__main {
+    padding: 0.8rem 1rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "site price"
+      "tag actions";
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+    transition: background-color 0.14s ease;
+  }
+
+  .deal-row__main:hover {
+    background-color: #f9fcff;
+  }
+
+  @media (min-width: 640px) {
+    .deal-row__main {
+      grid-template-columns: minmax(110px, 1.15fr) 130px 76px 170px;
+      grid-template-areas: "site price tag actions";
+      padding: 0.78rem 1rem;
+    }
+  }
+
+  .deal-col-site {
+    grid-area: site;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .deal-site {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .deal-col-price {
+    grid-area: price;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 0.16rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .deal-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.08rem;
+  }
+
+  .deal-num {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .deal-unit {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .deal-col-tag {
+    grid-area: tag;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (min-width: 640px) {
+    .deal-col-tag {
+      justify-content: center;
+    }
+  }
+
+  .deal-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .deal-badge--limited {
+    background-color: var(--red-bg);
+    color: var(--red-text);
+  }
+
+  .deal-badge--early {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .deal-badge--special {
+    background-color: var(--green-bg);
+    color: var(--green-text);
+  }
+
+  .deal-badge--regular {
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+
+  .deal-col-actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+  }
+
+  .deal-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.36rem 0.58rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .deal-detail-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .deal-chevron {
+    transition: transform 0.16s ease;
+  }
+
+  .deal-row.is-open .deal-chevron {
+    transform: rotate(180deg);
+  }
+
+  .deal-go-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.38rem 0.72rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.14s ease;
+  }
+
+  .deal-go-btn:hover {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+  }
+
+  .deal-go-btn--disabled {
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  .deal-row__detail {
+    padding: 0.75rem 1rem 0.9rem;
+    background-color: #f8fbfe;
+    border-top: 1px dashed var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .deal-detail-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+</style>

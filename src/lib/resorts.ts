@@ -192,7 +192,7 @@ export const DEPARTURE_CITIES: DepartureCityConfig[] = [
     id: 'hiroshima',
     name: '廣島出發',
     badge: '山陽新幹線・廣島市區',
-    subtitle: '住廣島站或紙屋町／本通周邊，搭広交 Snow Liner 直達或廣電路線巴士／高速巴士日歸滑雪。',
+    subtitle: '住廣島站或紙屋町／本通周邊，搭廣交觀光滑雪專車（Snow Liner）直達或廣電路線巴士／高速巴士日歸滑雪。',
     hubs: ['hiroshima_station', 'hiroshima_bus_center'],
     theme: 'hiroshima-shimane',
   },

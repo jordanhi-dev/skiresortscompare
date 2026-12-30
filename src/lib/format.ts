@@ -55,7 +55,7 @@ export function parseFormattedBullets(raw: string | null | undefined): Formatted
     .map((segment) => segment.trim())
     .filter(Boolean)
     .map((segment) => {
-      const labelMatch = segment.match(/^([^：\n]{2,24})：\s*([\s\S]*)$/);
+      const labelMatch = segment.match(/^([^：\n]{2,36})：\s*([\s\S]*)$/);
       const label = labelMatch ? labelMatch[1].trim() : null;
       const body = labelMatch ? labelMatch[2].trim() : segment;
 

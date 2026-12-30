@@ -96,22 +96,8 @@ const verifiedCount = resorts.filter((r) => r.status === 'verified').length;
         <button
           type="button"
           class="view-switch__btn is-active"
-          data-view-toggle="list"
-          aria-pressed="true"
-        >
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="1.5" y="2.25" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4" />
-            <rect x="9.5" y="2.25" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4" />
-            <rect x="1.5" y="9.25" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4" />
-            <rect x="9.5" y="9.25" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4" />
-          </svg>
-          <span>列表</span>
-        </button>
-        <button
-          type="button"
-          class="view-switch__btn"
           data-view-toggle="map"
-          aria-pressed="false"
+          aria-pressed="true"
         >
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
@@ -123,6 +109,20 @@ const verifiedCount = resorts.filter((r) => r.status === 'verified').length;
             <path d="M5.6 2V12.2M10.4 3.8V14" stroke="currentColor" stroke-width="1.35" />
           </svg>
           <span>日本地圖</span>
+        </button>
+        <button
+          type="button"
+          class="view-switch__btn"
+          data-view-toggle="list"
+          aria-pressed="false"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="2.25" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4" />
+            <rect x="9.5" y="2.25" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4" />
+            <rect x="1.5" y="9.25" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4" />
+            <rect x="9.5" y="9.25" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          <span>列表</span>
         </button>
       </div>
     </div>
@@ -137,8 +137,8 @@ const verifiedCount = resorts.filter((r) => r.status === 'verified').length;
     </div>
   </section>
 
-  <!-- Single shared ResortCard list; shows JapanSkiMap alongside in map mode -->
-  <div class="resorts-stage" data-resorts-stage>
+  <!-- Single shared ResortCard list; shows JapanSkiMap alongside by default -->
+  <div class="resorts-stage resorts-stage--map" data-resorts-stage>
     <JapanSkiMap resorts={resorts} regions={availableRegions} />
 
     <div class="resorts-main">
@@ -189,7 +189,7 @@ const verifiedCount = resorts.filter((r) => r.status === 'verified').length;
   const params = new URLSearchParams(window.location.search);
   const initialRegionParam = params.get('region') ?? '';
   let activeRegion = validRegions.has(initialRegionParam) ? initialRegionParam : '';
-  let activeView: 'list' | 'map' = params.get('view') === 'map' ? 'map' : 'list';
+  let activeView: 'list' | 'map' = params.get('view') === 'list' ? 'list' : 'map';
 
   function syncUrl() {
     const next = new URL(window.location.href);
@@ -198,8 +198,8 @@ const verifiedCount = resorts.filter((r) => r.status === 'verified').length;
     } else {
       next.searchParams.delete('region');
     }
-    if (activeView === 'map') {
-      next.searchParams.set('view', 'map');
+    if (activeView === 'list') {
+      next.searchParams.set('view', 'list');
     } else {
       next.searchParams.delete('view');
     }

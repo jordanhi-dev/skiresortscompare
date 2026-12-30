@@ -71,6 +71,22 @@ content:
             label: 日文名稱（預留擴充）
             type: string
 
+      - name: tagline
+        label: 一句雪場特點簡介（顯示於首頁卡片）
+        type: object
+        fields:
+          - name: zh-TW
+            label: 繁體中文簡介（約 20–38 字，例：廣島最高峰 1,346m、100% 純天然粉雪）
+            type: string
+          - name: ja
+            label: 日文簡介（預留擴充）
+            type: string
+
+      - name: highlights
+        label: 雪場特點標籤（建議 2–3 個，每個 4–8 字）
+        type: string
+        list: true
+
       - name: region
         label: 地區
         type: object
@@ -153,6 +169,15 @@ content:
             label: 業者或接駁線名稱
             type: string
             required: true
+          - name: mode
+            label: 交通類型分類（選填，預設含雪票為滑雪巴士團、否則為大眾交通＋接駁）
+            type: select
+            options:
+              values:
+                - value: tour_bus
+                  label: 滑雪巴士團（套票比價）
+                - value: public_transit
+                  label: 大眾交通＋雪場接駁（自行轉乘）
           - name: badge
             label: 方案特點標籤（例：最省錢・每日可搭、免轉乘直達）
             type: string
@@ -178,7 +203,10 @@ content:
             label: 詳細去回程參考時程（選填，收納於卡片展開區，可用分號與換行排版）
             type: text
           - name: url
-            label: 訂購／預約頁面網址（免預約路線請留空）
+            label: 直接訂購／預約頁面網址（免預約路線請留空）
+            type: string
+          - name: info_url
+            label: 業者完整方案說明頁網址（選填，與直連訂購頁不同時填寫）
             type: string
           - name: timetable_url
             label: 單一時刻表／路線說明網址（選填，與訂購網址分開）
@@ -246,6 +274,12 @@ content:
             required: true
           - name: platform
             label: 販售平台
+            type: string
+          - name: min_price_jpy
+            label: 最低價（選填，例：¥4,000/日，留空會自動從標題擷取）
+            type: string
+          - name: deal_tag
+            label: 標籤（選填，例：早鳥、限時、常時）
             type: string
           - name: condition
             label: 適用條件／備註

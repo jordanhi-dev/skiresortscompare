@@ -1,6 +1,5 @@
 ---
 import type { GotchaItem } from '../types/resort';
-import ExternalLink from './ExternalLink.astro';
 import FormattedList from './FormattedList.astro';
 
 interface Props {
@@ -11,155 +10,186 @@ interface Props {
 const { gotcha, compact = false } = Astro.props;
 
 const severityMeta = {
-  high: { label: '重要提醒', icon: '⚠️' },
-  medium: { label: '注意細節', icon: '📌' },
-  low: { label: '補充資訊', icon: '💡' },
+  high: { icon: '⚠️', fallbackTag: '重要提醒' },
+  medium: { icon: '📌', fallbackTag: '注意細節' },
+  low: { icon: '💡', fallbackTag: '補充資訊' },
 } as const;
 
 const meta = severityMeta[gotcha.severity];
+const badgeText = gotcha.tag?.trim() || meta.fallbackTag;
 ---
 
-<article class={`gotcha-card gotcha-card--${gotcha.severity} ${compact ? 'gotcha-card--compact' : ''}`}>
-  <div class="gotcha-card__meta">
-    <span class={`sev-pill sev-pill--${gotcha.severity}`}>
+<details class={`alert-strip alert-strip--${gotcha.severity} ${compact ? 'alert-strip--compact' : ''}`}>
+  <summary class="alert-strip__summary">
+    <span class={`alert-badge alert-badge--${gotcha.severity}`}>
       <span aria-hidden="true">{meta.icon}</span>
-      {meta.label}
+      <span>{badgeText}</span>
     </span>
-    {!compact && gotcha.applies_to && (
-      <span class="scope-pill">適用：{gotcha.applies_to}</span>
-    )}
-    {gotcha.tag && <span class="tag">{gotcha.tag}</span>}
-  </div>
-
-  <h3 class="gotcha-card__title">{gotcha.title}</h3>
-  <FormattedList text={gotcha.detail} alwaysList={false} compact={compact} />
-
-  {gotcha.source_url && (
-    <div class="gotcha-card__source">
-      <ExternalLink
-        label="查看官方說明"
-        url={gotcha.source_url}
-        isPr={false}
-        variant="secondary"
+    <span class="alert-strip__title">{gotcha.title}</span>
+    <svg
+      class="alert-strip__chevron"
+      width="15"
+      height="15"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 6L8 10L12 6"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
       />
-    </div>
-  )}
-</article>
+    </svg>
+  </summary>
+
+  <div class="alert-strip__body">
+    <FormattedList text={gotcha.detail} alwaysList={false} compact={true} />
+    {gotcha.source_url && (
+      <div class="alert-strip__source">
+        <a
+          href={gotcha.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="alert-source-link"
+        >
+          查看官方說明 ↗
+        </a>
+      </div>
+    )}
+  </div>
+</details>
 
 <style>
-  .gotcha-card {
+  .alert-strip {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-light);
-    border-left-width: 4px;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    padding: 1.05rem 1.2rem;
+    border-left-width: 3px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .alert-strip--high {
+    border-left-color: var(--red-border);
+    background-color: #fffbfb;
+  }
+
+  .alert-strip--medium {
+    border-left-color: var(--amber-border);
+  }
+
+  .alert-strip--low {
+    border-left-color: var(--accent);
+  }
+
+  .alert-strip__summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.62rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    user-select: none;
+  }
+
+  .alert-strip__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .alert-strip__summary:hover {
+    background-color: rgba(15, 23, 42, 0.025);
+  }
+
+  .alert-strip--compact .alert-strip__summary {
+    padding: 0.5rem 0.72rem;
+    gap: 0.45rem;
+  }
+
+  .alert-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    padding: 0.12rem 0.48rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .alert-badge--high {
+    background-color: var(--red-bg);
+    color: var(--red-text);
+  }
+
+  .alert-badge--medium {
+    background-color: var(--amber-bg);
+    color: var(--amber-text);
+  }
+
+  .alert-badge--low {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .alert-strip__title {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .alert-strip[open] .alert-strip__title {
+    white-space: normal;
+  }
+
+  .alert-strip--compact .alert-strip__title {
+    font-size: 0.84rem;
+  }
+
+  .alert-strip__chevron {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform 0.18s ease;
+  }
+
+  .alert-strip[open] .alert-strip__chevron {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  .alert-strip__body {
+    padding: 0.65rem 0.9rem 0.8rem;
+    border-top: 1px dashed var(--border-light);
+    background-color: var(--bg-surface);
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
   }
 
-  .gotcha-card--high {
-    border-left-color: var(--red-border);
-    background-color: #fffafa;
-  }
-
-  .gotcha-card--medium {
-    border-left-color: var(--amber-border);
-  }
-
-  .gotcha-card--low {
-    border-left-color: var(--accent);
-  }
-
-  .gotcha-card--compact {
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-sm);
-    box-shadow: none;
-    gap: 0.4rem;
-  }
-
-  .gotcha-card--compact .gotcha-card__title {
-    font-size: 0.94rem;
-  }
-
-  .gotcha-card--compact .gotcha-card__detail,
-  .gotcha-card--compact .gotcha-card__list {
-    font-size: 0.85rem;
-    line-height: 1.62;
-  }
-
-  .gotcha-card__meta {
+  .alert-strip__source {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
+    justify-content: flex-start;
   }
 
-  .sev-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.16rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 800;
+  .alert-source-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border-default);
   }
 
-  .sev-pill--high {
-    background-color: var(--red-bg);
-    color: var(--red-text);
-  }
-
-  .sev-pill--medium {
-    background-color: var(--amber-bg);
-    color: var(--amber-text);
-  }
-
-  .sev-pill--low {
-    background-color: var(--accent-soft);
+  .alert-source-link:hover {
     color: var(--accent);
-  }
-
-  .scope-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.16rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    background-color: #f1f5f9;
-    border: 1px solid var(--border-default);
-    color: var(--text-primary);
-  }
-
-  .gotcha-card__title {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    line-height: 1.45;
-  }
-
-  .gotcha-card__detail {
-    margin: 0;
-    font-size: 0.89rem;
-    color: var(--text-secondary);
-    line-height: 1.65;
-  }
-
-  .gotcha-card__list {
-    margin: 0;
-    padding-left: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.34rem;
-    font-size: 0.89rem;
-    color: var(--text-secondary);
-    line-height: 1.65;
-  }
-
-  .gotcha-card__source {
-    margin-top: 0.35rem;
+    text-decoration-color: var(--accent);
   }
 </style>

@@ -38,6 +38,15 @@
     "name": {
       "$ref": "#/$defs/localizedText"
     },
+    "tagline": {
+      "$ref": "#/$defs/localizedText",
+      "description": "首頁卡片用的一句雪場特點簡介（吸引旅客點擊的核心亮點，20–38 字）"
+    },
+    "highlights": {
+      "type": "array",
+      "description": "首頁卡片 2–3 個超精煉特點標籤（每個 4–8 字，例：西日本最大級、最長滑道 10km、平日雪票 ¥0）",
+      "items": { "type": "string" }
+    },
     "access_type": {
       "type": "array",
       "items": {
@@ -87,6 +96,11 @@
         ],
         "properties": {
           "provider": { "type": "string" },
+          "mode": {
+            "type": "string",
+            "enum": ["tour_bus", "public_transit"],
+            "description": "交通心智分類（選填，預設依 includes_lift_pass 自動判斷）：tour_bus=滑雪巴士團（套票比價），public_transit=大眾交通＋雪場接駁（自行轉乘）"
+          },
           "badge": {
             "type": "string",
             "description": "方案核心特點徽章（選填，例：最省錢・每日可搭、免轉乘直達、免預約備案）"
@@ -106,7 +120,11 @@
           },
           "url": {
             "type": "string",
-            "description": "實際訂購／預約頁面網址（免預約路線留空）"
+            "description": "直接訂購／預約系統頁面網址（免預約路線留空）"
+          },
+          "info_url": {
+            "type": "string",
+            "description": "業者完整方案說明頁網址（選填；與直連訂票系統不同頁時填寫，顯示於時刻表旁的次要文字連結）"
           },
           "timetable_url": {
             "type": "string",
@@ -154,6 +172,14 @@
         "properties": {
           "title": { "type": "string" },
           "platform": { "type": "string" },
+          "min_price_jpy": {
+            "type": "string",
+            "description": "比價表顯示之最低參考價（選填，未填時由前端自動自 title 擷取）"
+          },
+          "deal_tag": {
+            "type": "string",
+            "description": "比價表標籤（選填，例：早鳥、限時、常時、限定）"
+          },
           "condition": { "type": "string" },
           "url": { "type": "string" },
           "is_pr": { "type": "boolean" }

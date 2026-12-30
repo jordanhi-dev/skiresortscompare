@@ -10,6 +10,14 @@
     "zh-TW": "豬苗代滑雪場（絶景・猪苗代スキー場）",
     "ja": "絶景・猪苗代スキー場"
   },
+  "tagline": {
+    "zh-TW": "俯瞰豬苗代湖絕景，免費註冊會員平日 1 日券直接 ¥0、週末半價。"
+  },
+  "highlights": [
+    "會員平日 ¥0",
+    "豬苗代湖絕景",
+    "免費接駁巴士"
+  ],
   "access_type": [
     "shuttle_from_station"
   ],
@@ -19,12 +27,12 @@
     "fukushima_station"
   ],
   "last_verified": null,
-  "official_url": "https://www.inawashiro-ski.com/access/",
+  "official_url": "https://www.inawashiro-ski.com/",
   "budget_summary": [
     {
-      "label": "平日超神組合（郡山免費接駁＋會員免費雪票）",
+      "label": "平日超省組合（郡山免費接駁＋會員免費雪票）",
       "total_jpy": "¥0（交通＋雪票全免費！）",
-      "breakdown": "郡山站免費接駁 ¥0（須前日 16:00 預約）＋ 免費註冊「いなスキ！クラブ」平日 1 日券 ¥0；12/26–1/3 除外"
+      "breakdown": "郡山站免費接駁 ¥0（須前日 16:00 預約）＋ 免費註冊豬苗代滑雪俱樂部（いなスキ！クラブ）平日 1 日券 ¥0；12/26–1/3 除外"
     },
     {
       "label": "週末假日／跨年組合（免費接駁＋會員半價）",
@@ -34,41 +42,43 @@
   ],
   "bus_packages": [
     {
-      "provider": "JR 郡山站西口 無料シャトルバス（須 Web 預約）",
+      "provider": "JR 郡山站西口 免費接駁巴士（無料シャトルバス，須線上預約）",
       "badge": "新幹線直達・免費",
       "scope_label": "郡山站免費接駁",
       "departure_point": "JR 郡山站西口 → 直達豬苗代雪場（免轉乘）",
       "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：新幹線郡山站出發車資 ¥0 免轉磐越西線；預約截止：務必於前一日 16:00 前完成線上 Web 預約；提醒：未事前預約無法上車",
+      "availability_note": "最大優點：新幹線郡山站出發車資 ¥0 免轉磐越西線；預約截止：務必於前一日 16:00 前完成線上預約；行李規定：雪板須裝入雪板袋，未預約無法上車",
+      "schedule_summary": "去程參考（2026/12/18–2027/3/22 每日運行）：\nJR 郡山站西口（團體巴士用乘車處）09:00 → 10:20 抵磐梯中心木屋（センターハウスばんだい）；回程參考：\n磐梯中心木屋 17:00 → 18:20 抵 JR 郡山站西口；乘車提醒：若在米內羅中心（ミネロ）下山，須先搭場內循環巴士返回磐梯中心木屋乘車",
       "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50001&oneRoot=true",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
     },
     {
-      "provider": "JR 豬苗代站 無料シャトルバス（免預約）",
+      "provider": "JR 豬苗代站 免費接駁巴士（無料シャトルバス，免預約）",
       "badge": "免預約・車程 15 分",
       "scope_label": "豬苗代站免費接駁",
-      "departure_point": "JR 豬苗代站 → 中心木屋（中央滑道，約 15 分鐘）",
+      "departure_point": "JR 豬苗代站 → 磐梯中心木屋（中央雪道區，約 15 分鐘）",
       "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：免預約、配合 JR 磐越西線列車抵達發車，適合臨時行程或搭新幹線在郡山轉火車；運轉期間：2026/12/18–2027/3/22；下車提醒：欲前往ミネロ滑道須上車主動告知司機",
+      "availability_note": "最大優點：免預約、配合 JR 磐越西線列車抵達發車，適合臨時行程或搭新幹線在郡山轉火車；運轉期間：2026/12/18–2027/3/22；下車提醒：欲前往米內羅雪道區（ミネロ）須上車主動告知司機",
       "schedule_summary": "去程參考（JR 豬苗代站發 → 雪場著）：\n09:15 → 09:35｜10:10 → 10:30｜11:00 → 11:20｜12:10 → 12:30；回程參考（雪場發 → 豬苗代站著）：\n15:20 → 15:40｜16:20 → 16:40｜17:20 → 17:40（皆銜接磐越西線列車）",
       "url": "",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
     },
     {
-      "provider": "JR 福島站西口 無料シャトルバス（週末假日・須 Web 預約）",
+      "provider": "JR 福島站西口 免費接駁巴士（無料シャトルバス，週末假日・須線上預約）",
       "badge": "假日限定・免費直達",
       "scope_label": "福島站免費接駁",
       "departure_point": "JR 福島站西口 → 直達豬苗代雪場（免轉乘）",
       "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：住福島市區可免費直達雪場；運行日與預約：僅限週末假日與年末年始等運行，須事前完成 Web 預約",
+      "availability_note": "最大優點：住福島市區可免費直達雪場；運行日與預約：僅限 2026/12/18–2027/3/22 週末假日與年末年始（12/26–1/3）運行，前日 16:00 前須完成線上預約；行李規定：雪板須裝入雪板袋",
+      "schedule_summary": "去程參考（週末假日與 12/26–1/3 運行）：\nJR 福島站西口（5–9 號月台任一）08:55 → 10:30 抵磐梯中心木屋（センターハウスばんだい，途經箕輪雪場 09:50）；回程參考：\n磐梯中心木屋 16:30 → 18:05 抵 JR 福島站西口",
       "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50002&oneRoot=true",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
@@ -79,23 +89,23 @@
       "severity": "high",
       "applies_to": "郡山站免費接駁",
       "tag": "事前預約截止",
-      "title": "郡山站免費接駁車須於「前日 16:00 前」完成 Web 預約",
-      "detail": "不同於豬苗代站免預約，JR 郡山站西口線採完全事前預約制；最晚前一日 16:00 前須透過「いなスキ！クラブ」網站預約座位",
+      "title": "郡山站免費接駁車須於「前日 16:00 前」完成線上預約",
+      "detail": "不同於豬苗代站免預約，JR 郡山站西口線採完全事前預約制；最晚前一日 16:00 前須透過豬苗代滑雪俱樂部（いなスキ！クラブ）網站預約座位",
       "source_url": "https://www.inawashiro-ski.com/access/"
     },
     {
       "severity": "medium",
       "applies_to": "豬苗代站免費接駁",
       "tag": "下車區域差異",
-      "title": "免費接駁預設停靠中央滑道，往ミネロ滑道須主動告知司機",
-      "detail": "接駁車預設停靠「センターハウスばんだい（中央ゲレンデ）」；若要前往ミネロ滑道，上車時請主動告知司機",
+      "title": "免費接駁預設停靠中央雪道區，往米內羅區（ミネロ）須主動告知司機",
+      "detail": "接駁車預設停靠磐梯中心木屋（センターハウスばんだい／中央ゲレンデ）；若要前往米內羅雪道區（ミネロ），上車時請主動告知司機",
       "source_url": "https://www.inawashiro-ski.com/access/"
     },
     {
       "severity": "high",
       "applies_to": "福島站免費接駁",
       "tag": "限假日預約制",
-      "title": "福島站線僅限週末假日與年末年始運行，且須事前 Web 預約",
+      "title": "福島站線僅限週末假日與年末年始運行，且須事前線上預約",
       "detail": "平日並無福島站直達接駁車；請於官網確認目標日期是否開行並提前完成線上預約",
       "source_url": "https://www.inawashiro-ski.com/access/"
     },
@@ -104,15 +114,15 @@
       "applies_to": "全方案共通",
       "tag": "會員除外日期",
       "title": "年末年初（2026/12/26–2027/1/3）視為假日計費，不適用平日免費",
-      "detail": "免費加入「いなスキ！クラブ」平日 1 日券 ¥0、六日祝半價 ¥3,300（未註冊原價 ¥6,600）；但 2026/12/26–2027/1/3 全數比照假日計費（例 2027/2/22 週一則正常適用 ¥0 免費）；即使平日免費仍須至票口領券",
+      "detail": "免費加入豬苗代滑雪俱樂部（いなスキ！クラブ）享平日 1 日券 ¥0、週末假日半價 ¥3,300（未註冊原價 ¥6,600）；但 2026/12/26–2027/1/3 全數比照假日計費（例 2027/2/22 週一則正常適用 ¥0 免費）；即使平日免費仍須至票口領券",
       "source_url": "https://fanclub.inawashiro-ski.com/member/"
     },
     {
       "severity": "low",
       "applies_to": "全方案共通",
       "tag": "營運主體澄清",
-      "title": "2026 年底破產新聞對象為「箕輪滑雪場」，非絶景・猪苗代滑雪場",
-      "detail": "同區域 2026 年底傳出破產的業者為「横向高原リゾート（箕輪スキー場）」；絶景・猪苗代滑雪場由 DMC Aizu／IS ホールディングス正常營運，請勿混淆",
+      "title": "2026 年底破產新聞對象為「箕輪滑雪場」，非絕景・豬苗代滑雪場",
+      "detail": "同區域 2026 年底傳出破產的業者為橫向高原渡假村（横向高原リゾート，即箕輪スキー場）；絕景・豬苗代滑雪場由 DMC Aizu／IS 控股集團（IS ホールディングス）正常營運，請勿混淆",
       "source_url": ""
     },
     {
@@ -120,22 +130,22 @@
       "applies_to": "全方案共通",
       "tag": "季節免費活動",
       "title": "Motion Recorder® AI 自動跟拍免費開放（2026/12/18–2027/3/22）",
-      "detail": "中央與ミネロ滑道 400m 區間提供 AI 自動跟拍免費體驗；每日開放時間 09:00–16:00",
+      "detail": "中央與米內羅（ミネロ）滑道 400m 區間提供 AI 自動跟拍免費體驗；每日開放時間 09:00–16:00",
       "source_url": ""
     }
   ],
   "ticket_deals": [
     {
-      "title": "いなスキ！クラブ 官方會員優惠（平日 1 日券 ¥0 免費／六日祝半價 ¥3,300）",
-      "platform": "猪苗代官網會員（免費註冊・最省方案）",
+      "title": "豬苗代滑雪俱樂部（いなスキ！クラブ）官方會員優惠（平日 1 日券 ¥0 免費／週末假日半價 ¥3,300）",
+      "platform": "豬苗代官網會員（免費註冊・最省方案）",
       "condition": "手機免費註冊會員並於售票處出示 QR Code 即享平日免費、假日半價 ¥3,300（小學生假日 ¥1,600）；2026/12/26–2027/1/3 視同假日計費；平日免費仍須至現場領券；含夜滑長日券會員價 ¥5,100（假日）／¥4,700（平日）",
       "url": "https://fanclub.inawashiro-ski.com/member/",
       "is_pr": false
     },
     {
       "title": "【原價基準】非會員現場窗口 1 日券：大人 ¥6,600／小學生 ¥3,200",
-      "platform": "絶景・猪苗代官網（現場窗口）",
-      "condition": "未加入會員之一般訪客價為平日／假日均一 ¥6,600（4 小時券 ¥5,600、含夜滑 ¥10,200）；出發前務必先免費加入「いなスキ！クラブ」可立刻省下 ¥3,300–¥6,600",
+      "platform": "絕景・豬苗代官網（現場窗口）",
+      "condition": "未加入會員之一般訪客價為平日／假日均一 ¥6,600（4 小時券 ¥5,600、含夜滑 ¥10,200）；出發前務必先免費加入豬苗代滑雪俱樂部（いなスキ！クラブ）可立刻省下 ¥3,300–¥6,600",
       "url": "https://www.inawashiro-ski.com/lift/",
       "is_pr": false
     }
@@ -147,12 +157,12 @@
       "check_type": "diff"
     },
     {
-      "label": "豬苗代滑雪場官方纜車料金頁",
+      "label": "豬苗代滑雪場官方纜車票價頁",
       "url": "https://www.inawashiro-ski.com/lift/",
       "check_type": "diff"
     },
     {
-      "label": "いなスキ！クラブ 會員註冊頁",
+      "label": "豬苗代滑雪俱樂部（いなスキ！クラブ）會員註冊頁",
       "url": "https://fanclub.inawashiro-ski.com/member/",
       "check_type": "diff"
     }

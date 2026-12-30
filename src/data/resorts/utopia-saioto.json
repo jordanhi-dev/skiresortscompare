@@ -10,6 +10,14 @@
     "zh-TW": "烏托邦賽歐托滑雪場（ユートピアサイオト）",
     "ja": "ユートピアサイオト"
   },
+  "tagline": {
+    "zh-TW": "廣島高 CP 值人氣雪場，寬敞初中級滑道與豐富公園設施適合練功。"
+  },
+  "highlights": [
+    "廣島高 CP 值",
+    "寬敞好練功",
+    "廣島直達巴士"
+  ],
   "access_type": [
     "bus_package"
   ],
@@ -18,31 +26,32 @@
     "hiroshima_bus_center"
   ],
   "last_verified": null,
-  "official_url": "https://www.saioto.co.jp/access/",
+  "official_url": "https://www.saioto.co.jp/",
   "budget_summary": [
     {
-      "label": "最省事直達（広交 Snow Liner 含票）",
+      "label": "最省事直達（廣交觀光滑雪專車含票）",
       "total_jpy": "¥9,500–¥10,500",
       "breakdown": "含來回直達巴士＋1 日券（依 S／A／B 日期分級）；純車資 ¥7,500"
     },
     {
-      "label": "自理交通・單買早鳥雪票",
+      "label": "需自行轉乘 JR／巴士・單買早鳥雪票",
       "total_jpy": "¥3,900–¥4,200",
       "breakdown": "WINTER PLUS 紙本早鳥（平日 ¥3,900／全日 ¥4,200）；窗口原價 ¥4,800"
     }
   ],
   "bus_packages": [
     {
-      "provider": "広交観光 スノーライナー サイオト",
+      "provider": "廣交觀光滑雪專車・賽歐托線（広交観光 スノーライナー）",
       "badge": "免轉乘直達・含票划算",
-      "scope_label": "広交 Snow Liner",
+      "scope_label": "廣交觀光滑雪專車",
       "departure_point": "廣島站新幹線口・廣島巴士中心・古市站下 → 直達雪場（免轉乘）",
       "price_range_jpy": "¥9,500–¥10,500（含票）／¥7,500（純車資）",
       "includes_lift_pass": true,
       "includes_rental": false,
       "availability_note": "最大優點：廣島市區直達免換車，含票方案換算雪票僅 ¥2,000–¥3,000；停開與成團：25 人成團，特定日停開（含 1/5、6、22、29、2/3、18、3/5）；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
       "schedule_summary": "平日時刻：\n去 廣島站 08:45／巴士中心 09:00／古市站下 09:20 → 雪場 11:00\n回 雪場 16:40 → 古市 18:25／廣島站 18:45／巴士中心 19:00；假日・12/29–1/4：\n去 廣島站 07:45／巴士中心 08:00／古市站下 08:20 → 雪場 10:00\n回 雪場 16:30 → 古市 18:15／廣島站 18:35／巴士中心 18:50；票價分級：含票 S ¥9,500／A ¥10,000／B ¥10,500｜純車資 ¥7,500",
-      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html",
+      "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55813",
+      "info_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html#jikoku",
       "is_pr": false
     }
@@ -50,10 +59,10 @@
   "gotchas": [
     {
       "severity": "high",
-      "applies_to": "広交 Snow Liner",
+      "applies_to": "廣交觀光滑雪專車",
       "tag": "停開日與成團門檻",
       "title": "直達巴士有特定停開日，且設有最少 25 人成團門檻",
-      "detail": "當季停開日包含 1/5、1/6、1/22、1/29、2/3、2/18、3/5；最少成團 25 名，未成團將於出發前 3 日通知；巴士套票不可併用サイオト割り、學割或租借免費日等雪場特別活動；回程須於發車前 10 分鐘集合",
+      "detail": "當季停開日包含 1/5、1/6、1/22、1/29、2/3、2/18、3/5；最少成團 25 名，未成團將於出發前 3 日通知；巴士套票不可併用賽歐托專屬折扣（サイオト割り）、學生優惠（学割）或租借免費日等雪場特別活動；回程須於發車前 10 分鐘集合",
       "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html"
     },
     {
@@ -68,29 +77,29 @@
       "severity": "low",
       "applies_to": "全方案共通",
       "tag": "備用自駕提醒",
-      "title": "若臨時改自駕，切勿依導航走瑞穗IC 轉縣道 5／11 號",
-      "detail": "縣道部分路段於 12/15–3/15 冬季封閉；官方建議改由中國道戸河内IC、加計智慧IC 或千代田IC 前往",
+      "title": "若臨時改自駕，切勿依導航走瑞穗 IC 轉縣道 5／11 號",
+      "detail": "縣道部分路段於 12/15–3/15 冬季封閉；官方建議改由中國道戶河內 IC（戸河内IC）、加計智慧 IC 或千代田 IC 前往",
       "source_url": "https://www.saioto.co.jp/access/"
     }
   ],
   "ticket_deals": [
     {
-      "title": "広交 Snow Liner 往返巴士＋1 日券套票（¥9,500–¥10,500，換算雪票 ¥2,000–¥3,000）",
-      "platform": "広交観光 Snow Liner",
-      "condition": "比單買純車資 ¥7,500 僅加價 ¥2,000–¥3,000 即含 1 日券（現場原價 ¥4,800，省 ¥1,800–¥2,800）；依日期分級 S ¥9,500／A ¥10,000／B ¥10,500；不可併用サイオト割り、學割等特別優惠日",
-      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html#ryokoudaikin",
+      "title": "廣交觀光滑雪專車（Snow Liner）往返巴士＋1 日券套票（¥9,500–¥10,500，換算雪票 ¥2,000–¥3,000）",
+      "platform": "廣交觀光滑雪專車（広交観光 Snow Liner）",
+      "condition": "比單買純車資 ¥7,500 僅加價 ¥2,000–¥3,000 即含 1 日券（現場原價 ¥4,800，省 ¥1,800–¥2,800）；依日期分級 S ¥9,500／A ¥10,000／B ¥10,500；不可併用賽歐托專屬折扣（サイオト割り）、學生優惠（学割）等特別優惠日",
+      "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55813",
       "is_pr": false
     },
     {
       "title": "早鳥紙本 1 日券：平日 ¥3,900（18% OFF）／全營業日 ¥4,200（12% OFF）",
       "platform": "WINTER PLUS",
-      "condition": "適用高中生以上，2026–27 全季有效（原價 ¥4,800）；屬紙本引換券須日本境內郵寄（約 3 營業日出貨），訂購前請確認收件時間",
+      "condition": "適用高中生以上，2026–27 全季有效（原價 ¥4,800）；屬紙本兌換券須日本境內郵寄（約 3 營業日出貨），訂購前請確認收件時間",
       "url": "https://www.winterplus.jp/ski/ski_detail.cfm?skiarea_code=saioto",
       "is_pr": false
     },
     {
       "title": "【原價基準】現場窗口 1 日券：大人 ¥4,800（全日均一價）",
-      "platform": "ユートピアサイオト官網（現場窗口）",
+      "platform": "烏托邦賽歐托官網（ユートピアサイオト，現場窗口）",
       "condition": "大人 ¥4,800／敬老（60 歲以上）¥4,500／兒童（國中以下）¥2,500；另有 7 小時券 ¥4,500、4 小時券 ¥4,000（自發券起計時）；¥3,000 以下消費僅收現金",
       "url": "https://www.saioto.co.jp/price/",
       "is_pr": false
@@ -98,17 +107,17 @@
   ],
   "patrol_urls": [
     {
-      "label": "ユートピアサイオト 官方交通頁",
+      "label": "烏托邦賽歐托（ユートピアサイオト）官方交通頁",
       "url": "https://www.saioto.co.jp/access/",
       "check_type": "diff"
     },
     {
-      "label": "ユートピアサイオト 官方料金頁",
+      "label": "烏托邦賽歐托（ユートピアサイオト）官方票價頁",
       "url": "https://www.saioto.co.jp/price/",
       "check_type": "diff"
     },
     {
-      "label": "広交観光 Snow Liner サイオト方案頁",
+      "label": "廣交觀光滑雪專車（Snow Liner）賽歐托方案頁",
       "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html",
       "check_type": "diff"
     }

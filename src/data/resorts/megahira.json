@@ -7,9 +7,17 @@
     "ja": "広島・廿日市市"
   },
   "name": {
-    "zh-TW": "女鹿平溫泉めがひらスキー場（Megahira）",
+    "zh-TW": "女鹿平溫泉滑雪場（めがひらスキー場）",
     "ja": "めがひらスキー場"
   },
+  "tagline": {
+    "zh-TW": "廣島近郊人工造雪最穩，季初也能從山頂暢滑 2,300m 長滑道。"
+  },
+  "highlights": [
+    "最長滑道 2,300m",
+    "人工造雪保底",
+    "廣島直達巴士"
+  ],
   "access_type": [
     "bus_package"
   ],
@@ -18,31 +26,32 @@
     "hiroshima_station"
   ],
   "last_verified": null,
-  "official_url": "https://www.megahira.co.jp/ski/access/",
+  "official_url": "https://www.megahira.co.jp/ski/",
   "budget_summary": [
     {
-      "label": "最划算直達（広交 Snow Liner 含票）",
+      "label": "最划算直達（廣交觀光滑雪專車含票）",
       "total_jpy": "¥10,000–¥11,300",
       "breakdown": "含來回直達巴士＋1 日券＋¥600 入場費（依 S／A／B 日期分級），平日租借再折 ¥1,000"
     },
     {
-      "label": "自理交通・單買平日早鳥雪票",
+      "label": "需自行轉乘 JR／巴士・單買平日早鳥雪票",
       "total_jpy": "¥4,800 起",
       "breakdown": "WINTER PLUS 平日早鳥 1 日券 ¥4,800（原價平日 ¥6,300／假日 ¥6,800，皆含 ¥600 入場費）"
     }
   ],
   "bus_packages": [
     {
-      "provider": "広交観光 スノーライナー（めがひらスキー場）",
+      "provider": "廣交觀光滑雪專車・女鹿平線（広交観光 スノーライナー）",
       "badge": "免轉乘直達・含入場費划算",
-      "scope_label": "広交 Snow Liner",
+      "scope_label": "廣交觀光滑雪專車",
       "departure_point": "廣島站新幹線口・廣島巴士中心（SOGO 3F）・古市站下 → 直達雪場（免轉乘）",
       "price_range_jpy": "¥10,000–¥11,300（含票）／¥7,500（純車資）",
       "includes_lift_pass": true,
       "includes_rental": false,
       "availability_note": "最大優點：廣島唯一免轉乘直達，含票套票已內含 ¥600 入場費（換算雪票最低 ¥2,500），平日另享租借折 ¥1,000；公休與成團：每週二公休（12/29・2/23 營業），最少 25 人成團；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
       "schedule_summary": "平日時刻（週二公休，12/29・2/23 營業）：\n去 廣島站 08:45／巴士中心 09:00 → 雪場 10:30\n回 雪場 16:30 → 廣島站 18:10／巴士中心 18:30；假日・12/29–1/3：\n去 廣島站 08:00／巴士中心 08:15 → 雪場 09:45\n回 雪場 16:15 → 廣島站 17:50／巴士中心 18:10；票價分級：含票 S ¥10,000／A ¥10,600／B ¥11,300｜純巴士 ¥7,500（進場須另付 ¥600 入場費）",
-      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html",
+      "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55812",
+      "info_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html#jikoku",
       "is_pr": false
     }
@@ -50,18 +59,18 @@
   "gotchas": [
     {
       "severity": "medium",
-      "applies_to": "広交 Snow Liner",
+      "applies_to": "廣交觀光滑雪專車",
       "tag": "預約與公休日",
       "title": "跨年與連休班次熱門，留意廣島巴士中心 3F 集合與每週二公休",
-      "detail": "広交観光 Snow Liner 採事前預約制（刷卡出發前 2 日 24:00 截止、最少成團 25 人，未成團前 3 日通知）；停靠廣島站新幹線口、廣島巴士中心（SOGO 3F 到着月台）與古市站下；雪場與巴士每週二公休（12/29、2/23 例外營業）；元旦連假（如 1/2、1/3）建議提早預訂並於回程發車前 10 分鐘集合",
+      "detail": "廣交觀光滑雪專車（広交観光 スノーライナー）採事前預約制（刷卡出發前 2 日 24:00 截止、最少成團 25 人，未成團前 3 日通知）；停靠廣島站新幹線口、廣島巴士中心（SOGO 3F 抵達月台）與古市站下；雪場與巴士每週二公休（12/29、2/23 例外營業）；元旦連假（如 1/2、1/3）建議提早預訂並於回程發車前 10 分鐘集合",
       "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/noriba.html"
     },
     {
       "severity": "low",
-      "applies_to": "広交 Snow Liner",
+      "applies_to": "廣交觀光滑雪專車",
       "tag": "入場費與租借優惠",
       "title": "選「純巴士（不含雪票）」方案進場須另付 ¥600 入場費",
-      "detail": "めがひら規定 3 歲以上進入雪場皆須入場費 ¥600（單買 1 日券與含票巴士套票已內含）；若改買純巴士 ¥7,500 並自備其他票券，進場時須另確認是否含入場費；另平日參團可享現場雪具／雪衣租借折價 ¥1,000（限平日，現場直接申辦）",
+      "detail": "女鹿平滑雪場（めがひら）規定 3 歲以上進入雪場皆須入場費 ¥600（單買 1 日券與含票巴士套票已內含）；若改買純巴士 ¥7,500 並自備其他票券，進場時須另確認是否含入場費；另平日參團可享現場雪具／雪衣租借折價 ¥1,000（限平日，現場直接申辦）",
       "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html#ryokoudaikin"
     },
     {
@@ -83,22 +92,22 @@
   ],
   "ticket_deals": [
     {
-      "title": "広交 Snow Liner 往返巴士＋1 日券套票（¥10,000–¥11,300，換算雪票 ¥2,500–¥3,800）",
-      "platform": "広交観光 Snow Liner",
-      "condition": "相較單買純車資 ¥7,500 僅加價 ¥2,500–¥3,800 即含 1 日券（比窗口原價平日 ¥6,300／假日 ¥6,800 省 ¥2,500–¥3,800）；已內含 ¥600 入場費；平日另享現場租借折 ¥1,000；每週六另有小學生含票套票 ¥7,500（子どもデー）",
-      "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html#ryokoudaikin",
+      "title": "廣交觀光滑雪專車（Snow Liner）往返巴士＋1 日券套票（¥10,000–¥11,300，換算雪票 ¥2,500–¥3,800）",
+      "platform": "廣交觀光滑雪專車（広交観光 Snow Liner）",
+      "condition": "相較單買純車資 ¥7,500 僅加價 ¥2,500–¥3,800 即含 1 日券（比窗口原價平日 ¥6,300／假日 ¥6,800 省 ¥2,500–¥3,800）；已內含 ¥600 入場費；平日另享現場租借折 ¥1,000；每週六另有小學生含票套票 ¥7,500（兒童優惠日 子どもデー）",
+      "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55812",
       "is_pr": false
     },
     {
-      "title": "平日限定大人 1 日券紙本早鳥引換券 ¥4,800（原價 ¥6,300，省 ¥1,500 / 23% OFF）",
+      "title": "平日限定大人 1 日券紙本早鳥兌換券 ¥4,800（原價 ¥6,300，省 ¥1,500 / 23% OFF）",
       "platform": "WINTER PLUS",
-      "condition": "適用中學生以上，已內含 ¥600 入場費；僅限平日使用（週末假日、12/29–1/3 及每週二公休日不適用）；屬紙本引換券須日本境內郵寄（ゆうパケット運費 ¥250 起、約 3 營業日出貨），請先確認收件時間再購買",
+      "condition": "適用中學生以上，已內含 ¥600 入場費；僅限平日使用（週末假日、12/29–1/3 及每週二公休日不適用）；屬紙本兌換券須日本境內郵寄（日本郵政平信包裹ゆうパケット運費 ¥250 起、約 3 營業日出貨），請先確認收件時間再購買",
       "url": "https://www.winterplus.jp/lift/lift_detail.cfm?PR=9572",
       "is_pr": false
     },
     {
       "title": "【原價基準】現場窗口 1 日券：平日 ¥6,300／假日・12/29–1/3 ¥6,800（已含入場費）",
-      "platform": "めがひら官網（現場窗口）",
+      "platform": "女鹿平滑雪場官網（めがひら，現場窗口）",
       "condition": "1 日券已含 ¥600 入場費（不含夜滑）；小學生以下 ¥4,300；另有 6 小時券（平日 ¥5,900／假日 ¥6,300）、4 小時券（平日 ¥5,400／假日 ¥5,800）、平日午後券 13:00–16:30（¥3,800，12/29–1/3 除外）及夜滑券 17:00–21:00（¥4,000）",
       "url": "https://www.megahira.co.jp/ski/price/",
       "is_pr": false
@@ -111,17 +120,17 @@
       "check_type": "diff"
     },
     {
-      "label": "官方纜車料金頁面",
+      "label": "官方纜車票價頁面",
       "url": "https://www.megahira.co.jp/ski/price/",
       "check_type": "diff"
     },
     {
-      "label": "広交観光 Snow Liner めがひら方案頁",
+      "label": "廣交觀光滑雪專車（Snow Liner）女鹿平方案頁",
       "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html",
       "check_type": "diff"
     },
     {
-      "label": "広交観光 Snow Liner 乘車處說明",
+      "label": "廣交觀光滑雪專車（Snow Liner）乘車處說明",
       "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/noriba.html",
       "check_type": "diff"
     }

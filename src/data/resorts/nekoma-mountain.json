@@ -10,6 +10,14 @@
     "zh-TW": "星野渡假村 貓魔滑雪場（Nekoma Mountain）",
     "ja": "星野リゾート ネコマ マウンテン"
   },
+  "tagline": {
+    "zh-TW": "南北連通 33 條滑道的日本最大級雪場，一次滑遍裏磐梯粉雪與磐梯山景。"
+  },
+  "highlights": [
+    "33 條超大雪場",
+    "裏磐梯粉雪",
+    "郡山 70 分直達"
+  ],
   "access_type": [
     "shuttle_from_station"
   ],
@@ -17,7 +25,7 @@
     "koriyama_station"
   ],
   "last_verified": null,
-  "official_url": "https://www.nekoma.co.jp/access/",
+  "official_url": "https://www.nekoma.co.jp/",
   "budget_summary": [
     {
       "label": "最省錢組合（郡山直達巴士＋樂天折價券）",
@@ -25,24 +33,29 @@
       "breakdown": "會津巴士來回 ¥3,600 ＋ 樂天滿 ¥8,000 折 ¥2,000（買 2 張平均約 ¥4,900／張）；現場另付 IC 押金 ¥500"
     },
     {
-      "label": "單張預售組合（郡山直達巴士＋官網／スマリフ）",
+      "label": "單張預售組合（郡山直達巴士＋官網／電子票）",
       "total_jpy": "¥9,500／人",
-      "breakdown": "會津巴士來回 ¥3,600 ＋ 官網／アソビュー／スマリフ預售 ¥5,900（窗口原價 ¥6,500）"
+      "breakdown": "會津巴士來回 ¥3,600 ＋ 官網／Asoview（アソビュー！）／電子雪票（スマリフ）預售 ¥5,900（窗口原價 ¥6,500）"
     }
   ],
   "bus_packages": [
     {
-      "provider": "會津巴士（Aizu Bus）郡山 ⇔ ネコマ マウンテン南エリア",
+      "provider": "會津巴士（Aizu Bus）郡山 ⇔ 貓魔南區（ネコマ マウンテン南エリア）",
       "badge": "新幹線郡山站直達",
       "scope_label": "會津巴士郡山直達線",
-      "departure_point": "JR 郡山站前 → 直達貓魔南區・磐梯山溫泉飯店（約 70 分鐘，免轉乘）",
+      "departure_point": "JR 郡山站前 → 直達貓魔南區（南エリア）・磐梯山溫泉飯店（約 70 分鐘，免轉乘）",
       "price_range_jpy": "¥1,800（單程）／¥3,600（來回）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：東北新幹線郡山站 70 分鐘直達雪場南區，不必轉磐越西線；訂票限制：採線上預付制，搜尋站名須輸入半形片假名；取消規定：無法線上退票，僅能電洽 024-536-6131（09:00–17:30）",
-      "schedule_summary": "去程參考（JR 郡山站前發，含特定日班次如 2/20–2/23）：\n08:00（特定日）／08:45／09:15／15:25；回程參考（南エリア發）：\n11:00／13:15／14:10（特定日）／15:30／17:30；停靠站點：南エリア、磐梯山溫泉飯店、BunkLodge NEKOMA（限 1/12–3/7 營業日）",
-      "url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus",
-      "timetable_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus#KORIYAMA",
+      "availability_note": "最大優點：東北新幹線郡山站 70 分鐘直達雪場南區，不必轉磐越西線；訂票方式：點本頁「前往預約」可直達該路線訂票頁免手動搜站名（採線上預付制）；取消規定：無法線上退票，僅能電洽 024-536-6131（09:00–17:30）",
+      "schedule_summary": "去程參考（JR 郡山站前發，含特定日班次如 2/20–2/23）：\n08:00（特定日）／08:45／09:15／15:25；回程參考（貓魔南區發）：\n11:00／13:15／14:10（特定日）／15:30／17:30；停靠站點：貓魔南區（南エリア）、磐梯山溫泉飯店、BunkLodge NEKOMA（限 1/12–3/7 營業日）",
+      "url": "https://secure.j-bus.co.jp/hon/Route/Highway?gpcd=070011&rocd=0008",
+      "timetables": [
+        {
+          "label": "時刻表與方案說明",
+          "url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus"
+        }
+      ],
       "is_pr": false
     }
   ],
@@ -50,17 +63,17 @@
     {
       "severity": "high",
       "applies_to": "會津巴士郡山直達線",
-      "tag": "搜尋字串限制",
-      "title": "在「発車オ〜ライネット（j-bus.co.jp）」訂票須輸入半形片假名",
-      "detail": "搜尋站名時必須輸入半形片假名「ﾈｺﾏﾏｳﾝﾃﾝ南エリア」，輸入全形片假名會查無站點；線上預付後無法網路退票，取消僅能電洽 024-536-6131（受理 09:00–17:30）",
+      "tag": "訂票與退票提醒",
+      "title": "點本頁按鈕可直達路線免搜站名；無法網路退票僅能電洽",
+      "detail": "直接點擊本頁「前往預約」即可直達貓魔線訂票頁免搜尋；若自行從日本高速巴士預約網（発車オ〜ライネット／j-bus.co.jp）首頁查詢，站名須輸入半形片假名「ﾈｺﾏﾏｳﾝﾃﾝ南エリア」（輸入全形會查無站點）；線上預付後無法網路退票，取消僅能電洽 024-536-6131（受理 09:00–17:30）",
       "source_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus"
     },
     {
       "severity": "medium",
       "applies_to": "會津巴士郡山直達線",
       "tag": "南北區與住宿動線",
-      "title": "確認停留區域（北エリア vs 南エリア）與下車站點",
-      "detail": "郡山站直達巴士僅停靠南エリア、磐梯山溫泉飯店與 BunkLodge NEKOMA（限 1/12–3/7 營業日）；訂房若選在裏磐梯（北區）須另確認接駁動線",
+      "title": "確認停留區域（北區 北エリア vs 南區 南エリア）與下車站點",
+      "detail": "郡山站直達巴士僅停靠貓魔南區（南エリア）、磐梯山溫泉飯店與 BunkLodge NEKOMA（限 1/12–3/7 營業日）；訂房若選在裏磐梯（北區）須另確認接駁動線",
       "source_url": "https://www.aizubus.com/sightseeing/bus/koriyama_nekoma_bus"
     },
     {
@@ -74,29 +87,29 @@
   ],
   "ticket_deals": [
     {
-      "title": "樂天旅遊體驗 1 日券（領滿額 ¥2,000 折價券：2 張合計約 ¥9,800，約 ¥4,900／張）",
+      "title": "樂天旅遊體驗 1 日券（買 2 張滿 ¥8,000 折 ¥2,000：合計約 ¥9,800，約 ¥4,900／張）",
       "platform": "樂天旅遊體驗（Rakuten Travel Experiences）",
-      "condition": "比價基準：窗口 ¥6,500／官網與預售 ¥5,900／套券後約 ¥4,900（效期至 2027/3/31）；折價券分波限量：第 1 波 2026/12/15 10:00–2027/2/1 09:59（4,000 名額），第 2 波 2027/2/1 10:00 起；須先領券並於結帳步驟手動勾選套用",
+      "condition": "比價基準：窗口 ¥6,500／官網與預售 ¥5,900／套券後約 ¥4,900（效期至 2027/3/31）；樂天 ¥2,000 折價券須單筆滿 ¥8,000 才可用（單買 1 張 ¥5,900 未達門檻，須一次買 2 張合計 ¥11,800 折 ¥2,000 → ¥9,800）；折價券分波限量：第 1 波 2026/12/15 10:00–2027/2/1 09:59（4,000 名額），第 2 波 2027/2/1 10:00 起；須先領券並於結帳步驟手動勾選套用",
       "url": "https://experiences.travel.rakuten.co.jp/experiences/63432",
       "is_pr": true
     },
     {
       "title": "電子早鳥 1 日券 ¥5,900（省 ¥600／含租借套組 ¥10,900）",
-      "platform": "SURF&SNOW（スマリフ）",
+      "platform": "SURF&SNOW（電子雪票 スマリフ）",
       "condition": "大人 1 日券 ¥6,500 → ¥5,900（9% OFF），中高生 ¥4,200、小學生 ¥2,700；另有 1 日券＋雪具租借 ¥12,000 → ¥10,900；免運電子票售至 2027/3/31",
       "url": "https://surfsnow.jp/guide/htm/r0275tk.htm",
       "is_pr": false
     },
     {
-      "title": "アソビュー！WEB 預售電子 1 日券 ¥5,900（自動發券機 QR 取票）",
-      "platform": "アソビュー！（asoview!）",
+      "title": "Asoview 票券平台（アソビュー！）線上預售電子 1 日券 ¥5,900（自動發券機 QR 取票）",
+      "platform": "Asoview 票券平台（アソビュー！）",
       "condition": "較窗口原價 ¥6,500 省 ¥600；現場掃 QR Code 於自動發券機直接領卡（另付 IC 卡押金 ¥500，退卡退還）",
       "url": "https://www.asoview.com/channel/tickets/pTBE36Vrvg/",
       "is_pr": false
     },
     {
-      "title": "【原價基準】官網 WEB 預售 ¥5,900／現場窗口 1 日券 ¥6,500",
-      "platform": "貓魔官網 WEB SHOP",
+      "title": "【原價基準】官網線上預售 ¥5,900／現場窗口 1 日券 ¥6,500",
+      "platform": "貓魔官網線上商店（WEB SHOP）",
       "condition": "現場窗口原價 ¥6,500，官網線上預購即省 ¥600；所有票種另付 IC 卡押金 ¥500（歸還退還）",
       "url": "https://www.nekoma.co.jp/price/",
       "is_pr": false

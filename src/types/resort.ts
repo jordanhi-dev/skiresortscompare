@@ -20,8 +20,11 @@ export interface TimetableLink {
   url: string;
 }
 
+export type TransportMode = 'tour_bus' | 'public_transit';
+
 export interface BusPackage {
   provider: string;
+  mode?: TransportMode;
   badge?: string;
   scope_label?: string;
   departure_point: string;
@@ -31,6 +34,7 @@ export interface BusPackage {
   availability_note: string;
   schedule_summary?: string;
   url: string;
+  info_url?: string;
   timetable_url?: string;
   timetables?: TimetableLink[];
   is_pr: boolean;
@@ -48,6 +52,8 @@ export interface GotchaItem {
 export interface TicketDeal {
   title: string;
   platform: string;
+  min_price_jpy?: string;
+  deal_tag?: string;
   condition: string;
   url: string;
   is_pr: boolean;
@@ -71,6 +77,8 @@ export interface ResortData {
   category: ResortCategory;
   region: LocalizedText;
   name: LocalizedText;
+  tagline?: LocalizedText;
+  highlights?: string[];
   access_type: AccessType[];
   departure_hubs: string[];
   last_verified: string | null;

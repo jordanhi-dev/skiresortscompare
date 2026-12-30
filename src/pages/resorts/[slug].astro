@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import VerificationBadge from '../../components/VerificationBadge.astro';
-import ExternalLink from '../../components/ExternalLink.astro';
 import BusComparisonTable from '../../components/BusComparisonTable.astro';
+import TicketDealsTable from '../../components/TicketDealsTable.astro';
 import FormattedList from '../../components/FormattedList.astro';
 import ShuttleTrapCard from '../../components/ShuttleTrapCard.astro';
 import NotifyForm from '../../components/NotifyForm.astro';
 import {
-  CATEGORY_LABELS,
   getAllResorts,
   getDepartureLabel,
   getRegionGroup,
@@ -70,13 +69,23 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     <span class="crumb-current">{resortName}</span>
   </nav>
 
+  <!-- Compact Mobile-First Header (Snow Resort Name + Official Site Link + Status Badge) -->
   <header class="detail-header">
     <div class="detail-header__main">
-      <div class="detail-header__eyebrow">
-        <span class="region-label">{regionText}</span>
-        <span class="tag tag--accent">{CATEGORY_LABELS[resort.category]}</span>
+      <span class="region-label">{regionText}</span>
+      <div class="detail-header__title-row">
+        <h1>{resortName}</h1>
+        {resort.official_url && (
+          <a
+            href={resort.official_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="official-site-link"
+          >
+            雪場官網 <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
-      <h1>{resortName}</h1>
     </div>
 
     <div class="detail-header__right">
@@ -87,45 +96,12 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     </div>
   </header>
 
-  {resort.status === 'placeholder' && (
-    <div class="notice-strip" role="note">
-      <strong>待核對</strong>
-      <span>
-        本頁資料尚待整理與人工核對，實際價格與班次請以各官方網站公告為準。
-      </span>
-    </div>
-  )}
-
-  {resort.status === 'ai_draft' && (
-    <div class="notice-strip" role="note">
-      <strong>待人工核對</strong>
-      <span>
-        本頁內容為初步整理資料，尚未完成人工核對，實際價格與班次請以各官方網站公告為準。
-      </span>
-    </div>
-  )}
-
   <div class="detail-layout">
-    <!-- Left Main Workspace -->
+    <!-- Left Main Workspace: Transport 2-Tab -> Ticket Deals -> Shared Alerts -->
     <div class="detail-main">
-      <div class="section-tabs" role="tablist" aria-label="內容分類切換">
-        <button type="button" class="tab-btn tab-btn--active" data-tab="all" role="tab" aria-selected="true">
-          總覽
-        </button>
-        <button type="button" class="tab-btn" data-tab="bus" role="tab" aria-selected="false">
-          交通比較 <span>{resort.bus_packages.length}</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="gotchas" role="tab" aria-selected="false">
-          {hasAttachedGotchas ? '共通提醒' : '注意事項'} <span>{sharedGotchas.length}</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="deals" role="tab" aria-selected="false">
-          雪票優惠 <span>{resort.ticket_deals.length}</span>
-        </button>
-      </div>
-
-      <section class="panel-section" data-panel="bus" aria-labelledby="bus-heading">
-        <div class="section-header">
-          <h2 id="bus-heading">巴士套票與接駁比較</h2>
+      <section class="panel-section" aria-labelledby="bus-heading">
+        <div class="section-header section-header--tight">
+          <h2 id="bus-heading">交通方案比較</h2>
           <span class="section-meta">{resort.bus_packages.length} 筆</span>
         </div>
         <BusComparisonTable
@@ -134,58 +110,29 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
         />
       </section>
 
-      <section class="panel-section" data-panel="gotchas" aria-labelledby="gotchas-heading">
+      <section class="panel-section" aria-labelledby="deals-heading">
         <div class="section-header">
-          <h2 id="gotchas-heading">
-            {hasAttachedGotchas ? '共通注意事項' : '接駁與行前注意事項'}
-          </h2>
-          <span class="section-meta">{sharedGotchas.length} 則</span>
+          <h2 id="deals-heading">雪票優惠比價</h2>
+          <span class="section-meta">{resort.ticket_deals.length} 筆</span>
         </div>
-        {sharedGotchas.length === 0 ? (
-          <p class="empty-inline">
-            {hasAttachedGotchas
-              ? '各項方案專屬注意事項已整合於上方交通卡片內，點擊卡片下方即可展開查看。'
-              : '目前尚未收錄接駁注意事項。'}
-          </p>
-        ) : (
-          <div class="stack-list">
+        <TicketDealsTable deals={resort.ticket_deals} />
+      </section>
+
+      {sharedGotchas.length > 0 && (
+        <section class="panel-section" aria-labelledby="gotchas-heading">
+          <div class="section-header">
+            <h2 id="gotchas-heading">
+              {hasAttachedGotchas ? '全方案共通提醒' : '接駁與行前注意事項'}
+            </h2>
+            <span class="section-meta">{sharedGotchas.length} 則</span>
+          </div>
+          <div class="alert-list">
             {sharedGotchas.map((item) => (
               <ShuttleTrapCard gotcha={item} />
             ))}
           </div>
-        )}
-      </section>
-
-      <section class="panel-section" data-panel="deals" aria-labelledby="deals-heading">
-        <div class="section-header">
-          <h2 id="deals-heading">雪票優惠比較</h2>
-          <span class="section-meta">{resort.ticket_deals.length} 筆</span>
-        </div>
-        {resort.ticket_deals.length === 0 ? (
-          <p class="empty-inline">目前尚未收錄優惠票組合。</p>
-        ) : (
-          <div class="deal-grid">
-            {resort.ticket_deals.map((deal) => (
-              <article class="deal-card">
-                <div class="deal-card__main">
-                  <div class="deal-card__head">
-                    <span class="tag tag--accent">{deal.platform || '官方／合作通路'}</span>
-                  </div>
-                  <h3 class="deal-card__title">{deal.title}</h3>
-                  <FormattedList text={deal.condition} fallback="待核對" />
-                </div>
-                <div class="deal-card__action">
-                  <ExternalLink
-                    label={deal.url ? '官網訂購／詳情' : '待補連結'}
-                    url={deal.url}
-                    isPr={deal.is_pr}
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+        </section>
+      )}
     </div>
 
     <!-- Right Sticky Sidebar -->
@@ -220,14 +167,6 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
             </div>
           </dl>
         )}
-        <div class="side-card__cta">
-          <ExternalLink
-            label={resort.official_url ? '前往官方交通頁' : '官方網站（待補）'}
-            url={resort.official_url}
-            isPr={false}
-            variant="secondary"
-          />
-        </div>
       </section>
 
       <nav class="side-card" aria-label="雪場推薦">
@@ -271,35 +210,33 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
       <NotifyForm resortSlug={resort.slug} resortName={resortName} compact={true} />
     </aside>
   </div>
+
+  <!-- Long Notice & Language Disclaimer Pushed to Page Bottom (Clean Mobile Above-the-Fold) -->
+  <div class="page-footnotes" role="note">
+    {resort.status === 'placeholder' && (
+      <p>
+        <strong>待核對說明：</strong>本頁資料尚待整理與人工核對，實際價格與班次請以各官方網站公告為準。
+      </p>
+    )}
+    {resort.status === 'ai_draft' && (
+      <p>
+        <strong>資料狀態說明：</strong>本頁內容為初步整理資料，尚未完成人工核對，實際價格、席次與班次請以各官方網站公告為準。
+      </p>
+    )}
+    <p>
+      <strong>訂購語言提示：</strong>外部訂購與官方時刻表多為日文網站，建議搭配瀏覽器自動翻譯；翻譯後仍容易卡關的操作限制皆已標註於各方案提醒條。
+    </p>
+  </div>
 </BaseLayout>
-
-<script>
-  const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab ?? 'all';
-      tabBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('tab-btn--active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      panels.forEach((panel) => {
-        panel.hidden = target !== 'all' && panel.dataset.panel !== target;
-      });
-    });
-  });
-</script>
 
 <style>
   .breadcrumb {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 0.85rem;
-    font-size: 0.82rem;
+    gap: 0.35rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
   }
 
@@ -321,43 +258,71 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     font-weight: 600;
   }
 
-  /* Compact Product-Style Header (not a giant marketing hero) */
+  /* Ultra-Compact Header for Clean Mobile Above-the-Fold */
   .detail-header {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 0.75rem 1.25rem;
-    padding-bottom: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
     border-bottom: 1px solid var(--border-light);
   }
 
-  .detail-header__eyebrow {
+  .detail-header__main {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.35rem;
+    flex-direction: column;
+    gap: 0.15rem;
   }
 
   .region-label {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--text-muted);
   }
 
+  .detail-header__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.7rem;
+  }
+
   .detail-header h1 {
     margin: 0;
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.28;
     letter-spacing: -0.015em;
     color: var(--text-primary);
   }
 
+  .official-site-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .official-site-link:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
   @media (min-width: 768px) {
     .detail-header h1 {
-      font-size: 1.7rem;
+      font-size: 1.68rem;
     }
   }
 
@@ -379,64 +344,8 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
   .detail-main {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.75rem;
     min-width: 0;
-  }
-
-  /* Section Switcher Tabs */
-  .section-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    padding: 0.35rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .tab-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.45rem 0.85rem;
-    border: none;
-    border-radius: var(--radius-sm);
-    background-color: transparent;
-    color: var(--text-secondary);
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-
-  .tab-btn:hover {
-    background-color: var(--bg-subtle);
-    color: var(--text-primary);
-  }
-
-  .tab-btn span {
-    font-size: 0.74rem;
-    padding: 0.05rem 0.4rem;
-    border-radius: 999px;
-    background-color: var(--bg-subtle);
-    color: var(--text-muted);
-  }
-
-  .tab-btn--active {
-    background-color: var(--text-primary);
-    color: #ffffff;
-  }
-
-  .tab-btn--active:hover {
-    background-color: var(--text-primary);
-    color: #ffffff;
-  }
-
-  .tab-btn--active span {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
   }
 
   .panel-section {
@@ -444,92 +353,14 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     flex-direction: column;
   }
 
-  .stack-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.8rem;
+  .section-header--tight {
+    margin-bottom: 0.65rem;
   }
 
-  .deal-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-
-  .deal-card {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    padding: 1.15rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .deal-card:hover {
-    border-color: var(--accent-border);
-    box-shadow: var(--shadow-md);
-  }
-
-  @media (min-width: 640px) {
-    .deal-card {
-      flex-direction: row;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-  }
-
-  .deal-card__main {
+  .alert-list {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .deal-card__title {
-    margin: 0;
-    font-size: 1.02rem;
-    font-weight: 800;
-    line-height: 1.45;
-    color: var(--text-primary);
-  }
-
-  .deal-card__list {
-    margin: 0;
-    padding-left: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.36rem;
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    line-height: 1.65;
-  }
-
-  .deal-card__cond {
-    margin: 0;
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    line-height: 1.65;
-  }
-
-  .deal-card__action {
-    flex-shrink: 0;
-  }
-
-  @media (min-width: 640px) {
-    .deal-card__action {
-      align-self: center;
-    }
-  }
-
-  .empty-inline {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-muted);
   }
 
   /* Right Sticky Sidebar */
@@ -650,24 +481,6 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     font-variant-numeric: tabular-nums;
   }
 
-  .fact-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.2rem;
-  }
-
-  .side-card__cta {
-    margin-top: 0.9rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border-light);
-  }
-
-  .side-card__cta :global(.ext-link-wrap),
-  .side-card__cta :global(.ext-btn) {
-    width: 100%;
-  }
-
   /* Resort Recommendations */
   .rec-group + .rec-group {
     margin-top: 0.75rem;
@@ -736,5 +549,28 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
   .switcher-region--same {
     color: var(--accent);
     font-weight: 700;
+  }
+
+  /* Bottom Footnotes */
+  .page-footnotes {
+    margin-top: 2.25rem;
+    padding: 0.9rem 1.05rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .page-footnotes p {
+    margin: 0;
+  }
+
+  .page-footnotes strong {
+    color: var(--text-secondary);
   }
 </style>

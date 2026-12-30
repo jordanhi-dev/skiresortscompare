@@ -15,7 +15,7 @@
    - 若官方營運頁（如広交観光 `#ryokoudaikin`、高速巴士運賃表、雪場料金頁）已明確公告當季票價，AI 必須主動抓出正確金額填入 `price_range_jpy`，不可偷懶留 `null`；只有官網確實未公告或動態浮動無法摘要時才填 `null`。
    - 未確認的時刻表、月台編號、取消規則，明確寫「待核對當季公告」，絕不寫成肯定句。
 3. **人工審核通過才轉 `verified`**：只有經站長親自核對（或透過 Pages CMS 確認存檔）才改為 `"status": "verified"` 並填入 `last_verified`（`YYYY-MM-DD`）。
-4. **對外文案語氣**：正式、中性、清楚實用，不使用「鬼細節」「神規則」等內部或網路口語（詳見 `docs/DESIGN_SYSTEM.md`）。
+4. **對外文案語氣與日文專有名詞中文化**：正式、中性、清楚實用，不使用「鬼細節」「神規則」等內部或網路口語；所有日本車站、雪道區、俱樂部、巴士專車與折扣名稱一律採 **「繁體中文（日文原名）」** 格式（例：`豬苗代滑雪俱樂部（いなスキ！クラブ）`、`免費接駁巴士（無料シャトルバス）`），同時將 `土日祝`／`引換券`／`N 便` 等日式詞彙改為台灣慣用繁中，僅保留訂票必貼之精確日文字串如半形片假名（詳見 `docs/DESIGN_SYSTEM.md`）。
 
 ---
 
@@ -41,7 +41,7 @@
   - ❌ **禁止收錄**：**不含雪票的純交通車資**（如純路線巴士車票、純接駁車資）不可重複塞入 `ticket_deals`，應只留在 `bus_packages`。
 - **必查 9 大雪票優惠來源（逐一檢索並確認當季實際販售頁，僅收錄有實質上架的通路）**：
   1. **雪場官網料金與線上商店**（確認當季窗口原價、Webket 線上預售、會員免費／半價日與 IC 卡押金規定）
-  2. **Rakuten Travel Experiences（樂天旅遊體驗）**（`experiences.travel.rakuten.co.jp` / `.com`）— 必查是否有限時滿額／折價券（例：¥2,000 OFF クーポン）與使用期限、結帳勾選提醒
+  2. **Rakuten Travel Experiences（樂天旅遊體驗）**（`experiences.travel.rakuten.co.jp` / `.com`）— 必查是否有限時滿額／折價券（例：單筆滿 ¥8,000 折 ¥2,000）與使用期限、結帳勾選提醒；**凡單張票價未達滿額門檻者，必須明確寫出須買 2 張以上湊滿門檻與折後平均單價，嚴禁直接把整張折價券扣在單張票價上**
   3. **SURF&SNOW（スマリフ）**（`surfsnow.jp`）— 查詢該雪場早鳥／特價電子リフト券與販售截止日
   4. **WINTER PLUS**（`winterplus.jp`）— 查詢早鳥電子／紙本引換券與含餐套票
   5. **アソビュー！（asoview!）**（`asoview.com`）— 查詢當季電子預售一日券與含餐／租借折扣方案
@@ -74,6 +74,8 @@
 
 ## 4. 技術與格式約定
 
+- **首頁吸引力欄位（`tagline` 與 `highlights`）**：
+  - 每個雪場須補寫 1 句實查確認的特點簡介（`tagline["zh-TW"]`，約 20–38 字，聚焦標高、最長滑道、天然雪／造雪特性、溫泉或平日免費等核心亮點）與 2–3 個超精煉關鍵字標籤（`highlights`，每個 4–8 字），讓首頁卡片清爽且有讓人想點進去的誘因。
 - **`region["zh-TW"]` 格式**：固定為 **`縣名・市町名`**（首頁地區篩選自動擷取 `・` 前的縣名）。
 - **卡片精簡原則（決策層 vs 展開詳細層）**：
   - 右側欄 `budget_summary` 整理 2 組「一日總花費參考（交通＋雪票）」（例：最省錢組合 vs 免轉乘直達），讓旅客一眼看懂總預算。
@@ -81,9 +83,10 @@
   - 詳細的去／回程班次時刻寫入 `schedule_summary`，與該方案專屬 `gotchas` 一併收納在卡片底部可展開／收合的 **「詳細時程與注意事項」** 區塊，避免主畫面資訊過載。
 - **條列與換行排版約定（嚴禁寫 HTML `<br>`）**：`availability_note`、`schedule_summary`、`gotchas[].detail`、`ticket_deals[].condition` 統一由 `FormattedList.astro` 渲染——使用分號 `；` 分隔不同項目、同一項目內需要換行時直接寫 `\n`（例如去程／回程各佔一行）；開頭短標籤（如 `平日時刻：`）、時間（`08:18`）與金額（`¥1,500`）會由前端自動加粗高亮，撰寫時力求每行精簡好掃描。
 - **`departure_hubs` 代碼同步**：若新增出發地代碼，必須同步更新 `src/lib/resorts.ts`（`DEPARTURE_HUB_LABELS`）與 `.pages.yml`。
-- **預約連結與時刻表分離（不跳過專屬方案頁，不偷懶連首頁）**：
-  - `bus_packages[].url`：**優先指向該路線／雪場的專屬方案說明與預約入口頁**（如 `hiroko-group.co.jp/kanko/ski-bus/<resort>/index.html`、`mobirytravel.jp/ticket/...`、`aizubus.com/sightseeing/bus/koriyama_nekoma_bus`、`fanclub.inawashiro-ski.com/fanclub/busItemList.bean?...`），避免直接跳過業者提供的 S/A/B 價目日曆、租借辦法與旅行同意條款；免預約路線則留空 `""`。
-  - `bus_packages[].timetable_url` / `bus_packages[].timetables`：**獨立放置時刻表頁面或 PDF，若頁面有時刻表區塊 ID（如 `#jikoku`、`#freeBus`、`#KORIYAMA`）優先加上錨點直跳**；兩段式搭車（路線巴士＋接駁車）使用 `timetables: [{ label, url }]` 分別列出每段時刻表，避免 `url` 與時刻表填完全相同的網址。
+- **直連預約頁、方案說明頁與時刻表三軌分離（主按鈕直訂＋次要文字連結查細則）**：
+  - `bus_packages[].url`：**優先直連實際訂購／預約系統頁面**（例：廣交 `eexpress.jp/st/1003/ja/pc/tour/package/?mcid=...`、発車オ〜ライネット路線直達 `secure.j-bus.co.jp/hon/Route/Highway?gpcd=...&rocd=...`（須去除固定日期參數）、豬苗代線上預約系統、格蘭德科免費接駁表單、MOBIRY 購票頁），讓旅客看完重點就能一鍵訂票；免預約路線則留空 `""`。
+  - `bus_packages[].info_url`：**當訂購頁與業者方案說明頁分離時填寫**（例：`hiroko-group.co.jp/kanko/ski-bus/<resort>/index.html`、`aizubus.com/...`、`fukushima-koutu.co.jp/...`），前端會在時刻表旁以次要小字 `查看方案說明 ↗` 顯示，方便查閱租借細則與 S/A/B 價目日曆；若訂購與說明已同一頁則留空。
+  - `bus_packages[].timetable_url` / `bus_packages[].timetables`：**獨立放置時刻表頁面或 PDF，若頁面有實質捲動效果的時刻表區塊 ID（如 `#jikoku`、`#freeBus`、`#bus-paid`、`#bus-free`）優先加上錨點直跳**；兩段式搭車（路線巴士＋接駁車）使用 `timetables: [{ label, url }]` 分別列出每段時刻表。
 - **連結精準度鐵律（必須深層直連，禁止拿首頁或無關頁面充數）**：
   - `bus_packages[].url`、`bus_packages[].timetable_url`、`ticket_deals[].url` 與 `gotchas[].source_url` 必須指向**對應主題的專屬深層頁面**（例：夜滑提醒連夜滑頁、住宿折扣連住宿折扣頁、電子票連票券商品頁）。
   - 使用搜尋工具取得來源時，必須實際解析／確認最終跳轉後的深層 URL，不可只填網域首頁或上層總覽頁。

@@ -18,16 +18,18 @@
 - **正式線上網址**：https://skiresortscompare.pages.dev/ （Cloudflare Pages，已綁定 GitHub `jordanhi-dev/skiresortscompare` `main` 分支自動部署）
 - **網站骨架**：Astro 5 + TypeScript 純靜態輸出（`output: 'static'`），零後端、零資料庫、極簡依賴（僅 `astro`）。
 - **已完成頁面與互動**：
-  - **雪場交通首頁（`/`）**：緊湊雪景漸層導引條、地區篩選膠囊（`全部`／`廣島・島根`／`福島`／`長野`）＋**「列表｜日本地圖」**雙模式切換；地圖模式左側為精簡常駐互動 SVG 日本地圖（`JapanSkiMap.astro`），右側直接共用同一組 `<ResortCard />`（與地圖點位雙向聯動）。
+  - **雪場交通首頁（`/`）**：緊湊雪景漸層導引條、地區篩選膠囊（`全部`／`廣島・島根`／`福島`／`長野`）＋**「日本地圖｜列表」**雙模式切換（預設開啟日本地圖檢視）；右側卡片改為清爽吸睛版型（`tagline` 一句特點簡介＋2–3 個 `highlights` 標籤＋一日參考預算膠囊，整張可點擊）。
   - **城市出發頁（`/cities/`）**：已正式啟用頂部導覽分頁，支援以住宿／新幹線大站（**廣島出發**、**郡山站出發**、**飯山站出發**）反查可去雪場、一日參考總花費與各搭車方案。
   - **雪場內頁（`/resorts/[slug]/`）**：
-    - 左主區：頁籤切換（總覽／交通比較／共通提醒／雪票優惠）。交通卡片採兩層設計——主卡片放 **特點徽章（`badge`）**、一句話路線、精簡重點與「官網訂購」／多段時刻表按鈕（`timetables`）；詳細去回班次（`schedule_summary`）與該方案專屬注意事項（`scope_label` ↔ `applies_to`）收進卡片底部可展開／一鍵收合的 **「詳細時程與注意事項」**。
-    - 共用排版元件（`src/lib/format.ts` + `FormattedList.astro`）：交通備註、注意事項、雪票優惠與右側花費拆解皆自動依 `；` 拆條列、`\n` 換行（不需 `<br>`），並自動加粗高亮短標籤、時間與金額。
-    - 右固定側欄：**一日總花費參考卡（`budget_summary`＋官方交通頁）**、**雪場推薦（優先列同區雪場，再列其他地區）**、**精簡通知訂閱卡**。
-- **線上審核後台**：根目錄 `.pages.yml` 已同步所有新欄位（`budget_summary`、`badge`、`scope_label`、`schedule_summary`、`timetables`、`applies_to`），可透過 Pages CMS（`https://app.pagescms.org/`）跨裝置編輯與轉 `verified`。
+    - 精簡手機首屏頂部列：雪場名稱旁直接附 **`雪場官網 ↗`** 膠囊連結與驗證狀態標籤；長篇說明推至頁底。
+    - 交通二選一 Segmented Tab（`BusComparisonTable.astro`）：**「滑雪巴士團（套票比價）」** vs **「大眾交通＋雪場接駁（自行轉乘 JR／巴士）」**（全面移除「交通自理」字眼）；將 **「🕒 去回程關鍵班次」** 提昇為主視覺卡片（冒號後自動換行），右側主按鈕直連訂票系統（`前往預約 ↗`／`前往購票 ↗`），業者完整說明頁（`info_url`）與時刻表降級為次要小字連結（`查看時刻表 ↗`、`查看方案說明 ↗`）。
+    - 雪票 4 欄漸進式比價表（`TicketDealsTable.astro`）：預設只顯示 **網站、最低價、標籤（限時／早鳥／限定／常時）、詳情展開＋情境按鈕（前往購買／前往預約／免費註冊／查看方式／查看票價 ↗）**，完整條件與滿額門檻規則（如樂天單筆滿 ¥8,000 折 ¥2,000）收合於展開區。
+    - 所有注意事項（`ShuttleTrapCard.astro`）改為 **「前置徽章＋單行短標題」1 行可展開警示條**；全站日文專有名詞採 **「繁體中文（日文原名）」** 雙語標註。
+    - 右固定側欄：**一日總花費參考卡（`budget_summary`）**、**雪場推薦（優先列同區雪場，再列其他地區）**、**精簡通知訂閱卡**。
+- **線上審核後台**：根目錄 `.pages.yml` 已同步所有新欄位（`tagline`、`highlights`、`mode`、`info_url`、`min_price_jpy`、`deal_tag`、`budget_summary`、`badge`、`scope_label`、`schedule_summary`、`timetables`、`applies_to`），可透過 Pages CMS（`https://app.pagescms.org/`）跨裝置編輯與轉 `verified`。
 - **研究與 QA 工具**：
   - `scripts/fetch-urls.mjs`（`npm run fetch:inspect`）：固定指令批次讀取官方時刻表、票價頁與優惠頁，減少多雪場探索時的重複確認。
-  - `scripts/qa-check.mjs`（`npm run qa` / `npm run qa:links`）：靜態與線上實測所有 URL HTTP 200，目前 **9 個雪場、60 條外部連結全數通過，0 errors、0 warnings**。
+  - `scripts/qa-check.mjs`（`npm run qa` / `npm run qa:links`）：靜態與線上實測所有 URL HTTP 200，目前 **9 個雪場、69 條外部連結全數通過，0 errors、0 warnings**。
 
 ### 目前收錄的 9 個雪場資料（全數設為 `ai_draft` 待站長人工核對）
 

@@ -6,6 +6,8 @@ interface Props {
   /** 當只有單一項目且不含換行時，是否仍使用項目符號清單（預設 true） */
   alwaysList?: boolean;
   compact?: boolean;
+  /** 是否一律在冒號標籤後換行顯示內容（適合詳細時刻表區塊） */
+  breakAfterLabel?: boolean;
   fallback?: string;
 }
 
@@ -13,6 +15,7 @@ const {
   text,
   alwaysList = true,
   compact = false,
+  breakAfterLabel = false,
   fallback = '',
 } = Astro.props;
 
@@ -44,7 +47,7 @@ const useParagraph =
   <ul class={`fmt-list ${compact ? 'fmt-list--compact' : ''}`}>
     {items.map((item) => (
       <li class="fmt-item">
-        {item.label && item.lines.length <= 1 ? (
+        {item.label && item.lines.length <= 1 && !breakAfterLabel ? (
           <div class="fmt-line">
             <strong class="fmt-label">{item.label}：</strong>
             {item.lines[0]?.map((tok) =>

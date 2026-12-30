@@ -1,13 +1,13 @@
 ---
 import type { ResortData } from '../types/resort';
 import {
-  CATEGORY_LABELS,
+  formatVerifiedDate,
   getDepartureLabel,
   getRegionGroup,
   getRegionTheme,
+  STATUS_LABELS,
   t,
 } from '../lib/resorts';
-import VerificationBadge from './VerificationBadge.astro';
 
 interface Props {
   resort: ResortData;
@@ -17,16 +17,25 @@ const { resort } = Astro.props;
 const resortName = t(resort.name);
 const regionText = t(resort.region);
 const regionGroup = getRegionGroup(resort);
-const topGotcha =
-  resort.gotchas.find((g) => g.severity === 'high') ?? resort.gotchas[0];
-const primaryBus = resort.bus_packages[0];
-
-// Extract first line of primary fare for quick-glance card display
-const primaryPrice = primaryBus?.price_range_jpy
-  ? primaryBus.price_range_jpy.split(/[／/]/)[0].trim()
-  : null;
-
 const regionTheme = getRegionTheme(regionGroup);
+
+const tagline = resort.tagline ? t(resort.tagline, '') : '';
+const highlights = (resort.highlights ?? []).slice(0, 3);
+
+// Show concise 1-day total budget or primary transit price at top-right
+const primaryBusPrice = resort.bus_packages[0]?.price_range_jpy
+  ? resort.bus_packages[0].price_range_jpy.split(/[／/]/)[0].trim()
+  : null;
+const budgetTotal = resort.budget_summary?.[0]?.total_jpy?.trim() ?? null;
+const cardPrice = budgetTotal ? `一日 ${budgetTotal}` : primaryBusPrice;
+
+const verifiedText = formatVerifiedDate(resort.last_verified);
+const statusLabel = STATUS_LABELS[resort.status];
+
+const departureSummary = resort.departure_hubs
+  .slice(0, 2)
+  .map(getDepartureLabel)
+  .join('／');
 ---
 
 <article
@@ -39,58 +48,56 @@ const regionTheme = getRegionTheme(regionGroup);
   <div class="resort-card__inner">
     <div class="resort-card__top">
       <span class="resort-card__region">{regionText}</span>
-      <VerificationBadge
-        status={resort.status}
-        lastVerified={resort.last_verified}
-      />
+      <span
+        class={`status-chip status-chip--${resort.status}`}
+        title={`最後確認日期：${verifiedText}`}
+      >
+        {resort.status === 'verified' && resort.last_verified
+          ? `已核對・${resort.last_verified}`
+          : statusLabel}
+      </span>
     </div>
 
     <div class="resort-card__heading">
       <h2 class="resort-card__title">
-        <a href={`/resorts/${resort.slug}/`}>{resortName}</a>
+        <a href={`/resorts/${resort.slug}/`} class="resort-card__anchor">
+          {resortName}
+        </a>
       </h2>
-      {primaryPrice && (
-        <span class="resort-card__price">{primaryPrice}</span>
+      {cardPrice && (
+        <span class="resort-card__price">{cardPrice}</span>
       )}
     </div>
 
-    <div class="resort-card__tags">
-      <span class="tag tag--accent">{CATEGORY_LABELS[resort.category]}</span>
-      {resort.departure_hubs.map((hub) => (
-        <span class="tag">{getDepartureLabel(hub)}</span>
-      ))}
-    </div>
+    {tagline && (
+      <p class="resort-card__tagline">{tagline}</p>
+    )}
 
-    {(primaryBus || topGotcha) && (
+    {highlights.length > 0 && (
       <div class="resort-card__highlights">
-        {primaryBus && (
-          <p class="hl-row">
-            <span class="hl-label">主要交通</span>
-            <span class="hl-text">{primaryBus.provider}</span>
-          </p>
-        )}
-        {topGotcha && (
-          <p class="hl-row">
-            <span class="hl-label hl-label--warn">重點提醒</span>
-            <span class="hl-text">{topGotcha.title}</span>
-          </p>
-        )}
+        {highlights.map((hl, idx) => (
+          <span class={idx === 0 ? 'hl-chip hl-chip--primary' : 'hl-chip'}>
+            {hl}
+          </span>
+        ))}
       </div>
     )}
 
     <div class="resort-card__footer">
-      <span class="resort-card__counts">
-        交通 {resort.bus_packages.length} ・ 提醒 {resort.gotchas.length} ・ 優惠 {resort.ticket_deals.length}
+      <span class="resort-card__hub">
+        <span class="hub-dot" aria-hidden="true"></span>
+        {departureSummary}出發
       </span>
-      <a href={`/resorts/${resort.slug}/`} class="resort-card__link">
-        查看比價與時刻 →
-      </a>
+      <span class="resort-card__cta" aria-hidden="true">
+        交通與雪票 →
+      </span>
     </div>
   </div>
 </article>
 
 <style>
   .resort-card {
+    position: relative;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
@@ -122,7 +129,7 @@ const regionTheme = getRegionTheme(regionGroup);
   }
 
   .resort-card__inner {
-    padding: 1.1rem 1.2rem;
+    padding: 1.15rem 1.25rem 1.05rem;
     display: flex;
     flex-direction: column;
     gap: 0.72rem;
@@ -131,16 +138,38 @@ const regionTheme = getRegionTheme(regionGroup);
 
   .resort-card__top {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.45rem;
+    gap: 0.5rem;
   }
 
   .resort-card__region {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--text-muted);
+  }
+
+  .status-chip {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .status-chip--verified {
+    background-color: var(--green-bg);
+    color: var(--green-text);
+  }
+
+  .status-chip--ai_draft {
+    background-color: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+
+  .status-chip--placeholder {
+    background-color: var(--amber-bg);
+    color: var(--amber-text);
   }
 
   .resort-card__heading {
@@ -153,73 +182,84 @@ const regionTheme = getRegionTheme(regionGroup);
 
   .resort-card__title {
     margin: 0;
-    font-size: 1.08rem;
+    font-size: 1.1rem;
     font-weight: 800;
     line-height: 1.35;
     flex: 1;
     min-width: 0;
   }
 
-  .resort-card__title a {
+  .resort-card__anchor {
     color: var(--text-primary);
     text-decoration: none;
   }
 
-  .resort-card__title a:hover {
+  /* Stretched link makes the entire card effortlessly clickable */
+  .resort-card__anchor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .resort-card:hover .resort-card__anchor {
     color: var(--accent);
   }
 
   .resort-card__price {
     flex-shrink: 0;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
     color: var(--accent);
     background-color: var(--accent-soft);
-    padding: 0.2rem 0.6rem;
+    padding: 0.2rem 0.58rem;
     border-radius: 999px;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     margin-top: 0.08rem;
   }
 
-  .resort-card__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+  .resort-card__tagline {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
   }
 
   .resort-card__highlights {
     display: flex;
-    flex-direction: column;
-    gap: 0.42rem;
-    padding: 0.7rem 0.85rem;
-    border-radius: var(--radius-sm);
-    background-color: var(--bg-page);
-    border: 1px solid var(--border-light);
-    font-size: 0.82rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.1rem;
   }
 
-  .hl-row {
-    margin: 0;
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    line-height: 1.48;
-  }
-
-  .hl-label {
-    flex-shrink: 0;
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: var(--text-muted);
-  }
-
-  .hl-label--warn {
-    color: var(--red-text);
-  }
-
-  .hl-text {
+  .hl-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.58rem;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background-color: var(--bg-subtle);
     color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .hl-chip--primary {
+    background-color: #f0f9ff;
+    color: #0369a1;
+    border: 1px solid #cde5fb;
+  }
+
+  .resort-card--fukushima .hl-chip--primary {
+    background-color: #f0fdfa;
+    color: #0f766e;
+    border-color: #99f6e4;
+  }
+
+  .resort-card--nagano .hl-chip--primary {
+    background-color: #eef2ff;
+    color: #4338ca;
+    border-color: #c7d2fe;
   }
 
   .resort-card__footer {
@@ -230,21 +270,41 @@ const regionTheme = getRegionTheme(regionGroup);
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
 
-  .resort-card__counts {
+  .resort-card__hub {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 600;
   }
 
-  .resort-card__link {
-    font-weight: 700;
-    text-decoration: none;
+  .hub-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .resort-card--fukushima .hub-dot {
+    background-color: #0f766e;
+  }
+
+  .resort-card--nagano .hub-dot {
+    background-color: #4338ca;
+  }
+
+  .resort-card__cta {
+    font-weight: 800;
+    color: var(--accent);
     white-space: nowrap;
+    transition: transform 0.14s ease;
   }
 
-  .resort-card__link:hover {
-    text-decoration: underline;
+  .resort-card:hover .resort-card__cta {
+    transform: translateX(2px);
   }
 </style>

@@ -21,7 +21,7 @@ const ALLOWED_ROOT_PORTALS = new Set([
 ]);
 
 // Internal/colloquial/demo wording banned from public-facing visible copy
-const BANNED_PUBLIC_TERMS = ['鬼細節', '神規則', 'MVP 佔位', '純前端結構', '結構佔位'];
+const BANNED_PUBLIC_TERMS = ['鬼細節', '神規則', 'MVP 佔位', '純前端結構', '結構佔位', '交通自理', '自理交通'];
 
 const errors = [];
 const warnings = [];
@@ -167,9 +167,18 @@ for (const file of jsonFiles) {
   (data.bus_packages ?? []).forEach((pkg, idx) => {
     const scope = `${file} bus_packages[${idx}] (${pkg.provider})`;
     checkDeepUrl(pkg.url, `${scope}.url`, { isBookingField: true });
+    checkDeepUrl(pkg.info_url, `${scope}.info_url`);
     checkDeepUrl(pkg.timetable_url, `${scope}.timetable_url`);
     trackUrl(pkg.url, `${scope}.url`);
+    trackUrl(pkg.info_url, `${scope}.info_url`);
     trackUrl(pkg.timetable_url, `${scope}.timetable_url`);
+
+    if (pkg.url && pkg.info_url && pkg.url === pkg.info_url) {
+      addWarning(
+        `${scope}.info_url`,
+        'url and info_url are identical — omit info_url if booking and explanation are on the same page'
+      );
+    }
 
     const timetables = Array.isArray(pkg.timetables) ? pkg.timetables : [];
     timetables.forEach((tt, tIdx) => {
@@ -243,14 +252,20 @@ async function checkLiveLinks() {
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 12000);
-        let res = await fetch(url, {
-          method: 'HEAD',
-          redirect: 'follow',
-          signal: controller.signal,
-          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SkiResortQA/1.0)' },
-        });
-        // Some Japanese sites reject HEAD with 403/405; retry with GET
-        if (res.status === 403 || res.status === 405) {
+        let res;
+        try {
+          res = await fetch(url, {
+            method: 'HEAD',
+            redirect: 'follow',
+            signal: controller.signal,
+            headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SkiResortQA/1.0)' },
+          });
+        } catch {
+          // Some Japanese booking servers (e.g. j-bus.co.jp) close/reset HEAD requests; fall back to GET
+          res = null;
+        }
+        // Retry with GET if HEAD was dropped or rejected with 403/405
+        if (!res || res.status === 403 || res.status === 405) {
           res = await fetch(url, {
             method: 'GET',
             redirect: 'follow',
