@@ -175,9 +175,12 @@ content:
         list: true
         fields:
           - name: provider
-            label: 業者或接駁線名稱
+            label: 業者或接駁線名稱（精簡中文，避免過長斷行）
             type: string
             required: true
+          - name: provider_sub
+            label: 日文原名或票種副標（選填，顯示於標題下方小字）
+            type: string
           - name: mode
             label: 交通類型分類（選填，預設含雪票為滑雪巴士團、否則為大眾交通＋接駁）
             type: select

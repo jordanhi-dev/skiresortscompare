@@ -1,0 +1,442 @@
+---
+import type { ScheduleGroup, TimetableLink } from '../types/resort';
+import FormattedList from './FormattedList.astro';
+
+interface Props {
+  groups?: ScheduleGroup[];
+  note?: string;
+  fallbackSummary?: string;
+  timetableLinks?: TimetableLink[];
+  infoUrl?: string;
+}
+
+const {
+  groups = [],
+  note = '',
+  fallbackSummary = '',
+  timetableLinks = [],
+  infoUrl = '',
+} = Astro.props;
+
+function formatTimetableText(label: string, url: string): string {
+  const isPdf = url.toLowerCase().includes('.pdf');
+  const cleanLabel = label.replace(/^查看(?:官方)?/, '').trim();
+  if (cleanLabel === '時刻表') {
+    return isPdf ? '查看時刻表（PDF）' : '查看時刻表';
+  }
+  return isPdf ? `查看${cleanLabel}（PDF）` : `查看${cleanLabel}`;
+}
+
+const hasGroups = groups.length > 0;
+const hasFallback = !hasGroups && Boolean(fallbackSummary?.trim());
+const hasSecondaryLinks = timetableLinks.length > 0 || Boolean(infoUrl?.trim());
+---
+
+{(hasGroups || hasFallback) && (
+  <div class="sched-card" data-sched-card>
+    <div class="sched-head">
+      <span class="sched-head__title">🕒 去回程關鍵班次</span>
+
+      {hasGroups && groups.length > 1 && (
+        <div class="sched-toggle" role="tablist" aria-label="切換平假日時刻">
+          {groups.map((g, gIdx) => (
+            <button
+              type="button"
+              role="tab"
+              class={`sched-toggle__btn ${gIdx === 0 ? 'is-active' : ''}`}
+              aria-selected={gIdx === 0 ? 'true' : 'false'}
+              data-sched-tab={gIdx}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {hasGroups && groups.length === 1 && (
+        <span class="sched-day-pill">{groups[0].label}</span>
+      )}
+    </div>
+
+    {hasGroups ? (
+      <div class="sched-panels">
+        {groups.map((g, gIdx) => (
+          <div
+            class="sched-panel"
+            role={groups.length > 1 ? 'tabpanel' : undefined}
+            data-sched-panel={gIdx}
+            hidden={gIdx !== 0}
+          >
+            {g.rows && g.rows.length > 0 && (
+              <div class="sched-rows">
+                {g.rows.map((row, rIdx) => {
+                  const isReturnStart = row.dir === 'back' && rIdx > 0;
+                  return (
+                    <div
+                      class={`sched-row ${isReturnStart ? 'sched-row--split' : ''}`}
+                    >
+                      <span class="sched-col-dir">
+                        {row.dir === 'out' ? (
+                          <span class="dir-badge dir-badge--out">去</span>
+                        ) : row.dir === 'back' ? (
+                          <span class="dir-badge dir-badge--back">回</span>
+                        ) : (
+                          <span class="dir-indent" aria-hidden="true">↳</span>
+                        )}
+                      </span>
+                      <span class="sched-col-via">{row.via}</span>
+                      <span class="sched-col-time">{row.time}</span>
+                      {row.route && (
+                        <span class="sched-col-route">{row.route}</span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {g.trips && g.trips.length > 0 && (
+              <div class="sched-trips">
+                {g.trips.map((trip, tIdx) => (
+                  <div class={`trip-group ${tIdx > 0 ? 'trip-group--split' : ''}`}>
+                    <div class="trip-group__head">
+                      <span
+                        class={
+                          trip.dir === 'out'
+                            ? 'dir-badge dir-badge--out'
+                            : 'dir-badge dir-badge--back'
+                        }
+                      >
+                        {trip.dir === 'out' ? '去' : '回'}
+                      </span>
+                      <span class="trip-group__label">{trip.label}</span>
+                    </div>
+                    <div class="trip-chips">
+                      {trip.times.map((tm) => (
+                        <span class="trip-chip">{tm}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    ) : (
+      <FormattedList text={fallbackSummary} compact={true} breakAfterLabel={true} />
+    )}
+
+    {note?.trim() && (
+      <p class="sched-note">{note}</p>
+    )}
+
+    {hasSecondaryLinks && (
+      <div class="sched-links">
+        {timetableLinks.map((tt) => (
+          <a
+            href={tt.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sched-ext-link"
+          >
+            {formatTimetableText(tt.label, tt.url)} ↗
+          </a>
+        ))}
+        {infoUrl?.trim() && (
+          <a
+            href={infoUrl.trim()}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sched-ext-link"
+          >
+            查看方案說明 ↗
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sched-card]').forEach((card) => {
+    const tabs = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-sched-tab]'));
+    const panels = Array.from(card.querySelectorAll<HTMLElement>('[data-sched-panel]'));
+    if (tabs.length < 2) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.schedTab;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.schedPanel !== target;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .sched-card {
+    background-color: #f4f9ff;
+    border: 1px solid #cde5fb;
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 0.78rem 0.92rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .sched-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .sched-head__title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .sched-day-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.52rem;
+    border-radius: 999px;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .sched-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.18rem;
+    padding: 0.18rem;
+    background-color: #dbeafe;
+    border-radius: 8px;
+  }
+
+  .sched-toggle__btn {
+    padding: 0.22rem 0.62rem;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #1e40af;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .sched-toggle__btn:hover {
+    background-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .sched-toggle__btn.is-active {
+    background-color: #ffffff;
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  }
+
+  /* Direction Badges */
+  .dir-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 5px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .dir-badge--out {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .dir-badge--back {
+    background-color: #0f766e;
+    color: #ffffff;
+  }
+
+  .dir-indent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  /* Aligned Row Layout (1-leg or 2-leg) */
+  .sched-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.36rem;
+  }
+
+  .sched-row {
+    display: grid;
+    grid-template-columns: 1.35rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "dir via time"
+      ". route route";
+    align-items: center;
+    gap: 0.14rem 0.5rem;
+    font-size: 0.83rem;
+  }
+
+  @media (min-width: 560px) {
+    .sched-row {
+      grid-template-columns: 1.35rem 5.6rem 7.6rem minmax(0, 1fr);
+      grid-template-areas: "dir via time route";
+      gap: 0.2rem 0.55rem;
+    }
+  }
+
+  .sched-row--split {
+    margin-top: 0.28rem;
+    padding-top: 0.44rem;
+    border-top: 1px dashed #cbdcf0;
+  }
+
+  .sched-col-dir {
+    grid-area: dir;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sched-col-via {
+    grid-area: via;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sched-col-time {
+    grid-area: time;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.1rem 0.42rem;
+    border-radius: 5px;
+    background-color: #e0f2fe;
+    color: #0c4a6e;
+    font-size: 0.84rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .sched-col-route {
+    grid-area: route;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* Multi-Departure Chip Layout */
+  .sched-trips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .trip-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .trip-group--split {
+    padding-top: 0.45rem;
+    border-top: 1px dashed #cbdcf0;
+  }
+
+  .trip-group__head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .trip-group__label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .trip-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-left: 1.8rem;
+  }
+
+  .trip-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.48rem;
+    border-radius: 5px;
+    background-color: #ffffff;
+    border: 1px solid #bae6fd;
+    color: #0c4a6e;
+    font-size: 0.8rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Subtle Footnote & External Links */
+  .sched-note {
+    margin: 0;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .sched-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    padding-top: 0.4rem;
+    border-top: 1px dashed #cbdcf0;
+  }
+
+  .sched-ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border-default);
+    transition: color 0.14s ease, text-decoration-color 0.14s ease;
+  }
+
+  .sched-ext-link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+</style>

@@ -41,15 +41,32 @@
   ],
   "bus_packages": [
     {
-      "provider": "廣交觀光滑雪專車・女鹿平線（広交観光 スノーライナー）",
+      "provider": "廣交觀光滑雪專車・女鹿平線",
+      "provider_sub": "広交観光 スノーライナー",
       "badge": "免轉乘直達・含入場費划算",
       "scope_label": "廣交觀光滑雪專車",
-      "departure_point": "廣島站新幹線口・廣島巴士中心（SOGO 3F）・古市站下 → 直達雪場（免轉乘）",
+      "departure_point": "廣島站新幹線口・廣島巴士中心（SOGO 3F）・古市站下 → 女鹿平",
       "price_range_jpy": "¥10,000–¥11,300（含票）／¥7,500（純車資）",
       "includes_lift_pass": true,
       "includes_rental": false,
       "availability_note": "最大優點：廣島唯一免轉乘直達，含票套票已內含 ¥600 入場費（換算雪票最低 ¥2,500），平日另享租借折 ¥1,000；公休與成團：每週二公休（12/29・2/23 營業），最少 25 人成團；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
-      "schedule_summary": "平日時刻（週二公休，12/29・2/23 營業）：\n去 廣島站 08:45／巴士中心 09:00 → 雪場 10:30\n回 雪場 16:30 → 廣島站 18:10／巴士中心 18:30；假日・12/29–1/3：\n去 廣島站 08:00／巴士中心 08:15 → 雪場 09:45\n回 雪場 16:15 → 廣島站 17:50／巴士中心 18:10；票價分級：含票 S ¥10,000／A ¥10,600／B ¥11,300｜純巴士 ¥7,500（進場須另付 ¥600 入場費）",
+      "schedule_groups": [
+        {
+          "label": "假日・12/29–1/3",
+          "rows": [
+            { "dir": "out", "via": "滑雪專車", "time": "08:00 → 09:45", "route": "廣島站 08:00・巴士中心 08:15 → 女鹿平" },
+            { "dir": "back", "via": "滑雪專車", "time": "16:15 → 17:50", "route": "女鹿平 → 廣島站 17:50・巴士中心 18:10" }
+          ]
+        },
+        {
+          "label": "平日",
+          "rows": [
+            { "dir": "out", "via": "滑雪專車", "time": "08:45 → 10:30", "route": "廣島站 08:45・巴士中心 09:00 → 女鹿平" },
+            { "dir": "back", "via": "滑雪專車", "time": "16:30 → 18:10", "route": "女鹿平 → 廣島站 18:10・巴士中心 18:30" }
+          ]
+        }
+      ],
+      "schedule_note": "每週二公休（12/29・2/23 例外營業）；票價分級：含票 S ¥10,000／A ¥10,600／B ¥11,300｜純車資 ¥7,500（進場須另付 ¥600 入場費）",
       "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55812",
       "info_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html#jikoku",

@@ -101,6 +101,10 @@
         ],
         "properties": {
           "provider": { "type": "string" },
+          "provider_sub": {
+            "type": "string",
+            "description": "標題下方次要副標，放置日文原名或票種（選填，避免主標題過長斷行）"
+          },
           "mode": {
             "type": "string",
             "enum": ["tour_bus", "public_transit"],
@@ -119,9 +123,49 @@
           "includes_lift_pass": { "type": ["boolean", "null"] },
           "includes_rental": { "type": ["boolean", "null"] },
           "availability_note": { "type": "string" },
+          "schedule_groups": {
+            "type": "array",
+            "description": "結構化時刻表分組（多組時前端自動顯示假日／平日切換按鈕；單組顯示運行日標籤）",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string" },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["via", "time"],
+                    "properties": {
+                      "dir": { "type": "string", "enum": ["out", "back", ""] },
+                      "via": { "type": "string" },
+                      "time": { "type": "string" },
+                      "route": { "type": "string" }
+                    }
+                  }
+                },
+                "trips": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["dir", "label", "times"],
+                    "properties": {
+                      "dir": { "type": "string", "enum": ["out", "back"] },
+                      "label": { "type": "string" },
+                      "times": { "type": "array", "items": { "type": "string" } }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "schedule_note": {
+            "type": "string",
+            "description": "時刻表底部精簡備註（車程、特定停開日、時刻表改定日等）"
+          },
           "schedule_summary": {
             "type": "string",
-            "description": "詳細去回程參考時刻（選填；收納於卡片底部的「詳細時程與注意事項」展開區塊，避免卡片主體過長）"
+            "description": "純文字備用時刻摘要（未填 schedule_groups 時使用）"
           },
           "url": {
             "type": "string",

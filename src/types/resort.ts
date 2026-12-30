@@ -22,8 +22,38 @@ export interface TimetableLink {
 
 export type TransportMode = 'tour_bus' | 'public_transit';
 
+export interface ScheduleRow {
+  /** 'out' = 去程徽章, 'back' = 回程徽章, '' = 接續上一段轉乘（左側縮排對齊） */
+  dir?: 'out' | 'back' | '';
+  /** 班次、車種或乘車段名稱（例：高速【75】、轉免費接駁、廣島站發） */
+  via: string;
+  /** 固定格式時間（例：08:18 → 09:21） */
+  time: string;
+  /** 起訖地點或簡短說明（例：廣島巴士中心 → 戶河內 IC） */
+  route?: string;
+}
+
+export interface ScheduleTripList {
+  dir: 'out' | 'back';
+  /** 起訖說明（例：JR 豬苗代站 → 雪場） */
+  label: string;
+  /** 不換行班次膠囊（例：["09:15 → 09:35", "10:10 → 10:30"]） */
+  times: string[];
+}
+
+export interface ScheduleGroup {
+  /** 分組標籤（例：假日・跨年、平日、每日運行、週末假日限定） */
+  label: string;
+  /** 分段／單班對齊列（與 trips 擇一填寫） */
+  rows?: ScheduleRow[];
+  /** 多班次膠囊清單（與 rows 擇一填寫） */
+  trips?: ScheduleTripList[];
+}
+
 export interface BusPackage {
   provider: string;
+  /** 標題下方次要日文原名或票種副標（選填，避免主標題過長斷行） */
+  provider_sub?: string;
   mode?: TransportMode;
   badge?: string;
   scope_label?: string;
@@ -32,6 +62,10 @@ export interface BusPackage {
   includes_lift_pass: boolean | null;
   includes_rental: boolean | null;
   availability_note: string;
+  /** 結構化時刻表分組（支援假日／平日切換與對齊排表） */
+  schedule_groups?: ScheduleGroup[];
+  /** 時刻表底部細灰備註（例：車程、停開日、時刻表版本） */
+  schedule_note?: string;
   schedule_summary?: string;
   url: string;
   info_url?: string;

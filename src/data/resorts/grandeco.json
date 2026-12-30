@@ -43,30 +43,58 @@
   ],
   "bus_packages": [
     {
-      "provider": "福島交通「郡山～裏磐梯線」冬季直達滑雪巴士",
+      "provider": "福島交通「郡山～裏磐梯線」冬季直達巴士",
+      "provider_sub": "全席指定席・須事前預約",
       "badge": "新幹線郡山站直達",
       "scope_label": "郡山直達滑雪巴士",
-      "departure_point": "JR 郡山站西口（6・7 號月台間）→ 經豬苗代利斯特飯店（リステル猪苗代）→ 直達格蘭德科（免轉乘）",
+      "departure_point": "JR 郡山站西口（6・7 月台間）→ 豬苗代利斯特飯店 → 格蘭德科",
       "price_range_jpy": "¥2,250（單程）／¥4,500（來回）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：新幹線郡山站直達裏磐梯雪場免轉磐越西線；運行期間：2026/12/19–2027/3/22 週末假日（土日祝）與 12/26–1/3 每日運行（2/11・2/23 停開）；預約制：出發前日 17:00 前於日本高速巴士預約網（発車オ〜ライネット）線上預付或電洽預約",
-      "schedule_summary": "去程參考（週末假日・12/26–1/3）：\n郡山站西口 08:10 → 利斯特飯店 09:15 → 格蘭德科雪場 09:55 → 飯店 10:00；回程參考：\n飯店 16:30／格蘭德科雪場 16:35 → 利斯特飯店 17:15 → 郡山站 18:20；備註：全席指定席，2027/2/11 與 2/23 停開",
+      "schedule_groups": [
+        {
+          "label": "週末假日・12/26–1/3",
+          "rows": [
+            { "dir": "out", "via": "直達巴士", "time": "08:10 → 09:55", "route": "JR 郡山站西口 → 利斯特飯店 09:15 → 格蘭德科 09:55" },
+            { "dir": "back", "via": "直達巴士", "time": "16:35 → 18:20", "route": "格蘭德科 16:35（飯店 16:30）→ 利斯特 17:15 → 郡山站" }
+          ]
+        }
+      ],
+      "schedule_note": "2026/12/19–2027/3/22 運行；2027/2/11 與 2/23 停開；全席指定席",
       "url": "https://secure.j-bus.co.jp/hon/Route/Highway?gpcd=070015&rocd=0001",
       "info_url": "https://www.fukushima-koutu.co.jp/news/article.html?news=3374",
       "timetable_url": "https://grandecoresort.co.jp/snow/access/#bus-paid",
       "is_pr": false
     },
     {
-      "provider": "JR 豬苗代站 免費接駁巴士（無料シャトルバス，須前日 17:00 前預約）",
+      "provider": "JR 豬苗代站 免費接駁巴士",
+      "provider_sub": "無料シャトルバス・前日 17:00 前預約",
       "badge": "最省錢・免費接駁",
       "scope_label": "豬苗代站免費接駁",
-      "departure_point": "JR 豬苗代站 → 格蘭德科山岳中心（車程約 45 分鐘）",
+      "departure_point": "JR 豬苗代站 → 格蘭德科山岳中心",
       "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：2026/11/28–2027/4/11 整個雪季天天運行且完全免費，平日也能搭；預約限制：採事前預約制，最晚前一日 17:00 前須透過線上表單預約，額滿即截止；鐵路銜接：配合 JR 磐越西線（郡山 08:29 → 豬苗代 09:10）",
-      "schedule_summary": "去程參考（JR 豬苗代站發 → 雪場著）：\n第 2 班 09:20 → 10:05（銜接郡山 08:29 發磐越西線）\n第 4 班 12:10 → 12:55｜第 6 班 17:00 → 17:45；回程參考（雪場發 → 豬苗代站著）：\n第 1 班 08:05 → 08:50｜第 3 班 11:05 → 11:50｜第 5 班 15:50 → 16:35",
+      "schedule_groups": [
+        {
+          "label": "每日運行（11/28–4/11）",
+          "trips": [
+            {
+              "dir": "out",
+              "label": "JR 豬苗代站 → 格蘭德科雪場（車程約 45 分鐘）",
+              "times": ["第 2 班 09:20 → 10:05", "第 4 班 12:10 → 12:55", "第 6 班 17:00 → 17:45"]
+            },
+            {
+              "dir": "back",
+              "label": "格蘭德科雪場 → JR 豬苗代站",
+              "times": ["第 1 班 08:05 → 08:50", "第 3 班 11:05 → 11:50", "第 5 班 15:50 → 16:35"]
+            }
+          ]
+        }
+      ],
+      "schedule_note": "第 2 班 09:20 銜接 JR 磐越西線（郡山 08:29 → 豬苗代 09:10）",
       "url": "https://inquiry.talkappi.com/?f=en-hotel-grandeco-hp&id=f2d692ee153ac848",
       "timetables": [
         {

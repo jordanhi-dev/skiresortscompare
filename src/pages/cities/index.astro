@@ -244,6 +244,9 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
                               <span class="route-row__price">{shortPrice}</span>
                             </div>
                             <div class="route-row__name">{pkg.provider}</div>
+                            {pkg.provider_sub?.trim() && (
+                              <div class="route-row__sub">{pkg.provider_sub}</div>
+                            )}
                             <div class="route-row__path">{pkg.departure_point}</div>
                           </a>
                         </li>
@@ -1021,6 +1024,13 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
     font-weight: 700;
     color: var(--text-primary);
     line-height: 1.4;
+  }
+
+  .route-row__sub {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.35;
   }
 
   .route-row__path {

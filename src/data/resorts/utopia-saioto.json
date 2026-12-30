@@ -41,15 +41,32 @@
   ],
   "bus_packages": [
     {
-      "provider": "廣交觀光滑雪專車・賽歐托線（広交観光 スノーライナー）",
+      "provider": "廣交觀光滑雪專車・賽歐托線",
+      "provider_sub": "広交観光 スノーライナー",
       "badge": "免轉乘直達・含票划算",
       "scope_label": "廣交觀光滑雪專車",
-      "departure_point": "廣島站新幹線口・廣島巴士中心・古市站下 → 直達雪場（免轉乘）",
+      "departure_point": "廣島站新幹線口・廣島巴士中心・古市站下 → 賽歐托",
       "price_range_jpy": "¥9,500–¥10,500（含票）／¥7,500（純車資）",
       "includes_lift_pass": true,
       "includes_rental": false,
       "availability_note": "最大優點：廣島市區直達免換車，含票方案換算雪票僅 ¥2,000–¥3,000；停開與成團：25 人成團，特定日停開（含 1/5、6、22、29、2/3、18、3/5）；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
-      "schedule_summary": "平日時刻：\n去 廣島站 08:45／巴士中心 09:00／古市站下 09:20 → 雪場 11:00\n回 雪場 16:40 → 古市 18:25／廣島站 18:45／巴士中心 19:00；假日・12/29–1/4：\n去 廣島站 07:45／巴士中心 08:00／古市站下 08:20 → 雪場 10:00\n回 雪場 16:30 → 古市 18:15／廣島站 18:35／巴士中心 18:50；票價分級：含票 S ¥9,500／A ¥10,000／B ¥10,500｜純車資 ¥7,500",
+      "schedule_groups": [
+        {
+          "label": "假日・12/29–1/4",
+          "rows": [
+            { "dir": "out", "via": "滑雪專車", "time": "07:45 → 10:00", "route": "廣島站 07:45・巴士中心 08:00・古市 08:20 → 賽歐托" },
+            { "dir": "back", "via": "滑雪專車", "time": "16:30 → 18:35", "route": "賽歐托 → 古市 18:15 → 廣島站 18:35・巴士中心 18:50" }
+          ]
+        },
+        {
+          "label": "平日",
+          "rows": [
+            { "dir": "out", "via": "滑雪專車", "time": "08:45 → 11:00", "route": "廣島站 08:45・巴士中心 09:00・古市 09:20 → 賽歐托" },
+            { "dir": "back", "via": "滑雪專車", "time": "16:40 → 18:45", "route": "賽歐托 → 古市 18:25 → 廣島站 18:45・巴士中心 19:00" }
+          ]
+        }
+      ],
+      "schedule_note": "票價分級：含票 S ¥9,500／A ¥10,000／B ¥10,500｜純車資 ¥7,500",
       "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55813",
       "info_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html#jikoku",

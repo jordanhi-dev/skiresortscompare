@@ -40,15 +40,33 @@
   ],
   "bus_packages": [
     {
-      "provider": "會津巴士（Aizu Bus）郡山 ⇔ 貓魔南區（ネコマ マウンテン南エリア）",
+      "provider": "會津巴士 郡山 ⇔ 貓魔南區直達線",
+      "provider_sub": "Aizu Bus・ネコマ マウンテン南エリア",
       "badge": "新幹線郡山站直達",
       "scope_label": "會津巴士郡山直達線",
-      "departure_point": "JR 郡山站前 → 直達貓魔南區（南エリア）・磐梯山溫泉飯店（約 70 分鐘，免轉乘）",
+      "departure_point": "JR 郡山站前 → 貓魔南區・磐梯山溫泉飯店",
       "price_range_jpy": "¥1,800（單程）／¥3,600（來回）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：東北新幹線郡山站 70 分鐘直達雪場南區，不必轉磐越西線；訂票方式：點本頁「前往預約」可直達該路線訂票頁免手動搜站名（採線上預付制）；取消規定：無法線上退票，僅能電洽 024-536-6131（09:00–17:30）",
-      "schedule_summary": "去程參考（JR 郡山站前發，含特定日班次如 2/20–2/23）：\n08:00（特定日）／08:45／09:15／15:25；回程參考（貓魔南區發）：\n11:00／13:15／14:10（特定日）／15:30／17:30；停靠站點：貓魔南區（南エリア）、磐梯山溫泉飯店、BunkLodge NEKOMA（限 1/12–3/7 營業日）",
+      "schedule_groups": [
+        {
+          "label": "每日運行・含特定日加開",
+          "trips": [
+            {
+              "dir": "out",
+              "label": "JR 郡山站前發（車程約 70 分鐘）",
+              "times": ["08:00（特定日）", "08:45", "09:15", "15:25"]
+            },
+            {
+              "dir": "back",
+              "label": "貓魔南區（南エリア）發",
+              "times": ["11:00", "13:15", "14:10（特定日）", "15:30", "17:30"]
+            }
+          ]
+        }
+      ],
+      "schedule_note": "特定日含 2/20–2/23 等連休；停靠貓魔南區（南エリア）、磐梯山溫泉飯店、BunkLodge NEKOMA（限 1/12–3/7 營業日）",
       "url": "https://secure.j-bus.co.jp/hon/Route/Highway?gpcd=070011&rocd=0008",
       "timetables": [
         {

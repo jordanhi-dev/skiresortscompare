@@ -3,6 +3,7 @@ import type { BusPackage, GotchaItem, TransportMode } from '../types/resort';
 import { resolveTransportMode } from '../lib/resorts';
 import ExternalLink from './ExternalLink.astro';
 import FormattedList from './FormattedList.astro';
+import ScheduleCard from './ScheduleCard.astro';
 import ShuttleTrapCard from './ShuttleTrapCard.astro';
 
 interface Props {
@@ -52,7 +53,7 @@ function formatTimetableText(label: string, url: string): string {
 }
 
 function resolveBookingLabel(pkg: BusPackage): string {
-  if (/MOBIRY|電子票/.test(pkg.provider)) return '前往購票';
+  if (/MOBIRY|電子票/.test(`${pkg.provider} ${pkg.provider_sub ?? ''}`)) return '前往購票';
   return '前往預約';
 }
 
@@ -139,7 +140,9 @@ const defaultMode: TransportMode =
               const priceLines = parsePriceLines(pkg.price_range_jpy);
               const liftPill = renderIncludePill(pkg.includes_lift_pass, '雪票');
               const rentalPill = renderIncludePill(pkg.includes_rental, '租借');
-              const hasSchedule = Boolean(pkg.schedule_summary?.trim());
+              const hasSchedule =
+                Boolean(pkg.schedule_groups && pkg.schedule_groups.length > 0) ||
+                Boolean(pkg.schedule_summary?.trim());
               const attachedGotchas = pkg.scope_label
                 ? gotchas.filter((g) => g.applies_to === pkg.scope_label)
                 : [];
@@ -154,7 +157,12 @@ const defaultMode: TransportMode =
                           <span class={liftPill.cls}>{liftPill.text}</span>
                           <span class={rentalPill.cls}>{rentalPill.text}</span>
                         </div>
-                        <h3 class="plan-card__title">{pkg.provider}</h3>
+                        <div class="plan-card__titles">
+                          <h3 class="plan-card__title">{pkg.provider}</h3>
+                          {pkg.provider_sub?.trim() && (
+                            <p class="plan-card__sub">{pkg.provider_sub}</p>
+                          )}
+                        </div>
                       </div>
 
                       <div class="plan-card__route">
@@ -162,41 +170,18 @@ const defaultMode: TransportMode =
                         <span class="route-text">{pkg.departure_point || '待核對'}</span>
                       </div>
 
-                      {/* Curated Key Schedule promoted as primary visual focal card */}
+                      {/* Structured Schedule Card with Day-Type Toggle & Aligned Times */}
                       {hasSchedule && (
-                        <div class="schedule-hero">
-                          <div class="schedule-hero__head">
-                            <span class="schedule-hero__title">🕒 去回程關鍵班次</span>
-                          </div>
-                          <FormattedList text={pkg.schedule_summary} compact={true} breakAfterLabel={true} />
-                          {hasSecondaryLinks && (
-                            <div class="schedule-hero__links">
-                              {timetableLinks.map((tt) => (
-                                <a
-                                  href={tt.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  class="text-ext-link"
-                                >
-                                  {formatTimetableText(tt.label, tt.url)} ↗
-                                </a>
-                              ))}
-                              {infoUrl && (
-                                <a
-                                  href={infoUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  class="text-ext-link"
-                                >
-                                  查看方案說明 ↗
-                                </a>
-                              )}
-                            </div>
-                          )}
-                        </div>
+                        <ScheduleCard
+                          groups={pkg.schedule_groups}
+                          note={pkg.schedule_note}
+                          fallbackSummary={pkg.schedule_summary}
+                          timetableLinks={timetableLinks}
+                          infoUrl={infoUrl}
+                        />
                       )}
 
-                      {/* If no schedule_summary exists yet, still show quiet secondary links */}
+                      {/* If no schedule exists yet, still show quiet secondary links */}
                       {!hasSchedule && hasSecondaryLinks && (
                         <div class="inline-timetable-links">
                           {timetableLinks.map((tt) => (
@@ -494,12 +479,27 @@ const defaultMode: TransportMode =
     gap: 0.42rem;
   }
 
+  .plan-card__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
   .plan-card__title {
     margin: 0;
     font-size: 1.03rem;
     font-weight: 800;
     color: var(--text-primary);
     line-height: 1.38;
+    text-wrap: pretty;
+  }
+
+  .plan-card__sub {
+    margin: 0;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.4;
   }
 
   .plan-card__pills {
@@ -569,51 +569,13 @@ const defaultMode: TransportMode =
     color: var(--text-primary);
     font-weight: 600;
     line-height: 1.45;
+    text-wrap: pretty;
   }
 
-  /* Primary Visual Schedule Card */
-  .schedule-hero {
-    background-color: #f4f9ff;
-    border: 1px solid #cde5fb;
-    border-left: 4px solid var(--accent);
-    border-radius: var(--radius-sm);
-    padding: 0.8rem 0.95rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .schedule-hero__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .schedule-hero__title {
-    font-size: 0.82rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    letter-spacing: 0.01em;
-  }
-
-  .schedule-hero :global(.fmt-time) {
-    font-size: 0.94rem;
-    font-weight: 800;
-    color: #0c4a6e;
-  }
-
-  .schedule-hero__links,
   .inline-timetable-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 0.9rem;
-    padding-top: 0.35rem;
-    border-top: 1px dashed #cbdcf0;
-  }
-
-  .inline-timetable-links {
-    border-top: none;
-    padding-top: 0;
   }
 
   /* Demoted Secondary Text Link for Official Timetables */

@@ -42,43 +42,81 @@
   ],
   "bus_packages": [
     {
-      "provider": "JR 郡山站西口 免費接駁巴士（無料シャトルバス，須線上預約）",
+      "provider": "JR 郡山站西口 免費接駁巴士",
+      "provider_sub": "無料シャトルバス・須線上預約",
       "badge": "新幹線直達・免費",
       "scope_label": "郡山站免費接駁",
-      "departure_point": "JR 郡山站西口 → 直達豬苗代雪場（免轉乘）",
+      "departure_point": "JR 郡山站西口 → 豬苗代雪場（磐梯中心木屋）",
       "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：新幹線郡山站出發車資 ¥0 免轉磐越西線；預約截止：務必於前一日 16:00 前完成線上預約；行李規定：雪板須裝入雪板袋，未預約無法上車",
-      "schedule_summary": "去程參考（2026/12/18–2027/3/22 每日運行）：\nJR 郡山站西口（團體巴士用乘車處）09:00 → 10:20 抵磐梯中心木屋（センターハウスばんだい）；回程參考：\n磐梯中心木屋 17:00 → 18:20 抵 JR 郡山站西口；乘車提醒：若在米內羅中心（ミネロ）下山，須先搭場內循環巴士返回磐梯中心木屋乘車",
+      "schedule_groups": [
+        {
+          "label": "每日運行（12/18–3/22）",
+          "rows": [
+            { "dir": "out", "via": "免費接駁", "time": "09:00 → 10:20", "route": "JR 郡山站西口（團體乘車處）→ 磐梯中心木屋" },
+            { "dir": "back", "via": "免費接駁", "time": "17:00 → 18:20", "route": "磐梯中心木屋 → JR 郡山站西口" }
+          ]
+        }
+      ],
+      "schedule_note": "若在米內羅中心（ミネロ）下山，須先搭場內循環巴士返回磐梯中心木屋乘車",
       "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50001&oneRoot=true",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
     },
     {
-      "provider": "JR 豬苗代站 免費接駁巴士（無料シャトルバス，免預約）",
+      "provider": "JR 豬苗代站 免費接駁巴士",
+      "provider_sub": "無料シャトルバス・免預約",
       "badge": "免預約・車程 15 分",
       "scope_label": "豬苗代站免費接駁",
-      "departure_point": "JR 豬苗代站 → 磐梯中心木屋（中央雪道區，約 15 分鐘）",
+      "departure_point": "JR 豬苗代站 → 磐梯中心木屋（中央雪道區）",
       "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：免預約、配合 JR 磐越西線列車抵達發車，適合臨時行程或搭新幹線在郡山轉火車；運轉期間：2026/12/18–2027/3/22；下車提醒：欲前往米內羅雪道區（ミネロ）須上車主動告知司機",
-      "schedule_summary": "去程參考（JR 豬苗代站發 → 雪場著）：\n09:15 → 09:35｜10:10 → 10:30｜11:00 → 11:20｜12:10 → 12:30；回程參考（雪場發 → 豬苗代站著）：\n15:20 → 15:40｜16:20 → 16:40｜17:20 → 17:40（皆銜接磐越西線列車）",
+      "schedule_groups": [
+        {
+          "label": "每日運行（12/18–3/22）",
+          "trips": [
+            {
+              "dir": "out",
+              "label": "JR 豬苗代站 → 豬苗代雪場（車程約 15–20 分鐘）",
+              "times": ["09:15 → 09:35", "10:10 → 10:30", "11:00 → 11:20", "12:10 → 12:30"]
+            },
+            {
+              "dir": "back",
+              "label": "豬苗代雪場 → JR 豬苗代站（皆銜接磐越西線）",
+              "times": ["15:20 → 15:40", "16:20 → 16:40", "17:20 → 17:40"]
+            }
+          ]
+        }
+      ],
+      "schedule_note": "配合 JR 磐越西線列車時刻發車；往米內羅雪道區（ミネロ）請上車告知司機",
       "url": "",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
     },
     {
-      "provider": "JR 福島站西口 免費接駁巴士（無料シャトルバス，週末假日・須線上預約）",
+      "provider": "JR 福島站西口 免費接駁巴士",
+      "provider_sub": "無料シャトルバス・週末假日・須線上預約",
       "badge": "假日限定・免費直達",
       "scope_label": "福島站免費接駁",
-      "departure_point": "JR 福島站西口 → 直達豬苗代雪場（免轉乘）",
+      "departure_point": "JR 福島站西口 → 豬苗代雪場（磐梯中心木屋）",
       "price_range_jpy": "¥0（免費）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：住福島市區可免費直達雪場；運行日與預約：僅限 2026/12/18–2027/3/22 週末假日與年末年始（12/26–1/3）運行，前日 16:00 前須完成線上預約；行李規定：雪板須裝入雪板袋",
-      "schedule_summary": "去程參考（週末假日與 12/26–1/3 運行）：\nJR 福島站西口（5–9 號月台任一）08:55 → 10:30 抵磐梯中心木屋（センターハウスばんだい，途經箕輪雪場 09:50）；回程參考：\n磐梯中心木屋 16:30 → 18:05 抵 JR 福島站西口",
+      "schedule_groups": [
+        {
+          "label": "週末假日・12/26–1/3",
+          "rows": [
+            { "dir": "out", "via": "免費接駁", "time": "08:55 → 10:30", "route": "JR 福島站西口（5–9 月台）→ 箕輪 09:50 → 磐梯中心木屋" },
+            { "dir": "back", "via": "免費接駁", "time": "16:30 → 18:05", "route": "磐梯中心木屋 → JR 福島站西口" }
+          ]
+        }
+      ],
+      "schedule_note": "僅限 12/18–3/22 週末假日與 12/26–1/3 運行",
       "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50002&oneRoot=true",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
