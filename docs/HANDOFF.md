@@ -22,21 +22,21 @@
   - **城市出發頁（`/cities/`）**：已正式啟用頂部導覽分頁，支援以住宿／新幹線大站（**廣島出發**、**郡山站出發**、**飯山站出發**）搭配 **交通二分類切換（全部交通｜滑雪巴士團｜大眾交通＋接駁）** 反查可去雪場；卡片同步呈現 `tagline`、`highlights`、隨分類動態切換的一日參考總花費與雙色固定交通標籤，點擊路線可直跳內頁對應頁籤並捲動高亮該張方案卡片。
   - **雪場內頁（`/resorts/[slug]/`）**：
     - 精簡手機首屏頂部列：雪場名稱旁直接附 **`雪場官網 ↗`** 膠囊連結與驗證狀態標籤；長篇說明推至頁底。
-    - 交通二選一 Segmented Tab（`BusComparisonTable.astro` + `ScheduleCard.astro`）：**「滑雪巴士團（套票比價）」** vs **「大眾交通＋雪場接駁（自行轉乘 JR／巴士）」**（全面移除「交通自理」字眼）；方案標題採中文主標（`provider`）＋次要日文／票種副標（`provider_sub`）防斷行，路線統一為純 `地點 → 地點`；**「🕒 去回程關鍵班次」**採結構化對齊排表（`schedule_groups`），支援 **`假日｜平日`** 切換鈕、固定欄寬對齊（`去`／`回`／`↳` ＋交通工具編號＋等寬時間＋起訖地點）與多班次不拆行時間膠囊；右側主按鈕直連訂票系統（`前往預約 ↗`／`前往購票 ↗`），業者完整說明頁（`info_url`）與時刻表降級為次要小字連結。
+    - 交通二選一 Segmented Tab（`BusComparisonTable.astro` + `ScheduleCard.astro`）：**「滑雪巴士團（套票比價）」** vs **「大眾交通＋雪場接駁（自行轉乘 JR／巴士）」**（全面移除「交通自理」字眼）；方案標題採中文主標（`provider`）＋次要日文／票種副標（`provider_sub`）防斷行，路線統一為純 `地點 → 地點`（並於 `src/lib/format.ts` 限制僅在箭頭／頓點處換行）；**「🕒 去回程關鍵班次」**採結構化對齊排表（`schedule_groups`），支援 **`假日｜平日`** 切換鈕（含各日型專屬 `note` 中途停靠時間同步切換）、固定欄寬對齊（`去`／`回`／`↳` ＋交通工具編號＋等寬時間＋純起訖地點）、多班次不拆行時間膠囊與分號自動換行備註；右側主按鈕直連訂票系統（`前往預約 ↗`／`前往購票 ↗`），業者完整說明頁（`info_url`）與時刻表降級為次要小字連結。
     - 雪票 4 欄漸進式比價表（`TicketDealsTable.astro`）：預設只顯示 **網站、最低價、標籤（限時／早鳥／限定／常時）、詳情展開＋情境按鈕（前往購買／前往預約／免費註冊／查看方式／查看票價 ↗）**，完整條件與滿額門檻規則（如樂天單筆滿 ¥8,000 折 ¥2,000）收合於展開區。
     - 所有注意事項（`ShuttleTrapCard.astro`）改為 **「前置徽章＋單行短標題」1 行可展開警示條**；全站日文專有名詞採 **「繁體中文（日文原名）」** 雙語標註。
-    - 右固定側欄：**一日總花費參考卡（`budget_summary`）**、**雪場推薦（優先列同區雪場，再列其他地區）**、**精簡通知訂閱卡**。
-- **線上審核後台**：根目錄 `.pages.yml` 已同步所有新欄位（`tagline`、`highlights`、`mode`、`info_url`、`min_price_jpy`、`deal_tag`、`budget_summary`、`badge`、`scope_label`、`schedule_summary`、`timetables`、`applies_to`），可透過 Pages CMS（`https://app.pagescms.org/`）跨裝置編輯與轉 `verified`。
+    - 右固定側欄：**一日總花費參考卡（`budget_summary`）**採精簡單行加總列（多項以藍色圓形 `+` 圖示對齊、金額保留藍色粗體高亮且不換行）、**雪場推薦（優先列同區雪場，再列其他地區）**、**精簡通知訂閱卡**。
+- **線上審核後台**：根目錄 `.pages.yml` 已同步所有新欄位（`tagline`、`highlights`、`mode`、`provider_sub`、`info_url`、`min_price_jpy`、`deal_tag`、`budget_summary`、`badge`、`scope_label`、`schedule_summary`、`timetables`、`applies_to`），可透過 Pages CMS（`https://app.pagescms.org/`）跨裝置編輯與轉 `verified`。
 - **研究與 QA 工具**：
   - `scripts/fetch-urls.mjs`（`npm run fetch:inspect`）：固定指令批次讀取官方時刻表、票價頁與優惠頁，減少多雪場探索時的重複確認。
-  - `scripts/qa-check.mjs`（`npm run qa` / `npm run qa:links`）：靜態與線上實測所有 URL HTTP 200，目前 **9 個雪場、69 條外部連結全數通過，0 errors、0 warnings**。
+  - `scripts/qa-check.mjs`（`npm run qa` / `npm run qa:links`）：靜態與線上實測所有 URL HTTP 200（含 `j-bus.co.jp` 拒絕 `HEAD` 時自動降級 `GET`），目前 **9 個雪場、69 條外部連結全數通過，0 errors、0 warnings**。
 
 ### 目前收錄的 9 個雪場資料（全數設為 `ai_draft` 待站長人工核對）
 
 | Slug | 雪場 | 地區 | 出發城市樞紐 | 狀態 |
 | --- | --- | --- | --- | --- |
 | `osorakan` | 恐羅漢滑雪場 | 廣島・安藝太田町 | 廣島 | `ai_draft` |
-| `megahira` | 女鹿平溫泉めがひら | 廣島・廿日市市 | 廣島 | `ai_draft` |
+| `megahira` | 女鹿平溫泉滑雪場（めがひら） | 廣島・廿日市市 | 廣島 | `ai_draft` |
 | `mizuho-highland` | 瑞穗高原滑雪場 | 島根・邑南町 | 廣島 | `ai_draft` |
 | `utopia-saioto` | 烏托邦賽歐托 | 廣島・北廣島町 | 廣島 | `ai_draft` |
 | `nekoma-mountain` | 星野 貓魔滑雪場 | 福島・磐梯町／北鹽原村 | 郡山站 | `ai_draft` |

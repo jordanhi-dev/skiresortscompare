@@ -31,14 +31,16 @@
   "official_url": "https://grandecoresort.co.jp/snow/",
   "budget_summary": [
     {
-      "label": "最省錢組合（豬苗代免費接駁＋早鳥／折價券雪票）",
-      "total_jpy": "約 ¥4,000＋JR車資",
-      "breakdown": "JR 豬苗代站免費接駁 ¥0（須前日 17:00 預約）＋ WINTER PLUS 電子預售 ¥4,000（或樂天旅遊體驗買 2 張湊滿 ¥8,000 折 ¥2,000）"
+      "label": "最省方案",
+      "mode": "public_transit",
+      "total_jpy": "¥4,000＋JR",
+      "breakdown": "豬苗代免費接駁 ¥0 ＋ 預售 1 日券 ¥4,000"
     },
     {
-      "label": "郡山站直達巴士＋電子預售雪票",
-      "total_jpy": "約 ¥8,500",
-      "breakdown": "福島交通郡山直達來回 ¥4,500（單程 ¥2,250）＋ 電子預售 1 日券 ¥4,000（原價平日 ¥4,300／假日 ¥5,500）"
+      "label": "郡山直達",
+      "mode": "public_transit",
+      "total_jpy": "¥8,500",
+      "breakdown": "郡山直達來回 ¥4,500 ＋ 預售 1 日券 ¥4,000"
     }
   ],
   "bus_packages": [
@@ -56,12 +58,12 @@
         {
           "label": "週末假日・12/26–1/3",
           "rows": [
-            { "dir": "out", "via": "直達巴士", "time": "08:10 → 09:55", "route": "JR 郡山站西口 → 利斯特飯店 09:15 → 格蘭德科 09:55" },
-            { "dir": "back", "via": "直達巴士", "time": "16:35 → 18:20", "route": "格蘭德科 16:35（飯店 16:30）→ 利斯特 17:15 → 郡山站" }
+            { "dir": "out", "via": "直達巴士", "time": "08:10 → 09:55", "route": "JR 郡山站 → 格蘭德科" },
+            { "dir": "back", "via": "直達巴士", "time": "16:35 → 18:20", "route": "格蘭德科 → JR 郡山站" }
           ]
         }
       ],
-      "schedule_note": "2026/12/19–2027/3/22 運行；2027/2/11 與 2/23 停開；全席指定席",
+      "schedule_note": "中途停靠：豬苗代利斯特飯店（去 09:15／回 17:15）、格蘭德科飯店（去 10:00／回 16:30）；2027/2/11 與 2/23 停開；全席指定席",
       "url": "https://secure.j-bus.co.jp/hon/Route/Highway?gpcd=070015&rocd=0001",
       "info_url": "https://www.fukushima-koutu.co.jp/news/article.html?news=3374",
       "timetable_url": "https://grandecoresort.co.jp/snow/access/#bus-paid",

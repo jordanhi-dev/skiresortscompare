@@ -1,5 +1,6 @@
 ---
 import type { BusPackage, GotchaItem, TransportMode } from '../types/resort';
+import { splitRouteChunks } from '../lib/format';
 import { resolveTransportMode } from '../lib/resorts';
 import ExternalLink from './ExternalLink.astro';
 import FormattedList from './FormattedList.astro';
@@ -167,7 +168,22 @@ const defaultMode: TransportMode =
 
                       <div class="plan-card__route">
                         <span class="route-badge">路線</span>
-                        <span class="route-text">{pkg.departure_point || '待核對'}</span>
+                        <span class="route-text">
+                          {pkg.departure_point ? (
+                            splitRouteChunks(pkg.departure_point).map((chunk) => (
+                              <span class="route-chunk">
+                                {chunk.sep && (
+                                  <span class={chunk.sep.includes('→') || chunk.sep.includes('⇔') ? 'route-chunk__arrow' : 'route-chunk__dot'}>
+                                    {chunk.sep}
+                                  </span>
+                                )}
+                                <span>{chunk.text}</span>
+                              </span>
+                            ))
+                          ) : (
+                            '待核對'
+                          )}
+                        </span>
                       </div>
 
                       {/* Structured Schedule Card with Day-Type Toggle & Aligned Times */}
@@ -566,10 +582,29 @@ const defaultMode: TransportMode =
   }
 
   .route-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.3rem;
     color: var(--text-primary);
     font-weight: 600;
     line-height: 1.45;
-    text-wrap: pretty;
+  }
+
+  .route-chunk {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+
+  .route-chunk__arrow {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 0.15rem;
+  }
+
+  .route-chunk__dot {
+    color: var(--text-muted);
   }
 
   .inline-timetable-links {

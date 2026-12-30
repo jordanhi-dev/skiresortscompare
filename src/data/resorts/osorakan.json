@@ -31,16 +31,16 @@
   "official_url": "https://osorakan.co.jp/winter/",
   "budget_summary": [
     {
-      "label": "最省錢組合（路線巴士＋早鳥／折價券雪票）",
+      "label": "最省方案",
       "mode": "public_transit",
-      "total_jpy": "約 ¥5,500–¥6,400／人",
-      "breakdown": "廣電來回 ¥1,500 ＋ 早鳥雪票 ¥4,000–¥4,900（若 2 人合購或買 2 張樂天含 ¥1,000 餐券組滿 ¥8,000 折 ¥2,000，平均 ¥4,400／張，交通＋含餐雪票合計 ¥5,900／人）；現場另付 IC 押金 ¥500"
+      "total_jpy": "約 ¥5,500–¥6,400",
+      "breakdown": "廣電巴士來回 ¥1,500 ＋ 早鳥 1 日券 ¥4,000–¥4,900"
     },
     {
-      "label": "免轉乘直達（廣交觀光滑雪專車假日）",
+      "label": "滑雪巴士團",
       "mode": "tour_bus",
       "total_jpy": "¥11,600",
-      "breakdown": "含來回直達巴士＋1 日券（附租借折 ¥1,000），1/9 起限週末假日"
+      "breakdown": "廣交來回（含 1 日券） ¥11,600"
     }
   ],
   "bus_packages": [
@@ -102,12 +102,12 @@
         {
           "label": "週末假日限定（1/9 起）",
           "rows": [
-            { "dir": "out", "via": "滑雪專車", "time": "08:00 → 10:30", "route": "廣島站 08:00・美術館前 08:10・古市 08:30 → 恐羅漢" },
-            { "dir": "back", "via": "滑雪專車", "time": "16:20 → 18:40", "route": "恐羅漢 → 廣島站新幹線口（發車前 10 分集合）" }
+            { "dir": "out", "via": "滑雪專車", "time": "08:00 → 10:30", "route": "廣島站 → 恐羅漢" },
+            { "dir": "back", "via": "滑雪專車", "time": "16:20 → 18:40", "route": "恐羅漢 → 廣島站" }
           ]
         }
       ],
-      "schedule_note": "市區上車點為「廣島美術館前」，非廣島巴士中心",
+      "schedule_note": "中途停靠：廣島美術館前 08:10、古市站下 08:30（非廣島巴士中心）；回程發車前 10 分集合",
       "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55966",
       "info_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html#jikoku",

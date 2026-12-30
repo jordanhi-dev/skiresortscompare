@@ -30,14 +30,16 @@
   "official_url": "https://www.inawashiro-ski.com/",
   "budget_summary": [
     {
-      "label": "平日超省組合（郡山免費接駁＋會員免費雪票）",
-      "total_jpy": "¥0（交通＋雪票全免費！）",
-      "breakdown": "郡山站免費接駁 ¥0（須前日 16:00 預約）＋ 免費註冊豬苗代滑雪俱樂部（いなスキ！クラブ）平日 1 日券 ¥0；12/26–1/3 除外"
+      "label": "平日最省",
+      "mode": "public_transit",
+      "total_jpy": "¥0",
+      "breakdown": "免費接駁巴士 ¥0 ＋ 會員平日 1 日券 ¥0"
     },
     {
-      "label": "週末假日／跨年組合（免費接駁＋會員半價）",
+      "label": "週末假日",
+      "mode": "public_transit",
       "total_jpy": "¥3,300",
-      "breakdown": "郡山站／福島站／豬苗代站免費接駁 ¥0 ＋ 會員假日半價 1 日券 ¥3,300（非會員原價 ¥6,600）"
+      "breakdown": "免費接駁巴士 ¥0 ＋ 會員假日半價券 ¥3,300"
     }
   ],
   "bus_packages": [
@@ -55,12 +57,12 @@
         {
           "label": "每日運行（12/18–3/22）",
           "rows": [
-            { "dir": "out", "via": "免費接駁", "time": "09:00 → 10:20", "route": "JR 郡山站西口（團體乘車處）→ 磐梯中心木屋" },
+            { "dir": "out", "via": "免費接駁", "time": "09:00 → 10:20", "route": "JR 郡山站西口 → 磐梯中心木屋" },
             { "dir": "back", "via": "免費接駁", "time": "17:00 → 18:20", "route": "磐梯中心木屋 → JR 郡山站西口" }
           ]
         }
       ],
-      "schedule_note": "若在米內羅中心（ミネロ）下山，須先搭場內循環巴士返回磐梯中心木屋乘車",
+      "schedule_note": "郡山站西口於團體巴士用乘車處上車；若在米內羅中心（ミネロ）下山，須先搭場內循環巴士返回磐梯中心木屋",
       "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50001&oneRoot=true",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
@@ -111,12 +113,12 @@
         {
           "label": "週末假日・12/26–1/3",
           "rows": [
-            { "dir": "out", "via": "免費接駁", "time": "08:55 → 10:30", "route": "JR 福島站西口（5–9 月台）→ 箕輪 09:50 → 磐梯中心木屋" },
+            { "dir": "out", "via": "免費接駁", "time": "08:55 → 10:30", "route": "JR 福島站西口 → 磐梯中心木屋" },
             { "dir": "back", "via": "免費接駁", "time": "16:30 → 18:05", "route": "磐梯中心木屋 → JR 福島站西口" }
           ]
         }
       ],
-      "schedule_note": "僅限 12/18–3/22 週末假日與 12/26–1/3 運行",
+      "schedule_note": "福島站西口 5–9 號月台任一上車（途經箕輪 09:50）；僅限 12/18–3/22 週末假日與 12/26–1/3 運行",
       "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50002&oneRoot=true",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false

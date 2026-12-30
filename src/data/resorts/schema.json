@@ -155,6 +155,10 @@
                       "times": { "type": "array", "items": { "type": "string" } }
                     }
                   }
+                },
+                "note": {
+                  "type": "string",
+                  "description": "該分組專屬備註（例：該日型中途停靠時間，隨切換按鈕一起切換）"
                 }
               }
             }

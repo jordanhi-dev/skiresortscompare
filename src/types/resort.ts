@@ -48,6 +48,8 @@ export interface ScheduleGroup {
   rows?: ScheduleRow[];
   /** 多班次膠囊清單（與 rows 擇一填寫） */
   trips?: ScheduleTripList[];
+  /** 該分組專屬備註（例：該日型的中途停靠時間，會隨假日／平日頁籤切換） */
+  note?: string;
 }
 
 export interface BusPackage {

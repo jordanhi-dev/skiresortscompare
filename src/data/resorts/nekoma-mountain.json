@@ -28,14 +28,16 @@
   "official_url": "https://www.nekoma.co.jp/",
   "budget_summary": [
     {
-      "label": "最省錢組合（郡山直達巴士＋樂天折價券）",
-      "total_jpy": "約 ¥8,500／人",
-      "breakdown": "會津巴士來回 ¥3,600 ＋ 樂天滿 ¥8,000 折 ¥2,000（買 2 張平均約 ¥4,900／張）；現場另付 IC 押金 ¥500"
+      "label": "最省方案（2 人券）",
+      "mode": "public_transit",
+      "total_jpy": "約 ¥8,500",
+      "breakdown": "會津巴士來回 ¥3,600 ＋ 樂天券後 1 日券 ¥4,900"
     },
     {
-      "label": "單張預售組合（郡山直達巴士＋官網／電子票）",
-      "total_jpy": "¥9,500／人",
-      "breakdown": "會津巴士來回 ¥3,600 ＋ 官網／Asoview（アソビュー！）／電子雪票（スマリフ）預售 ¥5,900（窗口原價 ¥6,500）"
+      "label": "單人預售",
+      "mode": "public_transit",
+      "total_jpy": "¥9,500",
+      "breakdown": "會津巴士來回 ¥3,600 ＋ 預售 1 日券 ¥5,900"
     }
   ],
   "bus_packages": [

@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import VerificationBadge from '../../components/VerificationBadge.astro';
 import BusComparisonTable from '../../components/BusComparisonTable.astro';
 import TicketDealsTable from '../../components/TicketDealsTable.astro';
-import FormattedList from '../../components/FormattedList.astro';
 import ShuttleTrapCard from '../../components/ShuttleTrapCard.astro';
 import NotifyForm from '../../components/NotifyForm.astro';
 import {
@@ -37,6 +36,19 @@ const firstPrice = resort.bus_packages
   .find((p): p is string => Boolean(p && p.trim()));
 const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核對';
 const budgetItems = resort.budget_summary ?? [];
+
+/** 將「廣電巴士來回 ¥1,500 ＋ 早鳥 1 日券 ¥4,000–¥4,900」拆成對齊加總列（保留藍色價格高亮） */
+function parseBudgetRows(breakdown: string): { item: string; price: string }[] {
+  return breakdown
+    .split(/\s+＋\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const m = part.match(/^(.+?)\s+(¥[\d,]+(?:\s*[–—-]\s*¥?[\d,]+)?(?:[^\s]*)?)$/);
+      if (m) return { item: m[1].trim(), price: m[2].trim() };
+      return { item: part, price: '' };
+    });
+}
 
 const sameRegionResorts = allResorts.filter(
   (r) => r.slug !== resort.slug && getRegionGroup(r) === currentRegionGroup
@@ -143,17 +155,47 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
         </h2>
         {budgetItems.length > 0 ? (
           <div class="budget-list">
-            {budgetItems.map((item, idx) => (
-              <div class={`budget-item ${idx === 0 ? 'budget-item--best' : ''}`}>
-                <div class="budget-item__top">
-                  <span class="budget-item__label">{item.label}</span>
-                  <strong class="budget-item__total">{item.total_jpy}</strong>
+            {budgetItems.map((item, idx) => {
+              const rows = parseBudgetRows(item.breakdown);
+              const isMulti = rows.length > 1;
+              return (
+                <div class={`budget-item ${idx === 0 ? 'budget-item--best' : ''}`}>
+                  <div class="budget-item__top">
+                    <span class="budget-item__label">{item.label}</span>
+                    <strong class="budget-item__total">{item.total_jpy}</strong>
+                  </div>
+                  <div class={`budget-rows ${isMulti ? 'budget-rows--multi' : ''}`} role="list">
+                    {rows.map((r, rIdx) => (
+                      <div class="budget-row" role="listitem">
+                        {isMulti && (
+                          <span class="budget-row__op" aria-hidden="true">
+                            {rIdx > 0 && (
+                              <svg
+                                class="budget-plus-icon"
+                                width="13"
+                                height="13"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                              >
+                                <circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.14" />
+                                <path
+                                  d="M8 4.75V11.25M4.75 8H11.25"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"
+                                />
+                              </svg>
+                            )}
+                          </span>
+                        )}
+                        <span class="budget-row__item">{r.item}</span>
+                        {r.price && <span class="budget-row__price">{r.price}</span>}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div class="budget-item__desc">
-                  <FormattedList text={item.breakdown} alwaysList={false} compact={true} />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <dl class="fact-list">
@@ -416,14 +458,16 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
 
   .budget-item__top {
     display: flex;
-    flex-direction: column;
-    gap: 0.14rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .budget-item__label {
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 800;
     color: var(--text-muted);
+    white-space: nowrap;
   }
 
   .budget-item--best .budget-item__label {
@@ -431,26 +475,62 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
   }
 
   .budget-item__total {
-    font-size: 1.06rem;
+    font-size: 1.02rem;
     font-weight: 800;
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
     line-height: 1.25;
   }
 
-  .budget-item__desc {
-    margin: 0;
+  .budget-rows {
+    list-style: none;
+    margin: 0.12rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.24rem;
   }
 
-  .budget-item__desc :global(.fmt-list),
-  .budget-item__desc :global(.fmt-p) {
+  .budget-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4rem;
     font-size: 0.78rem;
-    line-height: 1.5;
-    gap: 0.22rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
   }
 
-  .budget-item__desc :global(.fmt-list) {
-    padding-left: 1rem;
+  .budget-rows--multi .budget-row {
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+  }
+
+  .budget-row__op {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    color: var(--accent);
+  }
+
+  .budget-plus-icon {
+    display: block;
+  }
+
+  .budget-row__item {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .budget-row__price {
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .fact-list {

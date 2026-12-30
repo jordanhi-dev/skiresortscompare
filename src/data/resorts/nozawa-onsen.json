@@ -30,14 +30,10 @@
   "official_url": "https://nozawaski.com/",
   "budget_summary": [
     {
-      "label": "飯山站一日往返（接駁＋一般 1 日券）",
+      "label": "飯山往返",
+      "mode": "public_transit",
       "total_jpy": "¥9,000",
-      "breakdown": "野澤溫泉直達巴士（野沢温泉ライナー）來回 ¥1,200 ＋ 一般 1 日券 ¥7,800；多日滑行改買 2 日券 ¥14,500 更省"
-    },
-    {
-      "label": "住野澤溫泉加盟旅宿（房客專屬折扣券）",
-      "total_jpy": "依加盟旅宿折扣價",
-      "breakdown": "須透過加盟旅宿現場購買白卡並掃 QR 儲值，訂房前務必先確認旅宿是否加盟"
+      "breakdown": "野澤直達來回 ¥1,200 ＋ 一般 1 日券 ¥7,800"
     }
   ],
   "bus_packages": [

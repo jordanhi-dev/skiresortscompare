@@ -29,14 +29,10 @@
   "official_url": "https://www.madarao.jp/ski",
   "budget_summary": [
     {
-      "label": "最省錢組合（飯山急行巴士＋全山早鳥 1 日券）",
+      "label": "最省方案",
+      "mode": "public_transit",
       "total_jpy": "¥8,600",
-      "breakdown": "長電巴士飯山⇔斑尾來回 ¥1,600（單程 ¥800）＋ SURF&SNOW／WINTER PLUS 全山早鳥 ¥7,000（原價 ¥9,000）；現場押金 ¥500"
-    },
-    {
-      "label": "現場窗口購票（飯山急行巴士＋全山 1 日券）",
-      "total_jpy": "¥10,600",
-      "breakdown": "長電巴士來回 ¥1,600 ＋ 現場窗口全山 1 日券 ¥9,000（若只滑 5 小時斑尾區為 ¥7,400）"
+      "breakdown": "長電巴士來回 ¥1,600 ＋ 全山早鳥 1 日券 ¥7,000"
     }
   ],
   "bus_packages": [
