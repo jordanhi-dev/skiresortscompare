@@ -8,6 +8,8 @@
     </p>
     <p class="site-footer__meta">
       日本滑雪自由行攻略｜整理公開交通與雪票資訊，標示「待核對」之項目尚待人工查證。
+      <span class="site-footer__sep" aria-hidden="true">·</span>
+      <a href="/unsubscribe/" class="site-footer__link">取消訂閱通知</a>
     </p>
   </div>
 </footer>
@@ -42,5 +44,21 @@
     margin: 0;
     font-size: 0.78rem;
     color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .site-footer__sep {
+    margin: 0 0.35rem;
+    color: var(--border-default);
+  }
+
+  .site-footer__link {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .site-footer__link:hover {
+    color: var(--accent);
   }
 </style>

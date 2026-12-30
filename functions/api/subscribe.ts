@@ -78,15 +78,38 @@ export const onRequestPost: PagesFunction<PagesEnv> = async (context) => {
       });
     }
 
-    await db
-      .prepare(
-        `INSERT INTO subscriptions (email, resort_slug)
-         VALUES (?1, ?2)
-         ON CONFLICT(email, resort_slug)
-         DO UPDATE SET unsubscribed_at = NULL, created_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`
-      )
-      .bind(email, resortSlug)
-      .run();
+    const token = crypto.randomUUID().replace(/-/g, '');
+
+    try {
+      await db
+        .prepare(
+          `INSERT INTO subscriptions (email, resort_slug, unsubscribe_token)
+           VALUES (?1, ?2, ?3)
+           ON CONFLICT(email, resort_slug)
+           DO UPDATE SET
+             unsubscribed_at = NULL,
+             unsubscribe_token = COALESCE(subscriptions.unsubscribe_token, excluded.unsubscribe_token),
+             created_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`
+        )
+        .bind(email, resortSlug, token)
+        .run();
+    } catch (insertErr) {
+      // Graceful fallback if migration 0002_unsubscribe_token.sql has not been applied yet
+      const msg = insertErr instanceof Error ? insertErr.message : String(insertErr);
+      if (msg.includes('unsubscribe_token')) {
+        await db
+          .prepare(
+            `INSERT INTO subscriptions (email, resort_slug)
+             VALUES (?1, ?2)
+             ON CONFLICT(email, resort_slug)
+             DO UPDATE SET unsubscribed_at = NULL, created_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`
+          )
+          .bind(email, resortSlug)
+          .run();
+      } else {
+        throw insertErr;
+      }
+    }
 
     console.log(JSON.stringify({ event: 'subscribe_created', resort_slug: resortSlug }));
     return jsonResponse({

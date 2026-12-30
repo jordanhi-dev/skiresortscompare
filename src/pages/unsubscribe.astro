@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllResorts, getRegionGroup, t } from '../lib/resorts';
+
+const resorts = getAllResorts();
+---
+
+<BaseLayout
+  title="取消訂閱通知"
+  description="取消日本滑雪自由行攻略的雪場優惠與班次異動 Email 通知。"
+>
+  <div class="unsub-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑">
+      <a href="/">雪場交通</a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span class="crumb-current">取消訂閱通知</span>
+    </nav>
+
+    <section class="unsub-card" aria-labelledby="unsub-heading">
+      <h1 id="unsub-heading">取消訂閱雪場通知</h1>
+      <p class="unsub-desc">
+        輸入先前登記的 Email，即可取消單一雪場或全部雪場的新優惠與班次異動通知。
+      </p>
+
+      <form
+        class="unsub-form"
+        method="post"
+        action="/api/unsubscribe"
+        data-unsub-form
+        novalidate
+      >
+        <div class="hp-field" aria-hidden="true">
+          <label for="unsub-hp-website">Website</label>
+          <input
+            id="unsub-hp-website"
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <label class="unsub-field">
+          <span>登記的 Email</span>
+          <input
+            name="email"
+            type="email"
+            placeholder="name@example.com"
+            autocomplete="email"
+            required
+          />
+        </label>
+
+        <label class="unsub-field">
+          <span>取消範圍</span>
+          <select name="resort_slug" data-unsub-select>
+            <option value="all">全部已訂閱雪場</option>
+            {resorts.map((r) => (
+              <option value={r.slug}>
+                {t(r.name)}（{getRegionGroup(r)}）
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <button type="submit" class="unsub-btn" data-submit-btn>
+          確認取消訂閱
+        </button>
+
+        <p class="form-feedback" data-form-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-unsub-form]');
+  const select = form?.querySelector<HTMLSelectElement>('[data-unsub-select]');
+  const emailInput = form?.querySelector<HTMLInputElement>('input[name="email"]');
+  const btn = form?.querySelector<HTMLButtonElement>('[data-submit-btn]');
+  const feedback = form?.querySelector<HTMLElement>('[data-form-feedback]');
+
+  // Pre-select resort when arriving via /unsubscribe/?resort=<slug>
+  const params = new URLSearchParams(window.location.search);
+  const preResort = params.get('resort');
+  if (select && preResort) {
+    const matched = Array.from(select.options).some((opt) => opt.value === preResort);
+    if (matched) select.value = preResort;
+  }
+
+  if (form && select && emailInput && btn && feedback) {
+    const showFeedback = (msg: string, tone: 'success' | 'error') => {
+      feedback.textContent = msg;
+      feedback.className = `form-feedback form-feedback--${tone}`;
+      feedback.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email || !emailInput.checkValidity()) {
+        showFeedback('請輸入正確的 Email 格式。', 'error');
+        emailInput.focus();
+        return;
+      }
+
+      const defaultLabel = btn.textContent || '確認取消訂閱';
+      btn.disabled = true;
+      btn.textContent = '處理中…';
+      feedback.hidden = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            resort_slug: select.value || 'all',
+            website: form.querySelector<HTMLInputElement>('input[name="website"]')?.value ?? '',
+          }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          message?: string;
+          error?: string;
+        };
+
+        if (res.ok && data.ok) {
+          showFeedback(`✓ ${data.message || '已取消訂閱。'}`, 'success');
+          emailInput.value = '';
+        } else {
+          showFeedback(data.error || '處理失敗，請稍後再試。', 'error');
+        }
+      } catch {
+        showFeedback('網路連線異常，請稍後再試。', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultLabel;
+      }
+    });
+  }
+</script>
+
+<style>
+  .unsub-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .breadcrumb a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .crumb-sep {
+    color: var(--border-default);
+  }
+
+  .crumb-current {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .unsub-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem 1.45rem;
+  }
+
+  .unsub-card h1 {
+    margin: 0 0 0.45rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .unsub-desc {
+    margin: 0 0 1.2rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .unsub-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .unsub-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .unsub-field span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .unsub-field input,
+  .unsub-field select {
+    width: 100%;
+    padding: 0.56rem 0.75rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background-color: #ffffff;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+  }
+
+  .unsub-field input:focus,
+  .unsub-field select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  .unsub-btn {
+    padding: 0.58rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--text-primary);
+    background-color: var(--text-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+  }
+
+  .unsub-btn:hover:not(:disabled) {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .unsub-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .form-feedback {
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .form-feedback--success {
+    background-color: var(--green-bg);
+    color: var(--green-text);
+    border: 1px solid #a7f3d0;
+  }
+
+  .form-feedback--error {
+    background-color: var(--red-bg);
+    color: var(--red-text);
+    border: 1px solid #fecaca;
+  }
+</style>
