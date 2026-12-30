@@ -1,5 +1,6 @@
 ---
 import type { BusPackage, GotchaItem, TransportMode } from '../types/resort';
+import { resolveTransportMode } from '../lib/resorts';
 import ExternalLink from './ExternalLink.astro';
 import FormattedList from './FormattedList.astro';
 import ShuttleTrapCard from './ShuttleTrapCard.astro';
@@ -10,11 +11,6 @@ interface Props {
 }
 
 const { packages, gotchas = [] } = Astro.props;
-
-function resolveMode(pkg: BusPackage): TransportMode {
-  if (pkg.mode === 'tour_bus' || pkg.mode === 'public_transit') return pkg.mode;
-  return pkg.includes_lift_pass === true ? 'tour_bus' : 'public_transit';
-}
 
 interface ParsedPrice {
   prefix: string;
@@ -63,7 +59,7 @@ function resolveBookingLabel(pkg: BusPackage): string {
 const classified = packages.map((pkg, idx) => ({
   pkg,
   idx,
-  mode: resolveMode(pkg),
+  mode: resolveTransportMode(pkg),
 }));
 
 const tourPackages = classified.filter((c) => c.mode === 'tour_bus');
@@ -130,7 +126,7 @@ const defaultMode: TransportMode =
               )}
             </div>
           ) : (
-            items.map(({ pkg }) => {
+            items.map(({ pkg, idx }) => {
               const hasBooking = Boolean(pkg.url?.trim());
               const infoUrl = pkg.info_url?.trim() || '';
               const timetableLinks =
@@ -149,7 +145,7 @@ const defaultMode: TransportMode =
                 : [];
 
               return (
-                <article class="plan-card">
+                <article class="plan-card" id={`plan-${idx}`} data-plan-idx={idx}>
                   <div class="plan-card__top">
                     <div class="plan-card__body">
                       <div class="plan-card__head">
@@ -284,24 +280,50 @@ const defaultMode: TransportMode =
 )}
 
 <script>
+  const searchParams = new URLSearchParams(window.location.search);
+  const urlMode = searchParams.get('mode');
+  const urlPlan = searchParams.get('plan');
+
   document.querySelectorAll<HTMLElement>('[data-transport-module]').forEach((mod) => {
     const tabs = Array.from(mod.querySelectorAll<HTMLButtonElement>('[data-mode-tab]'));
     const panels = Array.from(mod.querySelectorAll<HTMLElement>('[data-mode-panel]'));
+
+    function activate(target: string) {
+      tabs.forEach((t) => {
+        const active = t.dataset.modeTab === target;
+        t.classList.toggle('mode-tab--active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      panels.forEach((p) => {
+        p.hidden = p.dataset.modePanel !== target;
+      });
+    }
+
+    if (urlMode === 'tour_bus' || urlMode === 'public_transit') {
+      activate(urlMode);
+    }
+
+    // If a specific plan index was linked (when multiple routes share the same mode), scroll & highlight it
+    if (urlPlan !== null && /^\d+$/.test(urlPlan)) {
+      const targetCard = mod.querySelector<HTMLElement>(`[data-plan-idx="${urlPlan}"]`);
+      if (targetCard) {
+        const parentPanel = targetCard.closest<HTMLElement>('[data-mode-panel]');
+        if (parentPanel?.dataset.modePanel) {
+          activate(parentPanel.dataset.modePanel);
+        }
+        targetCard.classList.add('plan-card--targeted');
+        requestAnimationFrame(() => {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    }
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const target = tab.dataset.modeTab;
         if (!target) return;
-
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('mode-tab--active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-
-        panels.forEach((p) => {
-          p.hidden = p.dataset.modePanel !== target;
-        });
+        activate(target);
       });
     });
   });
@@ -433,7 +455,13 @@ const defaultMode: TransportMode =
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    scroll-margin-top: 5rem;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .plan-card--targeted {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.16), var(--shadow-md);
   }
 
   .plan-card:hover {

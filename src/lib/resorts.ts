@@ -1,8 +1,10 @@
 import type {
   AccessType,
+  BusPackage,
   LocalizedText,
   ResortCategory,
   ResortData,
+  TransportMode,
   VerificationStatus,
 } from '../types/resort';
 
@@ -56,6 +58,56 @@ export const CATEGORY_LABELS: Record<ResortCategory, string> = {
   bus_package: '巴士套票',
   shuttle_tips: '接駁注意事項',
 };
+
+export const TRANSPORT_MODE_LABELS: Record<TransportMode, string> = {
+  tour_bus: '滑雪巴士團',
+  public_transit: '大眾交通＋接駁',
+};
+
+/** 統一判斷交通方案屬於「滑雪巴士團」或「大眾交通＋接駁」 */
+export function resolveTransportMode(pkg: BusPackage): TransportMode {
+  if (pkg.mode === 'tour_bus' || pkg.mode === 'public_transit') return pkg.mode;
+  return pkg.includes_lift_pass === true ? 'tour_bus' : 'public_transit';
+}
+
+/** 依交通分類取得該雪場對應的一日總花費參考（供城市出發頁篩選動態切換） */
+export function getBudgetTotalForMode(
+  resort: ResortData,
+  mode: TransportMode | ''
+): string | null {
+  const items = resort.budget_summary ?? [];
+  if (items.length === 0) {
+    const matchingPkg = mode
+      ? resort.bus_packages.find((p) => resolveTransportMode(p) === mode)
+      : resort.bus_packages[0];
+    return matchingPkg?.price_range_jpy?.split(/[／/]/)[0].trim() ?? null;
+  }
+
+  if (!mode) return items[0].total_jpy;
+
+  // 1. Explicit mode field match
+  const explicit = items.find((b) => b.mode === mode);
+  if (explicit) return explicit.total_jpy;
+
+  // 2. Fallback heuristic based on label/breakdown
+  const isTourBudget = (b: { label: string; breakdown: string }) =>
+    /滑雪專車|Snow Liner|巴士團|含票/.test(`${b.label} ${b.breakdown}`);
+
+  const matched =
+    mode === 'tour_bus'
+      ? items.find((b) => isTourBudget(b))
+      : items.find((b) => !isTourBudget(b));
+
+  if (matched) return matched.total_jpy;
+
+  // 3. Fallback to first matching package's price
+  const matchingPkg = resort.bus_packages.find((p) => resolveTransportMode(p) === mode);
+  if (matchingPkg?.price_range_jpy) {
+    return matchingPkg.price_range_jpy.split(/[／/]/)[0].trim();
+  }
+
+  return items[0].total_jpy;
+}
 
 export const ACCESS_TYPE_LABELS: Record<AccessType, string> = {
   shuttle_from_station: '車站接駁',

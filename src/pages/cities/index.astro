@@ -4,66 +4,131 @@ import VerificationBadge from '../../components/VerificationBadge.astro';
 import {
   DEPARTURE_CITIES,
   getAllResorts,
+  getBudgetTotalForMode,
   getDepartureLabel,
   REGION_THEME_STYLES,
+  resolveTransportMode,
   t,
+  TRANSPORT_MODE_LABELS,
 } from '../../lib/resorts';
 
 const allResorts = getAllResorts();
 
 const cityGroups = DEPARTURE_CITIES.map((city) => {
-  const matched = allResorts.filter((r) =>
-    r.departure_hubs.some((hub) => city.hubs.includes(hub))
-  );
+  const matched = allResorts
+    .filter((r) => r.departure_hubs.some((hub) => city.hubs.includes(hub)))
+    .map((resort) => {
+      const classifiedPackages = resort.bus_packages.map((pkg, idx) => ({
+        pkg,
+        idx,
+        mode: resolveTransportMode(pkg),
+      }));
+      const modeCounts = classifiedPackages.reduce<Record<string, number>>((acc, c) => {
+        acc[c.mode] = (acc[c.mode] ?? 0) + 1;
+        return acc;
+      }, {});
+      const modes = Array.from(new Set(classifiedPackages.map((c) => c.mode)));
+      return {
+        resort,
+        classifiedPackages,
+        modeCounts,
+        modes,
+      };
+    });
   const style = REGION_THEME_STYLES[city.theme];
   return {
     ...city,
-    resorts: matched,
+    items: matched,
     color: style.color,
     softBg: style.softBg,
   };
-}).filter((g) => g.resorts.length > 0);
+}).filter((g) => g.items.length > 0);
 ---
 
 <BaseLayout
   title="城市出發｜從廣島、郡山站、飯山站搭車去滑雪"
-  description="以住宿城市與新幹線大站反查不自駕可去哪些日本雪場：整理廣島市區、東北新幹線郡山站、北陸新幹線飯山站的直達巴士、免費接駁與一日總花費。"
+  description="以住宿城市與新幹線大站反查不自駕可去哪些日本雪場：整理廣島市區、東北新幹線郡山站、北陸新幹線飯山站的滑雪巴士團、大眾交通接駁與一日總花費。"
 >
   <section class="city-hero">
     <div class="city-hero__eyebrow">以住宿城市／新幹線大站反查</div>
     <h1>住這座城市，搭車能去哪些雪場？</h1>
     <p class="city-hero__sub">
-      先選你的出發據點（廣島、郡山站、飯山站），直接比較直達巴士、車站免費接駁與「交通＋雪票」一日總花費。
+      先選出發據點，再切換「滑雪巴士團」或「大眾交通＋接駁」，一眼比較各雪場亮點、搭車方式與一日總花費。
     </p>
   </section>
 
-  <section class="city-bar" aria-label="選擇出發城市">
-    <div class="city-pills" role="group" aria-label="依出發城市篩選">
-      <button
-        type="button"
-        class="city-pill is-active"
-        data-city-pill=""
-        aria-pressed="true"
-      >
-        <span>全部城市</span>
-        <span class="city-pill__count">{allResorts.length}</span>
-      </button>
-
-      {cityGroups.map((city) => (
+  <section class="city-bar" aria-label="篩選出發城市與交通方式">
+    <div class="city-bar__row">
+      <div class="city-pills" role="group" aria-label="依出發城市篩選">
         <button
           type="button"
-          class="city-pill"
-          data-city-pill={city.id}
-          aria-pressed="false"
-          style={`--pill-color: ${city.color}; --pill-soft: ${city.softBg};`}
+          class="city-pill is-active"
+          data-city-pill=""
+          aria-pressed="true"
         >
-          <span class="city-pill__dot" aria-hidden="true"></span>
-          <span>{city.name}</span>
-          <span class="city-pill__count">{city.resorts.length}</span>
+          <span>全部城市</span>
+          <span class="city-pill__count" data-city-count="">{allResorts.length}</span>
         </button>
-      ))}
+
+        {cityGroups.map((city) => (
+          <button
+            type="button"
+            class="city-pill"
+            data-city-pill={city.id}
+            aria-pressed="false"
+            style={`--pill-color: ${city.color}; --pill-soft: ${city.softBg};`}
+          >
+            <span class="city-pill__dot" aria-hidden="true"></span>
+            <span>{city.name}</span>
+            <span class="city-pill__count" data-city-count={city.id}>{city.items.length}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="依交通方式篩選">
+        <button
+          type="button"
+          class="mode-btn is-active"
+          data-mode-btn=""
+          aria-pressed="true"
+        >
+          全部交通
+        </button>
+        <button
+          type="button"
+          class="mode-btn"
+          data-mode-btn="tour_bus"
+          aria-pressed="false"
+        >
+          <span class="mode-dot mode-dot--tour" aria-hidden="true"></span>
+          <span>滑雪巴士團</span>
+        </button>
+        <button
+          type="button"
+          class="mode-btn"
+          data-mode-btn="public_transit"
+          aria-pressed="false"
+        >
+          <span class="mode-dot mode-dot--transit" aria-hidden="true"></span>
+          <span>大眾交通＋接駁</span>
+        </button>
+      </div>
     </div>
   </section>
+
+  <div class="city-empty" data-city-empty hidden>
+    <p class="city-empty__title" data-city-empty-msg>
+      此出發城市目前沒有符合所選交通方式的雪場。
+    </p>
+    <div class="city-empty__actions">
+      <button type="button" class="empty-reset-btn" data-reset-mode>
+        查看此城市全部交通
+      </button>
+      <button type="button" class="empty-reset-btn empty-reset-btn--ghost" data-reset-all>
+        顯示全部城市
+      </button>
+    </div>
+  </div>
 
   <div class="city-sections">
     {cityGroups.map((city) => (
@@ -76,60 +141,111 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
           <div class="city-section__title-row">
             <h2 id={`city-heading-${city.id}`}>{city.name}</h2>
             <span class="city-section__badge">{city.badge}</span>
-            <span class="section-meta">{city.resorts.length} 個雪場</span>
+            <span class="section-meta" data-section-count>{city.items.length} 個雪場</span>
           </div>
           <p class="city-section__sub">{city.subtitle}</p>
         </header>
 
         <div class="city-grid">
-          {city.resorts.map((resort) => {
-            const bestBudget = resort.budget_summary?.[0];
+          {city.items.map(({ resort, classifiedPackages, modeCounts, modes }) => {
+            const budgetAll = getBudgetTotalForMode(resort, '');
+            const budgetTour = getBudgetTotalForMode(resort, 'tour_bus');
+            const budgetTransit = getBudgetTotalForMode(resort, 'public_transit');
             const matchingHubs = resort.departure_hubs.filter((h) =>
               city.hubs.includes(h)
             );
+            const taglineText = resort.tagline ? t(resort.tagline, '') : '';
+            const highlights = resort.highlights ?? [];
             return (
-              <article class={`city-card city-card--${city.theme}`}>
+              <article
+                class={`city-card city-card--${city.theme}`}
+                data-city-card
+                data-card-city={city.id}
+                data-card-modes={modes.join(',')}
+                data-budget-all={budgetAll ?? ''}
+                data-budget-tour={budgetTour ?? ''}
+                data-budget-transit={budgetTransit ?? ''}
+              >
                 <div class="city-card__accent" aria-hidden="true"></div>
                 <div class="city-card__inner">
                   <div class="city-card__top">
                     <div class="city-card__hubs">
                       {matchingHubs.map((hub) => (
-                        <span class="tag tag--accent">{getDepartureLabel(hub)}</span>
+                        <span class="hub-chip">{getDepartureLabel(hub)}</span>
                       ))}
                     </div>
                     <VerificationBadge
                       status={resort.status}
                       lastVerified={resort.last_verified}
+                      compact={true}
                     />
                   </div>
 
                   <div class="city-card__heading">
                     <h3 class="city-card__title">
-                      <a href={`/resorts/${resort.slug}/`}>{t(resort.name)}</a>
+                      <a
+                        href={`/resorts/${resort.slug}/`}
+                        data-base-href={`/resorts/${resort.slug}/`}
+                        class="city-card__stretched"
+                      >
+                        {t(resort.name)}
+                      </a>
                     </h3>
-                    {bestBudget && (
+                    {budgetAll && (
                       <div class="city-card__budget">
-                        <span class="city-card__budget-label">一日參考</span>
-                        <strong>{bestBudget.total_jpy}</strong>
+                        <span class="city-card__budget-label" data-budget-label>一日參考</span>
+                        <strong data-budget-val>{budgetAll}</strong>
                       </div>
                     )}
                   </div>
 
+                  {taglineText && (
+                    <p class="city-card__tagline">{taglineText}</p>
+                  )}
+
+                  {highlights.length > 0 && (
+                    <div class="city-card__highlights" aria-label="雪場特色">
+                      {highlights.slice(0, 3).map((item, idx) => (
+                        <span
+                          class={
+                            idx === 0
+                              ? 'highlight-chip highlight-chip--primary'
+                              : 'highlight-chip'
+                          }
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   <ul class="city-card__routes">
-                    {resort.bus_packages.map((pkg) => {
+                    {classifiedPackages.map(({ pkg, idx, mode }) => {
                       const shortPrice = pkg.price_range_jpy
                         ? pkg.price_range_jpy.split(/[／/]/)[0].trim()
                         : '待核對';
+                      const modeLabel = TRANSPORT_MODE_LABELS[mode];
+                      const modeCls =
+                        mode === 'tour_bus'
+                          ? 'mode-chip mode-chip--tour'
+                          : 'mode-chip mode-chip--transit';
+                      const routeHref =
+                        (modeCounts[mode] ?? 0) > 1
+                          ? `/resorts/${resort.slug}/?mode=${mode}&plan=${idx}`
+                          : `/resorts/${resort.slug}/?mode=${mode}`;
                       return (
-                        <li class="route-row">
-                          <div class="route-row__head">
-                            {pkg.badge && (
-                              <span class="mini-badge">{pkg.badge}</span>
-                            )}
-                            <span class="route-row__price">{shortPrice}</span>
-                          </div>
-                          <div class="route-row__name">{pkg.provider}</div>
-                          <div class="route-row__path">{pkg.departure_point}</div>
+                        <li class="route-item" data-route-mode={mode}>
+                          <a
+                            href={routeHref}
+                            class={`route-row route-row--${mode}`}
+                          >
+                            <div class="route-row__head">
+                              <span class={modeCls}>{modeLabel}</span>
+                              <span class="route-row__price">{shortPrice}</span>
+                            </div>
+                            <div class="route-row__name">{pkg.provider}</div>
+                            <div class="route-row__path">{pkg.departure_point}</div>
+                          </a>
                         </li>
                       );
                     })}
@@ -137,9 +253,9 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
 
                   <div class="city-card__footer">
                     <span class="city-card__region">{t(resort.region)}</span>
-                    <a href={`/resorts/${resort.slug}/`} class="city-card__link">
+                    <span class="city-card__cta" aria-hidden="true">
                       查看時程、提醒與雪票 →
-                    </a>
+                    </span>
                   </div>
                 </div>
               </article>
@@ -152,32 +268,158 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
 </BaseLayout>
 
 <script>
-  const pills = Array.from(
+  const cityPills = Array.from(
     document.querySelectorAll<HTMLButtonElement>('[data-city-pill]')
+  );
+  const modeBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]')
   );
   const sections = Array.from(
     document.querySelectorAll<HTMLElement>('[data-city-section]')
   );
+  const allCards = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-city-card]')
+  );
+  const emptyBox = document.querySelector<HTMLElement>('[data-city-empty]');
+  const emptyMsg = document.querySelector<HTMLElement>('[data-city-empty-msg]');
+  const resetModeBtn = document.querySelector<HTMLButtonElement>('[data-reset-mode]');
+  const resetAllBtn = document.querySelector<HTMLButtonElement>('[data-reset-all]');
 
   const validCities = new Set(
-    pills.map((p) => p.dataset.cityPill ?? '').filter(Boolean)
+    cityPills.map((p) => p.dataset.cityPill ?? '').filter(Boolean)
   );
+  const validModes = new Set(['tour_bus', 'public_transit']);
+
   const params = new URLSearchParams(window.location.search);
   const initialCity = params.get('city') ?? '';
+  const initialMode = params.get('mode') ?? '';
+
   let activeCity = validCities.has(initialCity) ? initialCity : '';
+  let activeMode = validModes.has(initialMode) ? initialMode : '';
+
+  function cardMatchesMode(card: HTMLElement, mode: string): boolean {
+    if (!mode) return true;
+    const modes = (card.dataset.cardModes ?? '').split(',').filter(Boolean);
+    return modes.includes(mode);
+  }
 
   function render() {
-    pills.forEach((btn) => {
+    // 1. Update active state on city pills & mode toggle buttons
+    cityPills.forEach((btn) => {
       const val = btn.dataset.cityPill ?? '';
       const selected = val === activeCity;
       btn.classList.toggle('is-active', selected);
       btn.setAttribute('aria-pressed', String(selected));
     });
 
-    sections.forEach((sec) => {
-      const id = sec.dataset.citySection ?? '';
-      sec.hidden = Boolean(activeCity) && id !== activeCity;
+    modeBtns.forEach((btn) => {
+      const val = btn.dataset.modeBtn ?? '';
+      const selected = val === activeMode;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
+
+    // 2. Update per-city pill counts based on activeMode
+    const modeCountsByCity = new Map<string, number>();
+    let totalMatchingMode = 0;
+
+    allCards.forEach((card) => {
+      const cityId = card.dataset.cardCity ?? '';
+      if (cardMatchesMode(card, activeMode)) {
+        totalMatchingMode += 1;
+        modeCountsByCity.set(cityId, (modeCountsByCity.get(cityId) ?? 0) + 1);
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-city-count]').forEach((el) => {
+      const id = el.dataset.cityCount ?? '';
+      const count = id ? (modeCountsByCity.get(id) ?? 0) : totalMatchingMode;
+      el.textContent = String(count);
+    });
+
+    // 3. Filter route rows, cards, and sections
+    let visibleCardTotal = 0;
+
+    sections.forEach((sec) => {
+      const secId = sec.dataset.citySection ?? '';
+      const cityMatch = !activeCity || secId === activeCity;
+      const cards = Array.from(sec.querySelectorAll<HTMLElement>('[data-city-card]'));
+      let secVisibleCount = 0;
+
+      cards.forEach((card) => {
+        const modeMatch = cardMatchesMode(card, activeMode);
+        const showCard = cityMatch && modeMatch;
+        card.hidden = !showCard;
+
+        if (showCard) {
+          secVisibleCount += 1;
+          visibleCardTotal += 1;
+        }
+
+        // Sync card main link with activeMode so clicking anywhere on card opens that tab
+        const mainLink = card.querySelector<HTMLAnchorElement>('[data-base-href]');
+        if (mainLink) {
+          const base = mainLink.dataset.baseHref ?? '';
+          mainLink.href = activeMode ? `${base}?mode=${activeMode}` : base;
+        }
+
+        // Sync top-right budget pill with activeMode
+        const budgetValEl = card.querySelector<HTMLElement>('[data-budget-val]');
+        const budgetLabelEl = card.querySelector<HTMLElement>('[data-budget-label]');
+        if (budgetValEl) {
+          const nextBudget =
+            activeMode === 'tour_bus'
+              ? card.dataset.budgetTour || card.dataset.budgetAll || ''
+              : activeMode === 'public_transit'
+                ? card.dataset.budgetTransit || card.dataset.budgetAll || ''
+                : card.dataset.budgetAll || '';
+          if (nextBudget) budgetValEl.textContent = nextBudget;
+        }
+        if (budgetLabelEl) {
+          budgetLabelEl.textContent =
+            activeMode === 'tour_bus'
+              ? '巴士團一日'
+              : activeMode === 'public_transit'
+                ? '轉乘一日'
+                : '一日參考';
+        }
+
+        // Only show routes matching the active mode inside visible cards
+        card.querySelectorAll<HTMLElement>('[data-route-mode]').forEach((row) => {
+          const rMode = row.dataset.routeMode ?? '';
+          row.hidden = Boolean(activeMode) && rMode !== activeMode;
+        });
+      });
+
+      sec.hidden = !cityMatch || secVisibleCount === 0;
+      const countEl = sec.querySelector<HTMLElement>('[data-section-count]');
+      if (countEl) {
+        countEl.textContent = `${secVisibleCount} 個雪場`;
+      }
+    });
+
+    // 4. Empty state messaging
+    if (emptyBox) {
+      const isEmpty = visibleCardTotal === 0;
+      emptyBox.hidden = !isEmpty;
+      if (isEmpty && emptyMsg) {
+        const modeText =
+          activeMode === 'tour_bus'
+            ? '「滑雪巴士團」'
+            : activeMode === 'public_transit'
+              ? '「大眾交通＋接駁」'
+              : '';
+        emptyMsg.textContent = activeCity
+          ? `此出發城市目前未收錄${modeText}方案，可切換為全部交通查看其他搭車方式。`
+          : `目前未收錄符合${modeText}條件的雪場。`;
+      }
+      if (resetModeBtn) {
+        resetModeBtn.hidden = !activeMode;
+      }
+      if (resetAllBtn) {
+        resetAllBtn.hidden = !activeCity;
+      }
+    }
   }
 
   function syncUrl() {
@@ -187,15 +429,41 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
     } else {
       next.searchParams.delete('city');
     }
+    if (activeMode) {
+      next.searchParams.set('mode', activeMode);
+    } else {
+      next.searchParams.delete('mode');
+    }
     window.history.replaceState({}, '', `${next.pathname}${next.search}${next.hash}`);
   }
 
-  pills.forEach((btn) => {
+  cityPills.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCity = btn.dataset.cityPill ?? '';
       render();
       syncUrl();
     });
+  });
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeMode = btn.dataset.modeBtn ?? '';
+      render();
+      syncUrl();
+    });
+  });
+
+  resetModeBtn?.addEventListener('click', () => {
+    activeMode = '';
+    render();
+    syncUrl();
+  });
+
+  resetAllBtn?.addEventListener('click', () => {
+    activeCity = '';
+    activeMode = '';
+    render();
+    syncUrl();
   });
 
   render();
@@ -253,8 +521,23 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
-    padding: 0.85rem 1rem;
+    padding: 0.8rem 1rem;
     margin-bottom: 1.4rem;
+  }
+
+  .city-bar__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 820px) {
+    .city-bar__row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
   }
 
   .city-pills {
@@ -266,13 +549,13 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
   .city-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.42rem;
-    padding: 0.44rem 0.88rem;
+    gap: 0.4rem;
+    padding: 0.42rem 0.82rem;
     border-radius: 999px;
     border: 1px solid var(--border-default);
     background-color: var(--bg-page);
     color: var(--text-secondary);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
@@ -303,9 +586,9 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
   }
 
   .city-pill__count {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 800;
-    padding: 0.05rem 0.42rem;
+    padding: 0.05rem 0.4rem;
     border-radius: 999px;
     background-color: rgba(15, 23, 42, 0.07);
     color: var(--text-muted);
@@ -315,6 +598,125 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
   .city-pill.is-active .city-pill__count {
     background-color: rgba(255, 255, 255, 0.22);
     color: #ffffff;
+  }
+
+  /* Transport Mode Segmented Filter */
+  .mode-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.24rem;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    align-self: flex-start;
+  }
+
+  @media (min-width: 820px) {
+    .mode-switch {
+      flex-shrink: 0;
+      align-self: center;
+    }
+  }
+
+  .mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.36rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .mode-btn:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .mode-btn.is-active {
+    background-color: var(--bg-surface);
+    border-color: var(--border-light);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mode-dot {
+    width: 0.48rem;
+    height: 0.48rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .mode-dot--tour {
+    background-color: #0284c7;
+  }
+
+  .mode-dot--transit {
+    background-color: #0f766e;
+  }
+
+  /* Empty State */
+  .city-empty {
+    background-color: var(--bg-surface);
+    border: 1px dashed var(--border-default);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .city-empty__title {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .city-empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .empty-reset-btn {
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent);
+    background-color: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+  }
+
+  .empty-reset-btn:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .empty-reset-btn--ghost {
+    background-color: var(--bg-surface);
+    border-color: var(--border-default);
+    color: var(--text-secondary);
+  }
+
+  .empty-reset-btn--ghost:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
   }
 
   .city-sections {
@@ -382,6 +784,7 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
   }
 
   .city-card {
+    position: relative;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
@@ -413,10 +816,10 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
   }
 
   .city-card__inner {
-    padding: 1.1rem 1.2rem;
+    padding: 1.05rem 1.18rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.65rem;
     flex: 1;
   }
 
@@ -434,6 +837,19 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
     gap: 0.32rem;
   }
 
+  .hub-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-default);
+    white-space: nowrap;
+  }
+
   .city-card__heading {
     display: flex;
     align-items: flex-start;
@@ -443,17 +859,24 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
 
   .city-card__title {
     margin: 0;
-    font-size: 1.06rem;
+    font-size: 1.08rem;
     font-weight: 800;
     line-height: 1.35;
   }
 
-  .city-card__title a {
+  .city-card__stretched {
     color: var(--text-primary);
     text-decoration: none;
   }
 
-  .city-card__title a:hover {
+  .city-card__stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .city-card:hover .city-card__stretched {
     color: var(--accent);
   }
 
@@ -465,7 +888,7 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
     text-align: right;
     background-color: #f0f9ff;
     border: 1px solid var(--accent-border);
-    padding: 0.22rem 0.55rem;
+    padding: 0.2rem 0.52rem;
     border-radius: 8px;
   }
 
@@ -484,23 +907,75 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
     white-space: nowrap;
   }
 
+  .city-card__tagline {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .city-card__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .highlight-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.52rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+    white-space: nowrap;
+  }
+
+  /* Keep resort highlights neutral slate so blue/teal stays reserved exclusively for transport mode chips */
+  .highlight-chip--primary {
+    background-color: #e2e8f0;
+    color: var(--text-primary);
+    border-color: #cbd5e1;
+    font-weight: 700;
+  }
+
   .city-card__routes {
     list-style: none;
-    margin: 0;
+    margin: 0.1rem 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
+  }
+
+  .route-item {
+    position: relative;
+    z-index: 2;
   }
 
   .route-row {
-    padding: 0.6rem 0.75rem;
+    padding: 0.58rem 0.72rem;
     border-radius: var(--radius-sm);
     background-color: var(--bg-page);
     border: 1px solid var(--border-light);
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .route-row--tour_bus:hover {
+    border-color: #7dd3fc;
+    background-color: #f0f9ff;
+  }
+
+  .route-row--public_transit:hover {
+    border-color: #5eead4;
+    background-color: #f0fdfa;
   }
 
   .route-row__head {
@@ -511,17 +986,30 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
     flex-wrap: wrap;
   }
 
-  .mini-badge {
-    font-size: 0.7rem;
-    font-weight: 800;
-    padding: 0.1rem 0.45rem;
+  .mode-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.5rem;
     border-radius: 999px;
-    background-color: var(--accent);
-    color: #ffffff;
+    font-size: 0.71rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .mode-chip--tour {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+  }
+
+  .mode-chip--transit {
+    background-color: #ccfbf1;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
   }
 
   .route-row__price {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 800;
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
@@ -557,13 +1045,13 @@ const cityGroups = DEPARTURE_CITIES.map((city) => {
     font-weight: 600;
   }
 
-  .city-card__link {
+  .city-card__cta {
+    color: var(--accent);
     font-weight: 700;
-    text-decoration: none;
     white-space: nowrap;
   }
 
-  .city-card__link:hover {
+  .city-card:hover .city-card__cta {
     text-decoration: underline;
   }
 </style>

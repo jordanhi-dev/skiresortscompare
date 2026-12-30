@@ -75,6 +75,11 @@
         "required": ["label", "total_jpy", "breakdown"],
         "properties": {
           "label": { "type": "string" },
+          "mode": {
+            "type": "string",
+            "enum": ["tour_bus", "public_transit"],
+            "description": "對應交通分類（選填，供城市出發頁依篩選切換一日參考價）"
+          },
           "total_jpy": { "type": "string" },
           "breakdown": { "type": "string" }
         }

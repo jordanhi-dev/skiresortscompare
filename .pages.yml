@@ -151,6 +151,15 @@ content:
             label: 組合名稱（例：最省錢組合、免轉乘直達）
             type: string
             required: true
+          - name: mode
+            label: 對應交通分類（選填，供城市頁篩選動態切換參考價）
+            type: select
+            options:
+              values:
+                - value: tour_bus
+                  label: 滑雪巴士團
+                - value: public_transit
+                  label: 大眾交通＋接駁
           - name: total_jpy
             label: 總花費參考（例：約 ¥5,500–¥6,400）
             type: string

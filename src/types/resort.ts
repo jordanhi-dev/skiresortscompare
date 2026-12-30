@@ -61,6 +61,7 @@ export interface TicketDeal {
 
 export interface BudgetOption {
   label: string;
+  mode?: TransportMode;
   total_jpy: string;
   breakdown: string;
 }

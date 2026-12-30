@@ -5,21 +5,33 @@ import { formatVerifiedDate, STATUS_LABELS } from '../lib/resorts';
 interface Props {
   status: VerificationStatus;
   lastVerified: string | null;
+  compact?: boolean;
 }
 
-const { status, lastVerified } = Astro.props;
+const { status, lastVerified, compact = false } = Astro.props;
 const dateText = formatVerifiedDate(lastVerified);
 const statusLabel = STATUS_LABELS[status];
+const compactLabel =
+  status === 'verified' && lastVerified ? `已核對・${lastVerified}` : statusLabel;
 ---
 
-<div class="verify-inline">
-  <span class={`badge badge--${status}`}>
-    {statusLabel}
+{compact ? (
+  <span
+    class={`badge badge--${status}`}
+    title={`最後確認日期：${dateText}`}
+  >
+    {compactLabel}
   </span>
-  <span class={`verify-date ${!lastVerified ? 'verify-date--empty' : ''}`}>
-    最後確認：<strong>{dateText}</strong>
-  </span>
-</div>
+) : (
+  <div class="verify-inline">
+    <span class={`badge badge--${status}`}>
+      {statusLabel}
+    </span>
+    <span class={`verify-date ${!lastVerified ? 'verify-date--empty' : ''}`}>
+      最後確認：<strong>{dateText}</strong>
+    </span>
+  </div>
+)}
 
 <style>
   .verify-inline {
