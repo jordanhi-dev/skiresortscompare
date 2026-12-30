@@ -23,7 +23,9 @@
   ],
   "departure_hubs": [
     "hiroshima_station",
-    "hiroshima_bus_center"
+    "fukuoka_hakata",
+    "hiroshima_bus_center",
+    "kokura_station"
   ],
   "last_verified": null,
   "official_url": "https://www.saioto.co.jp/",
@@ -39,13 +41,14 @@
     {
       "provider": "廣交觀光滑雪專車・賽歐托線",
       "provider_sub": "広交観光 スノーライナー",
-      "badge": "免轉乘直達・含票划算",
+      "badge": "免轉乘直達・含雪票划算",
       "scope_label": "廣交觀光滑雪專車",
       "departure_point": "廣島站新幹線口・廣島巴士中心・古市站下 → 賽歐托",
-      "price_range_jpy": "¥9,500–¥10,500（含票）／¥7,500（純車資）",
+      "price_range_jpy": "¥9,500–¥10,500（含雪票）／¥7,500（純車資）",
+      "price_detail": "含雪票 S ¥9,500／A ¥10,000／B ¥10,500｜純車資 ¥7,500",
       "includes_lift_pass": true,
       "includes_rental": false,
-      "availability_note": "最大優點：廣島市區直達免換車，含票方案換算雪票僅 ¥2,000–¥3,000；停開與成團：25 人成團，特定日停開（含 1/5、6、22、29、2/3、18、3/5）；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
+      "availability_note": "最大優點：廣島市區直達免換車，含雪票方案換算雪票僅 ¥2,000–¥3,000；停開與成團：25 人成團，特定日停開（含 1/5、6、22、29、2/3、18、3/5）；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
       "schedule_groups": [
         {
           "label": "假日・12/29–1/4",
@@ -64,10 +67,37 @@
           "note": "停靠：巴士中心（去 09:00／回 19:00）、古市站下（去 09:20／回 18:25）"
         }
       ],
-      "schedule_note": "票價分級：含票 S ¥9,500／A ¥10,000／B ¥10,500｜純車資 ¥7,500",
+      "schedule_note": "",
       "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55813",
       "info_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html#jikoku",
+      "is_pr": false
+    },
+    {
+      "provider": "奧利安旅遊夜行日歸巴士・賽歐托線",
+      "provider_sub": "オリオンツアー 夜発日帰り（福岡博多・小倉出發）",
+      "mode": "tour_bus",
+      "badge": "福岡夜行日歸・1 人可報",
+      "scope_label": "奧利安旅遊夜行巴士",
+      "departure_point": "博多站筑紫口・小倉站 → 賽歐托",
+      "price_range_jpy": "¥13,600–¥16,300（含雪票）",
+      "price_detail": "含雪票 ¥13,600–¥16,300（依出發日浮動）",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：從福岡博多・小倉前夜出發車中泊直達雪場，含 1 日纜車券且 1 人即可報名；運行日：每週五六日為主（依官網即時空席日曆為準）",
+      "schedule_groups": [
+        {
+          "label": "週五・週末夜發（車中泊）",
+          "rows": [
+            { "dir": "out", "via": "夜行專車", "time": "22:30 → 翌早", "route": "博多站筑紫口 → 賽歐托" },
+            { "dir": "back", "via": "回程專車", "time": "傍晚 → 晚間", "route": "賽歐托 → 博多站" }
+          ]
+        }
+      ],
+      "schedule_note": "停靠：博多站筑紫口東方飯店 1F LAWSON 前（22:10 集合）、小倉站；確切抵離時刻以出發前方案表為準",
+      "url": "https://yoyaku.orion-tour.co.jp/orion/tourlistSki/?Plan=5&GelandeCd=277&SortType=1&ca=1",
+      "info_url": "https://www.orion-ski.jp/fair/special/kyusyu-higaeri/night_bus_oneday.html",
+      "timetable_url": "https://www.orion-ski.jp/contents/setplace/setplace800/night800/fukuoka-n/fukuoka-hakata-tsukushi-night",
       "is_pr": false
     }
   ],
@@ -79,6 +109,14 @@
       "title": "直達巴士有特定停開日，且設有最少 25 人成團門檻",
       "detail": "當季停開日包含 1/5、1/6、1/22、1/29、2/3、2/18、3/5；最少成團 25 名，未成團將於出發前 3 日通知；巴士套票不可併用賽歐托專屬折扣（サイオト割り）、學生優惠（学割）或租借免費日等雪場特別活動；回程須於發車前 10 分鐘集合",
       "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "奧利安旅遊夜行巴士",
+      "tag": "博多集合點與準時發車",
+      "title": "博多站筑紫口 22:10 集合、22:30 準時發車，逾時不候",
+      "detail": "集合處位於博多站筑紫口東方飯店福岡 1F LAWSON 超商前（オリエンタルホテル福岡 1F ローソン前）；逾時視同放棄行程且不會個別致電通知，建議提前抵達。",
+      "source_url": "https://www.orion-ski.jp/contents/setplace/setplace800/night800/fukuoka-n/fukuoka-hakata-tsukushi-night"
     },
     {
       "severity": "low",
@@ -140,6 +178,11 @@
     {
       "label": "廣交觀光滑雪專車（Snow Liner）賽歐托方案頁",
       "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/saioto/index.html",
+      "check_type": "diff"
+    },
+    {
+      "label": "奧利安旅遊 九州夜發日歸專頁",
+      "url": "https://www.orion-ski.jp/fair/special/kyusyu-higaeri/night_bus_oneday.html",
       "check_type": "diff"
     }
   ]

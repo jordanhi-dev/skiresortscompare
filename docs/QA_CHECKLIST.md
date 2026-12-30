@@ -30,6 +30,18 @@
    npm run build
    ```
 
+4. **瀏覽器實測排版與防重疊檢查（需先完成 `npm run build`）**：
+   ```bash
+   npm run qa:layout
+   ```
+   以本機無頭 Chrome／Edge 實際開啟 `/`、`/cities/` 與所有 `/resorts/[slug]/`，在 **1280px（桌面）／1024px（窄桌面）／375px（手機）** 三種寬度自動檢測：
+   - 全頁水平捲軸溢位（`scrollWidth > innerWidth`）
+   - 卡片與表格右側凸出（子元素超出 `.side-card`、`.budget-item`、`.plan-table`、`.deals-table`、`.sched-card` 右界）
+   - 表格相鄰欄位重疊蓋字（如按鈕壓到價錢、標籤壓到按鈕）
+   - 價錢、按鈕、出發地標籤非預期折行，或花費參考列文字被截斷
+   - 互動狀態：切換頁籤與展開「詳情」後，右側「一日總花費參考」同步切為 `目前查看方案` 且展開的時刻表無跑版
+   - 桌面 `1280px` 方案標題／去回程路線單行折行提醒（Warning）
+
 ---
 
 ## Step 2：連結意圖抽查（核心人工／瀏覽器 QA）

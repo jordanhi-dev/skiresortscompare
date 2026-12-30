@@ -44,9 +44,10 @@
       "scope_label": "野澤溫泉直達巴士",
       "departure_point": "JR 飯山站千曲川口 4 號月台 → 野澤溫泉中央轉運站",
       "price_range_jpy": "¥600（單程）／¥1,200（來回）",
+      "price_detail": "單程 ¥600／來回 ¥1,200（支援 Suica 或售票機購票）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：北陸新幹線飯山站 25 分鐘直達溫泉街、全年運行免預約；付款方式：支援 Suica 或站內自動售票機（券売機）購票（不可刷信用卡，Suica 限單人刷）；客滿應對：滿座時會盡量加開加班車，但非每班新幹線皆銜接",
+      "availability_note": "最大優點：北陸新幹線飯山站 25 分鐘直達溫泉街、全年運行免預約；付款方式：支援 Suica 或站內自動售票機（券売機）購票",
       "schedule_groups": [
         {
           "label": "每日運行（2026/12/1 改定）",

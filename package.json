@@ -11,6 +11,7 @@
     "check": "astro check",
     "qa": "node scripts/qa-check.mjs",
     "qa:links": "node scripts/qa-check.mjs --check-links",
+    "qa:layout": "node scripts/qa-layout.mjs",
     "fetch:inspect": "node scripts/fetch-urls.mjs"
   },
   "dependencies": {

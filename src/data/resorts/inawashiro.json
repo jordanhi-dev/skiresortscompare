@@ -50,6 +50,7 @@
       "scope_label": "郡山站免費接駁",
       "departure_point": "JR 郡山站西口 → 豬苗代雪場（磐梯中心木屋）",
       "price_range_jpy": "¥0（免費）",
+      "price_detail": "免費 ¥0（須前日 16:00 前線上預約）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：新幹線郡山站出發車資 ¥0 免轉磐越西線；預約截止：務必於前一日 16:00 前完成線上預約；行李規定：雪板須裝入雪板袋，未預約無法上車",
@@ -74,9 +75,10 @@
       "scope_label": "豬苗代站免費接駁",
       "departure_point": "JR 豬苗代站 → 磐梯中心木屋（中央雪道區）",
       "price_range_jpy": "¥0（免費）",
+      "price_detail": "免費 ¥0（免預約，前段 JR 磐越西線車資另計）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：免預約、配合 JR 磐越西線列車抵達發車，適合臨時行程或搭新幹線在郡山轉火車；運轉期間：2026/12/18–2027/3/22；下車提醒：欲前往米內羅雪道區（ミネロ）須上車主動告知司機",
+      "availability_note": "最大優點：免預約且免費，適合臨時行程或搭新幹線於郡山轉磐越西線；運行期間：2026/12/18–2027/3/22",
       "schedule_groups": [
         {
           "label": "每日運行（12/18–3/22）",
@@ -94,7 +96,7 @@
           ]
         }
       ],
-      "schedule_note": "配合 JR 磐越西線列車時刻發車；往米內羅雪道區（ミネロ）請上車告知司機",
+      "schedule_note": "班次銜接：配合 JR 磐越西線列車時刻發車",
       "url": "",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false
@@ -106,6 +108,7 @@
       "scope_label": "福島站免費接駁",
       "departure_point": "JR 福島站西口 → 豬苗代雪場（磐梯中心木屋）",
       "price_range_jpy": "¥0（免費）",
+      "price_detail": "免費 ¥0（限週末假日與跨年，須前日 16:00 前預約）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：住福島市區可免費直達雪場；運行日與預約：僅限 2026/12/18–2027/3/22 週末假日與年末年始（12/26–1/3）運行，前日 16:00 前須完成線上預約；行李規定：雪板須裝入雪板袋",
@@ -118,7 +121,7 @@
           ]
         }
       ],
-      "schedule_note": "停靠：箕輪（去 09:50）；福島站西口 5–9 號月台任一上車；僅限 12/18–3/22 週末假日與 12/26–1/3 運行",
+      "schedule_note": "停靠：箕輪（去 09:50）；上車位置：福島站西口 5–9 號月台任一處",
       "url": "https://fanclub.inawashiro-ski.com/fanclub/busItemList.bean?shouhinCode=50002&oneRoot=true",
       "timetable_url": "https://www.inawashiro-ski.com/access/#freeBus",
       "is_pr": false

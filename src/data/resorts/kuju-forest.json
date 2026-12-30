@@ -1,0 +1,171 @@
+{
+  "slug": "kuju-forest",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "大分・九重町",
+    "ja": "大分・九重町"
+  },
+  "name": {
+    "zh-TW": "九重森林公園滑雪場（くじゅうスキー場）",
+    "ja": "九重森林公園スキー場"
+  },
+  "tagline": {
+    "zh-TW": "九州最大級滑雪場，強大人工造雪保底，博多 2 小時直達還可順泡筋湯溫泉。"
+  },
+  "highlights": [
+    "九州最大級",
+    "博多日歸含泡湯",
+    "JR 免費接駁"
+  ],
+  "access_type": [
+    "bus_package",
+    "train_plus_shuttle",
+    "shuttle_from_station"
+  ],
+  "departure_hubs": [
+    "fukuoka_hakata",
+    "bungo_nakamura_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.kujyuski.co.jp/",
+  "budget_summary": [
+    {
+      "label": "博多直達含雪票",
+      "mode": "tour_bus",
+      "total_jpy": "¥12,800–¥17,300",
+      "breakdown": "捷特來回（含 1 日券） ¥12,800–¥17,300"
+    },
+    {
+      "label": "JR 轉接駁",
+      "mode": "public_transit",
+      "total_jpy": "¥6,000＋JR",
+      "breakdown": "豊後中村免費接駁 ¥0 ＋ 平日 8 小時券 ¥6,000"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "捷特旅行朝發日歸巴士・九重線",
+      "provider_sub": "ジェット旅行 日帰りバス（福岡博多出發・可加筋湯溫泉）",
+      "mode": "tour_bus",
+      "badge": "博多直達・可選全套租借＋泡湯",
+      "scope_label": "捷特旅行日歸巴士",
+      "departure_point": "博多站前・基山 PA・九重 IC → 九重森林公園",
+      "price_range_jpy": "¥12,800–¥17,300（含雪票）／¥18,800–¥23,300（全套）",
+      "price_detail": "含雪票 SP ¥12,800／A ¥13,800／B ¥14,800／C ¥16,300／D ¥17,300（特定女／男日 ¥9,800）｜全套含租借＋泡湯 ¥18,800–¥23,300（含 ¥500 押金）",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "加購與優惠：單含雪票方案加 ¥500 可順泡筋湯溫泉，九重 IC 上車折 ¥3,000；成團門檻：最少 20 人成團",
+      "schedule_groups": [
+        {
+          "label": "12/23–3/22 指定日運行",
+          "rows": [
+            { "dir": "out", "via": "朝發專車", "time": "08:00 → 10:25", "route": "博多站 → 九重滑雪場" },
+            { "dir": "back", "via": "泡湯回程", "time": "16:00 → 19:30", "route": "九重滑雪場 → 筋湯溫泉 → 博多站" }
+          ]
+        }
+      ],
+      "schedule_note": "停靠：博多站前大樓（アコム前）、基山 PA（08:40）、九重 IC（09:40）；不泡筋湯溫泉者改搭 17:00 雪場直發車返博多",
+      "url": "https://www.jet-ryokou.com/snow/kuju/",
+      "timetable_url": "https://www.jet-ryokou.com/snow/busmap/",
+      "is_pr": false
+    },
+    {
+      "provider": "JR 豊後中村站 免費接駁巴士",
+      "provider_sub": "くじゅうスキー場 無料送迎バス（完全預約制・每日 1 班）",
+      "mode": "public_transit",
+      "badge": "免費接駁・銜接特急由布 1 號",
+      "scope_label": "JR 豊後中村站免費接駁",
+      "departure_point": "JR 豊後中村站 → 九重 IC → 筋湯溫泉 → 九重森林公園",
+      "price_range_jpy": "¥0（免費）",
+      "price_detail": "接駁免費 ¥0（由博多／由布院搭 JR 至豊後中村站車資另計）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：JR 豊後中村站免費往返雪場，無縫銜接特急由布 1 號；預約規則：完全預約制，須於前一日 15:00 前填寫官方線上表單（額滿即止）",
+      "schedule_groups": [
+        {
+          "label": "每日 1 班（完全預約制）",
+          "rows": [
+            { "dir": "out", "via": "免費接駁", "time": "09:50 → 10:40", "route": "豊後中村站 → 九重滑雪場" },
+            { "dir": "back", "via": "免費接駁", "time": "16:30 → 17:15", "route": "九重滑雪場 → 豊後中村站" }
+          ]
+        }
+      ],
+      "schedule_note": "停靠：九重 IC（去 10:00／回 17:10）、筋湯溫泉（去 10:35／回 16:35）；JR 銜接：去程可接博多 07:43 特急由布 1 號（09:45 抵）或由布院 09:24 普通車（09:42 抵），回程請另查 JR 久大本線時刻",
+      "url": "https://forms.gle/HYjZhssDpBxBKSQo7",
+      "info_url": "https://www.kujyuski.co.jp/facility/access#free_shuttle_bus",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "JR 豊後中村站免費接駁",
+      "tag": "禁止外借雪具",
+      "title": "使用雪場外租借店（外部レンタル）不得搭乘免費接駁巴士",
+      "detail": "官方表單與交通頁皆以紅字明定：僅限自備雪具或租用九重滑雪場官方雪具者預約免費接駁；若被發現使用雪場外租借服務，回程可能被拒載。",
+      "source_url": "https://www.kujyuski.co.jp/facility/access#free_shuttle_bus"
+    },
+    {
+      "severity": "high",
+      "applies_to": "JR 豊後中村站免費接駁",
+      "tag": "前日 15:00 預約與滿車",
+      "title": "每日僅 1 班且跨年元旦極易額滿，取消須改打電話",
+      "detail": "去程僅 09:50 一班、須前日 15:00 前線上預約（如 12/30–1/4 連假期間常提早滿車）；取消預約須致電雪場 0973-79-2200，僅搭回程亦須前日 15:00 前電話預約；豊後中村站無提供免費接駁專用停車場。",
+      "source_url": "https://forms.gle/HYjZhssDpBxBKSQo7"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "捷特旅行日歸巴士",
+      "tag": "成團與取消規定",
+      "title": "最少 20 人成團，出發前 7 日起產生取消費",
+      "detail": "捷特旅行（ジェット旅行）九重日歸巴士最少成團 20 人（未成團將事前通知）；2026–27 季取消豊後中村站上下車且僅由福岡博多／基山／九重 IC 發車；取消費於出發前 7 日起算（租借裝備於前 3 日起算），另本季套票不含免費課程。",
+      "source_url": "https://www.jet-ryokou.com/snow/kuju/"
+    },
+    {
+      "severity": "low",
+      "applies_to": "全方案共通",
+      "tag": "IC 卡押金內含",
+      "title": "所有纜車票價皆已內含 ¥500 IC 卡押金，離場退卡領回現金",
+      "detail": "九重森林公園所有纜車套票（含捷特旅行套票）售價皆已包含 ¥500 IC 卡保證金，滑完投入返還機立即退回 ¥500 現金（例：平日 8 小時 ¥6,500 退卡後實付 ¥6,000）。",
+      "source_url": "https://www.kujyuski.co.jp/price"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "【19–22 歲限定】雪マジ 1 日券 ¥0（季內限 2 次）",
+      "platform": "九重官網（じゃらん 雪マジ！）",
+      "min_price_jpy": "¥0/日 19-22歲",
+      "deal_tag": "限定",
+      "condition": "適用對象：2004/4/2–2008/4/1 出生者（須註冊じゃらん マジ部並出示證件正本）；適用日期：2027/2/26 前限平日、3/1 起含週末假日；使用限制：限自備雪具或租雪場官方雪具（外部租借不適用），現場另付押金 ¥500（歸還退還）",
+      "url": "https://www.kujyuski.co.jp/media-contents/159",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】線上 Webket／窗口 8 小時套票：平日 ¥6,500／假日 ¥7,000（已含 ¥500 押金）",
+      "platform": "九重官網（線上／窗口同價）",
+      "min_price_jpy": "¥6,500/日",
+      "deal_tag": "原價",
+      "condition": "線上免排隊：Webket 線上刷卡／PayPay 購票取得 QR Code，現場 SKIOSK 自動機取卡免排隊（已有當季舊卡可線上儲值）；押金說明：售價已含 ¥500 IC 卡押金（歸還退還，實付平日 ¥6,000／假日 ¥6,500）；其他票種：4 小時平日 ¥5,500／假日 ¥6,000、假日終日長時券 ¥7,500（限夜滑日）、純入場 ¥2,500；兒童票價：小學生 8 小時平日 ¥3,500／假日 ¥4,000",
+      "url": "https://www.kujyuski.co.jp/price",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "九重森林公園官方交通與免費接駁頁",
+      "url": "https://www.kujyuski.co.jp/facility/access",
+      "check_type": "diff"
+    },
+    {
+      "label": "九重森林公園官方纜車票價頁",
+      "url": "https://www.kujyuski.co.jp/price",
+      "check_type": "diff"
+    },
+    {
+      "label": "捷特旅行 福岡發九重日歸巴士頁",
+      "url": "https://www.jet-ryokou.com/snow/kuju/",
+      "check_type": "diff"
+    }
+  ]
+}

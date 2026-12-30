@@ -16,6 +16,7 @@ const isCitiesActive = currentPath.startsWith('/cities');
         href="/"
         class={`nav-tab ${isResortsActive ? 'nav-tab--active' : ''}`}
         aria-current={isResortsActive ? 'page' : undefined}
+        data-nav-tab="resorts"
       >
         雪場交通
       </a>
@@ -23,6 +24,7 @@ const isCitiesActive = currentPath.startsWith('/cities');
         href="/cities/"
         class={`nav-tab ${isCitiesActive ? 'nav-tab--active' : ''}`}
         aria-current={isCitiesActive ? 'page' : undefined}
+        data-nav-tab="cities"
       >
         城市出發
       </a>
@@ -32,6 +34,20 @@ const isCitiesActive = currentPath.startsWith('/cities');
     </nav>
   </div>
 </header>
+
+<script>
+  const navParams = new URLSearchParams(window.location.search);
+  if (window.location.pathname.startsWith('/resorts') && navParams.get('city')) {
+    const resortsTab = document.querySelector<HTMLAnchorElement>('[data-nav-tab="resorts"]');
+    const citiesTab = document.querySelector<HTMLAnchorElement>('[data-nav-tab="cities"]');
+    if (resortsTab && citiesTab) {
+      resortsTab.classList.remove('nav-tab--active');
+      resortsTab.removeAttribute('aria-current');
+      citiesTab.classList.add('nav-tab--active');
+      citiesTab.setAttribute('aria-current', 'page');
+    }
+  }
+</script>
 
 <style>
   .site-header {

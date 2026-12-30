@@ -11,42 +11,41 @@ interface Props {
 const { status, lastVerified, compact = false } = Astro.props;
 const dateText = formatVerifiedDate(lastVerified);
 const statusLabel = STATUS_LABELS[status];
-const compactLabel =
-  status === 'verified' && lastVerified ? `已核對・${lastVerified}` : statusLabel;
+const isVerifiedWithDate = status === 'verified' && Boolean(lastVerified);
+const badgeLabel = isVerifiedWithDate ? `已核對・${lastVerified}` : statusLabel;
+const tooltipText = isVerifiedWithDate
+  ? `站長已實查核對（${dateText}）`
+  : '目前為 AI 彙整資料，尚未經站長人工覆核，出發前請以各官網為準';
 ---
 
-{compact ? (
-  <span
-    class={`badge badge--${status}`}
-    title={`最後確認日期：${dateText}`}
-  >
-    {compactLabel}
-  </span>
-) : (
-  <div class="verify-inline">
-    <span class={`badge badge--${status}`}>
-      {statusLabel}
-    </span>
-    <span class={`verify-date ${!lastVerified ? 'verify-date--empty' : ''}`}>
-      最後確認：<strong>{dateText}</strong>
-    </span>
-  </div>
-)}
+<span
+  class={`badge badge--${status} ${!compact ? 'badge--header' : ''}`}
+  title={tooltipText}
+>
+  {status === 'ai_draft' && <span class="badge__dot badge__dot--warn" aria-hidden="true"></span>}
+  {status === 'verified' && <span class="badge__check" aria-hidden="true">✓</span>}
+  <span>{badgeLabel}</span>
+</span>
 
 <style>
-  .verify-inline {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .verify-date {
+  .badge--header {
+    padding: 0.24rem 0.72rem;
     font-size: 0.78rem;
-    color: var(--text-secondary);
   }
 
-  .verify-date--empty strong {
-    color: var(--amber-text);
+  .badge__dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .badge__dot--warn {
+    background-color: #dc2626;
+  }
+
+  .badge__check {
+    font-weight: 900;
+    line-height: 1;
   }
 </style>

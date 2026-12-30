@@ -125,6 +125,12 @@ content:
               label: 廣島站
             - value: hiroshima_bus_center
               label: 廣島巴士中心
+            - value: fukuoka_hakata
+              label: 福岡博多
+            - value: kokura_station
+              label: 小倉站
+            - value: bungo_nakamura_station
+              label: JR 豊後中村站
             - value: koriyama_station
               label: 郡山站
             - value: aizuwakamatsu_station

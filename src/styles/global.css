@@ -114,9 +114,9 @@ main {
 }
 
 .badge--ai_draft {
-  background-color: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent);
+  background-color: var(--red-bg);
+  border-color: #fca5a5;
+  color: var(--red-text);
 }
 
 .tag {

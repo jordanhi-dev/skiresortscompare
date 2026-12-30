@@ -19,33 +19,43 @@
     "廣島直達巴士"
   ],
   "access_type": [
-    "bus_package"
+    "bus_package",
+    "route_bus"
   ],
   "departure_hubs": [
+    "hiroshima_station",
+    "fukuoka_hakata",
     "hiroshima_bus_center",
-    "hiroshima_station"
+    "kokura_station"
   ],
   "last_verified": null,
   "official_url": "https://www.megahira.co.jp/ski/",
   "budget_summary": [
     {
-      "label": "最省直達",
+      "label": "最省方案",
+      "mode": "public_transit",
+      "total_jpy": "¥6,560–¥8,560",
+      "breakdown": "JR＋兩段公車來回 ¥1,760 ＋ 1 日券 ¥4,800–¥6,800"
+    },
+    {
+      "label": "滑雪巴士團",
       "mode": "tour_bus",
       "total_jpy": "¥10,000–¥11,300",
-      "breakdown": "廣交來回（含 1 日券） ¥10,000–¥11,300"
+      "breakdown": "廣交來回（含雪票） ¥10,000–¥11,300"
     }
   ],
   "bus_packages": [
     {
       "provider": "廣交觀光滑雪專車・女鹿平線",
       "provider_sub": "広交観光 スノーライナー",
-      "badge": "免轉乘直達・含入場費划算",
+      "badge": "免轉乘直達・套票最划算",
       "scope_label": "廣交觀光滑雪專車",
       "departure_point": "廣島站新幹線口・廣島巴士中心（SOGO 3F）・古市站下 → 女鹿平",
-      "price_range_jpy": "¥10,000–¥11,300（含票）／¥7,500（純車資）",
+      "price_range_jpy": "¥10,000–¥11,300（含雪票）／¥7,500（純車資）",
+      "price_detail": "含雪票 S ¥10,000／A ¥10,600／B ¥11,300｜純車資 ¥7,500",
       "includes_lift_pass": true,
       "includes_rental": false,
-      "availability_note": "最大優點：廣島唯一免轉乘直達，含票套票已內含 ¥600 入場費（換算雪票最低 ¥2,500），平日另享租借折 ¥1,000；公休與成團：每週二公休（12/29・2/23 營業），最少 25 人成團；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
+      "availability_note": "最大優點：廣島唯一免轉乘直達，換算 1 日券只要 ¥2,500 起；公休與成團：每週二公休（12/29・2/23 營業），最少 25 人成團；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
       "schedule_groups": [
         {
           "label": "假日・12/29–1/3",
@@ -61,13 +71,145 @@
             { "dir": "out", "via": "滑雪專車", "time": "08:45 → 10:30", "route": "廣島站 → 女鹿平" },
             { "dir": "back", "via": "滑雪專車", "time": "16:30 → 18:10", "route": "女鹿平 → 廣島站" }
           ],
-          "note": "停靠：巴士中心（去 09:00／回 18:30）、古市站下；每週二公休（12/29・2/23 營業）"
+          "note": "停靠：巴士中心（去 09:00／回 18:30）、古市站下"
         }
       ],
-      "schedule_note": "票價分級：含票 S ¥10,000／A ¥10,600／B ¥11,300｜純車資 ¥7,500",
+      "schedule_note": "",
       "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55812",
       "info_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html#jikoku",
+      "is_pr": false
+    },
+    {
+      "provider": "捷特旅行朝發日歸巴士・女鹿平線",
+      "provider_sub": "ジェット旅行 朝発日帰り（福岡博多・小倉出發）",
+      "mode": "tour_bus",
+      "badge": "福岡朝發日歸・免睡車上",
+      "scope_label": "捷特旅行朝發巴士",
+      "departure_point": "博多站・小倉・山口大學前 → 女鹿平",
+      "price_range_jpy": "¥11,800–¥16,900（含雪票）／¥8,800（純車資）",
+      "price_detail": "含雪票 ¥11,800–¥16,900（平日特價 ¥11,800／3/13 ¥12,800／假日 ¥16,900）｜全套含租借 ¥16,800–¥21,900｜純車資 ¥8,800（限雪マジ）",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：不搭夜車也能從福岡當日往返直達雪場，平日特價日含雪票僅 ¥11,800；運行日：2026–27 全 7 日（平日特價 1/8・1/18・2/12・2/22、國定假日 1/11・2/11、3/13）；成團與優惠：15 人成團，小倉／山口大學前上車折 ¥500",
+      "schedule_groups": [
+        {
+          "label": "指定 7 日運行（朝發當日來回）",
+          "rows": [
+            { "dir": "out", "via": "朝發專車", "time": "07:00 → 11:00", "route": "博多站 → 女鹿平" },
+            { "dir": "back", "via": "回程專車", "time": "17:00 → 21:00", "route": "女鹿平 → 博多站" }
+          ]
+        }
+      ],
+      "schedule_note": "停靠：小倉（去 08:10／回 19:40）、山口大學前（去 09:30／回 18:30）",
+      "url": "https://www.jet-ryokou.com/snow/hiroshima/",
+      "timetable_url": "https://www.jet-ryokou.com/snow/busmap/",
+      "is_pr": false
+    },
+    {
+      "provider": "奧利安旅遊夜行日歸巴士・女鹿平線",
+      "provider_sub": "オリオンツアー 夜発日帰り（福岡博多・小倉出發）",
+      "mode": "tour_bus",
+      "badge": "福岡夜行日歸・1 人可報",
+      "scope_label": "奧利安旅遊夜行巴士",
+      "departure_point": "博多站筑紫口・小倉站 → 女鹿平",
+      "price_range_jpy": "¥15,000–¥19,900（含雪票）",
+      "price_detail": "含雪票 ¥15,000–¥19,900（依出發日浮動）",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：從福岡博多・小倉前夜出發車中泊，隔天一早進場滑滿全天，1 人即可報名；運行日：每週五六日為主（依官網即時空席日曆為準）",
+      "schedule_groups": [
+        {
+          "label": "週五・週末夜發（車中泊）",
+          "rows": [
+            { "dir": "out", "via": "夜行專車", "time": "22:30 → 翌早", "route": "博多站筑紫口 → 女鹿平" },
+            { "dir": "back", "via": "回程專車", "time": "傍晚 → 晚間", "route": "女鹿平 → 博多站" }
+          ]
+        }
+      ],
+      "schedule_note": "停靠：博多站筑紫口東方飯店 1F LAWSON 前（22:10 集合）、小倉站；確切抵離時刻以出發前方案表為準",
+      "url": "https://yoyaku.orion-tour.co.jp/orion/tourlistSki/?Plan=5&GelandeCd=272&SortType=1&ca=1",
+      "info_url": "https://www.orion-ski.jp/fair/special/kyusyu-higaeri/night_bus_oneday.html",
+      "timetable_url": "https://www.orion-ski.jp/contents/setplace/setplace800/night800/fukuoka-n/fukuoka-hakata-tsukushi-night",
+      "is_pr": false
+    },
+    {
+      "provider": "捷特旅行夜行日歸巴士・女鹿平線",
+      "provider_sub": "ジェット旅行 夜行日帰り（福岡天神・博多・小倉出發）",
+      "mode": "tour_bus",
+      "badge": "福岡夜行直達・可選純車資",
+      "scope_label": "捷特旅行夜行巴士",
+      "departure_point": "福岡天神・博多站・小倉・山口大學前 → 女鹿平",
+      "price_range_jpy": "¥16,800–¥17,800（含雪票）／¥12,800（純車資）",
+      "price_detail": "含雪票 12・3 月 ¥16,800／1・2 月 ¥17,800｜純車資 ¥12,800｜全套含租借 ¥20,800–¥22,800",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "運行日：12/29 及指定週五共 8 日（1/8・15・22、2/5・12・19、3/5）；成團與優惠：20 人成團，小倉／山口大學前上車折 ¥500",
+      "schedule_groups": [
+        {
+          "label": "指定週五夜發（含 12/29）",
+          "rows": [
+            { "dir": "out", "via": "夜行專車", "time": "23:40 → 翌早", "route": "天神 → 女鹿平" },
+            { "dir": "back", "via": "回程專車", "time": "16:30 → 21:20", "route": "女鹿平 → 博多站" }
+          ]
+        }
+      ],
+      "schedule_note": "停靠：博多站 24:00、小倉 01:10、山口大學前 02:40（12/29 不停山口大學前且回程改 17:30 發車）；回程山口大學前 18:50、小倉 20:10、天神 21:40",
+      "url": "https://www.jet-ryokou.com/snow/hiroshima/",
+      "timetable_url": "https://www.jet-ryokou.com/snow/busmap/",
+      "is_pr": false
+    },
+    {
+      "provider": "JR 山陽線＋廣電 13＋櫻花巴士",
+      "provider_sub": "JR 山陽本線＋広電バス 13号線＋廿日市市 吉和さくらバス",
+      "mode": "public_transit",
+      "badge": "最省錢・1 人可出發免預約",
+      "scope_label": "JR＋廣電佐伯線＋吉和櫻花巴士",
+      "departure_point": "廣島站 → 宮內串戶站 → 佐伯文化中心 → 女鹿平（クヴェーレ吉和）",
+      "price_range_jpy": "¥1,760（JR＋兩段公車來回）",
+      "price_detail": "來回 ¥1,760（單程 JR ¥330＋廣電【13】¥400＋吉和櫻花 ¥150／MOBIRY ¥140）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約且 1 人可出發，廣島站起全程來回僅 ¥1,760；支付方式：JR 與兩段公車皆可用交通系 IC 卡（ICOCA／Suica，PASPY 已停用）",
+      "schedule_groups": [
+        {
+          "label": "假日・12/29–1/3",
+          "rows": [
+            { "dir": "out", "via": "JR 山陽線", "time": "約 22 分", "route": "廣島站 → 宮內串戶站" },
+            { "dir": "", "via": "廣電【13】", "time": "07:40 → 08:13", "route": "宮內串戶站 → 佐伯文化中心" },
+            { "dir": "", "via": "吉和櫻花", "time": "08:25 → 09:08", "route": "佐伯文化中心 → クヴェーレ吉和（女鹿平前）" },
+            { "dir": "back", "via": "吉和櫻花", "time": "17:30 → 18:15", "route": "クヴェーレ吉和（女鹿平前） → 佐伯文化中心" },
+            { "dir": "", "via": "廣電【13】", "time": "18:22 → 18:57", "route": "佐伯文化中心 → 宮內串戶站" },
+            { "dir": "", "via": "JR 山陽線", "time": "約 22 分", "route": "宮內串戶站 → 廣島站" }
+          ],
+          "note": "備用班次：回程另有早班 15:35→16:20 接 16:32→17:07"
+        },
+        {
+          "label": "平日",
+          "rows": [
+            { "dir": "out", "via": "JR 山陽線", "time": "約 22 分", "route": "廣島站 → 宮內串戶站" },
+            { "dir": "", "via": "廣電【13】", "time": "09:43 → 10:16", "route": "宮內串戶站 → 佐伯文化中心" },
+            { "dir": "", "via": "吉和櫻花", "time": "10:30 → 11:13", "route": "佐伯文化中心 → クヴェーレ吉和（女鹿平前）" },
+            { "dir": "back", "via": "吉和櫻花", "time": "17:50 → 18:35", "route": "クヴェーレ吉和（女鹿平前） → 佐伯文化中心" },
+            { "dir": "", "via": "廣電【13】", "time": "18:42 → 19:17", "route": "佐伯文化中心 → 宮內串戶站" },
+            { "dir": "", "via": "JR 山陽線", "time": "約 22 分", "route": "宮內串戶站 → 廣島站" }
+          ],
+          "note": "備用班次：回程另有 15:30 班次與夜滑後 20:25 末班"
+        }
+      ],
+      "schedule_note": "JR 班距：約 10–15 分一班，宮內串戶站出站步行 1 分搭公車",
+      "url": "",
+      "info_url": "https://www.megahira.co.jp/ski/access/#Access-by-public-transit",
+      "timetables": [
+        {
+          "label": "廣電【13】佐伯線時刻表（PDF）",
+          "url": "https://www.hiroden.co.jp/bus/route/timetable/w_no13.pdf"
+        },
+        {
+          "label": "吉和櫻花巴士時刻表（廿日市市官網）",
+          "url": "https://www.city.hatsukaichi.hiroshima.jp/soshiki/118/41922.html"
+        }
+      ],
       "is_pr": false
     }
   ],
@@ -85,8 +227,40 @@
       "applies_to": "廣交觀光滑雪專車",
       "tag": "入場費與租借優惠",
       "title": "選「純巴士（不含雪票）」方案進場須另付 ¥600 入場費",
-      "detail": "女鹿平滑雪場（めがひら）規定 3 歲以上進入雪場皆須入場費 ¥600（單買 1 日券與含票巴士套票已內含）；若改買純巴士 ¥7,500 並自備其他票券，進場時須另確認是否含入場費；另平日參團可享現場雪具／雪衣租借折價 ¥1,000（限平日，現場直接申辦）",
+      "detail": "女鹿平滑雪場（めがひら）規定 3 歲以上進入雪場皆須入場費 ¥600（單買 1 日券與含雪票巴士套票已內含）；若改買純巴士 ¥7,500 並自備其他票券，進場時須另確認是否含入場費；另平日參團可享現場雪具／雪衣租借折扣 ¥1,000（限平日，現場直接申辦）",
       "source_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/megahira/index.html#ryokoudaikin"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "捷特旅行朝發巴士",
+      "tag": "指定日與成團門檻",
+      "title": "全季僅運行 7 日，最少 15 人成團且回程不含泡湯",
+      "detail": "捷特旅行（ジェット旅行）朝發女鹿平線僅於 1/8、1/11、1/18、2/11、2/12、2/22、3/13 運行（12/19 停開）；最少 15 人成團（未成團前 3 日通知）；11:00 抵達雪場、17:00 準時發車返博多，不含回程日歸溫泉行程。",
+      "source_url": "https://www.jet-ryokou.com/snow/hiroshima/"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "奧利安旅遊夜行巴士",
+      "tag": "博多集合點與準時發車",
+      "title": "博多站筑紫口 22:10 集合、22:30 準時發車，逾時不候",
+      "detail": "集合處位於博多站筑紫口東方飯店福岡 1F LAWSON 超商前（オリエンタルホテル福岡 1F ローソン前）；逾時視同放棄行程且不會個別致電通知，建議提前抵達。",
+      "source_url": "https://www.orion-ski.jp/contents/setplace/setplace800/night800/fukuoka-n/fukuoka-hakata-tsukushi-night"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "捷特旅行夜行巴士",
+      "tag": "無廁所與成團門檻",
+      "title": "夜行車上無廁所（途中停休息站），最少 20 人成團",
+      "detail": "包車車內無廁所，途中於休息站停靠如廁；最少 20 人成團（未成團前 3 日通知）；若選純車資 ¥12,800 自備票券，須另確認是否含女鹿平入場費 ¥600。",
+      "source_url": "https://www.jet-ryokou.com/snow/hiroshima/"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "JR＋廣電佐伯線＋吉和櫻花巴士",
+      "tag": "轉乘 2 次與平日班次",
+      "title": "全程須轉乘 2 次（勿搭五日市行 JR），平日最快 11:13 才抵雪場",
+      "detail": "從廣島站搭 JR 山陽本線須搭往岩國／大野浦方向（勿搭終點前一站的「五日市行」），於宮內串戶站下車步行 1 分轉廣電【13】，再於佐伯文化中心轉吉和櫻花巴士（吉和さくらバス）；平日首班 07:30 櫻花巴士無前段廣電銜接，最快 11:13 才抵雪場；假日與 12/29–1/3 可 09:08 進場；雪場每週二公休（12/29・2/23 營業）；積雪時吉和櫻花巴士部分區間改走國道 186 號但不影響女鹿平上下車",
+      "source_url": "https://www.city.hatsukaichi.hiroshima.jp/soshiki/118/41922.html"
     },
     {
       "severity": "high",
@@ -111,7 +285,7 @@
       "platform": "廣交觀光滑雪專車（広交観光 Snow Liner）",
       "min_price_jpy": "¥2,500/日 換算",
       "deal_tag": "限定",
-      "condition": "價差換算：較純車資 ¥7,500 僅加 ¥2,500–¥3,800（省 ¥2,500–¥3,800）；內含項目：已含 ¥600 入場費；平日特典：現場雪具／雪衣租借折 ¥1,000；週六兒童日（子どもデー）：小學生含票套票 ¥7,500",
+      "condition": "價差換算：較純車資 ¥7,500 僅加 ¥2,500–¥3,800（省 ¥2,500–¥3,800）；內含項目：已含 ¥600 入場費；平日特典：現場雪具／雪衣租借折扣 ¥1,000；週六兒童日（子どもデー）：小學生含雪票套票 ¥7,500",
       "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55812",
       "is_pr": false
     },
@@ -153,6 +327,26 @@
     {
       "label": "廣交觀光滑雪專車（Snow Liner）乘車處說明",
       "url": "https://www.hiroko-group.co.jp/kanko/ski-bus/noriba.html",
+      "check_type": "diff"
+    },
+    {
+      "label": "捷特旅行 福岡發廣島滑雪巴士頁",
+      "url": "https://www.jet-ryokou.com/snow/hiroshima/",
+      "check_type": "diff"
+    },
+    {
+      "label": "奧利安旅遊 九州夜發日歸專頁",
+      "url": "https://www.orion-ski.jp/fair/special/kyusyu-higaeri/night_bus_oneday.html",
+      "check_type": "diff"
+    },
+    {
+      "label": "廣電巴士【13】佐伯（津田）線路線與時刻表頁",
+      "url": "https://www.hiroden.co.jp/bus/route/w-13.html",
+      "check_type": "diff"
+    },
+    {
+      "label": "廿日市市 吉和櫻花巴士官方頁（時刻表與跨年公告）",
+      "url": "https://www.city.hatsukaichi.hiroshima.jp/soshiki/118/41922.html",
       "check_type": "diff"
     }
   ]

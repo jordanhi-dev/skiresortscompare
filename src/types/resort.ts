@@ -61,6 +61,8 @@ export interface BusPackage {
   scope_label?: string;
   departure_point: string;
   price_range_jpy: string | null;
+  /** 展開詳情列「票價」欄專用明細（例：各段單程拆解、套票原價對比、S/A/B 分級價與純車資） */
+  price_detail?: string;
   includes_lift_pass: boolean | null;
   includes_rental: boolean | null;
   availability_note: string;

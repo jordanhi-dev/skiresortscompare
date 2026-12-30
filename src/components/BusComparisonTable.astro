@@ -1,8 +1,14 @@
 ---
 import type { BusPackage, GotchaItem, TransportMode } from '../types/resort';
 import { splitRouteChunks } from '../lib/format';
-import { resolveTransportMode } from '../lib/resorts';
-import ExternalLink from './ExternalLink.astro';
+import {
+  getCompactProviderTitle,
+  resolveCompactBusPrice,
+  resolveDepartureOrigin,
+  resolveTransportMode,
+  resolveTripTiming,
+  type DepartureOriginInfo,
+} from '../lib/resorts';
 import FormattedList from './FormattedList.astro';
 import InlineTokens from './InlineTokens.astro';
 import ScheduleCard from './ScheduleCard.astro';
@@ -14,30 +20,6 @@ interface Props {
 }
 
 const { packages, gotchas = [] } = Astro.props;
-
-interface ParsedPrice {
-  prefix: string;
-  amount: string;
-  unit: string;
-}
-
-/** 將「¥11,600（含票）／¥8,000（純車資）」拆成結構化多行，讓數字大字對齊、¥ 與單位縮小 */
-function parsePriceLines(price: string | null): ParsedPrice[] {
-  if (!price || !price.trim()) return [];
-  return price
-    .split(/[／/]/)
-    .map((raw) => raw.trim())
-    .filter(Boolean)
-    .map((seg) => {
-      const m = seg.match(/^([^\d¥]*)(¥)?([\d,]+(?:\s*[–—-]\s*¥?[\d,]+)?)(.*)$/);
-      if (!m) return { prefix: '', amount: seg, unit: '' };
-      return {
-        prefix: (m[1] ?? '').trim() + (m[2] ?? ''),
-        amount: m[3].replace(/¥/g, '¥').trim(),
-        unit: (m[4] ?? '').trim(),
-      };
-    });
-}
 
 function renderIncludePill(val: boolean | null | undefined, label: string) {
   if (val === true) return { cls: 'inc-pill inc-pill--yes', text: `✓ 含${label}` };
@@ -59,14 +41,54 @@ function resolveBookingLabel(pkg: BusPackage): string {
   return '前往預約';
 }
 
+/** 擷取跨城市路線的重要中途大站（例：福岡線經小倉／山口），讓小倉旅客免展開就能一眼識別 */
+function getViaStopTag(pkg: BusPackage, origin: DepartureOriginInfo): string {
+  const originPart = (pkg.departure_point ?? '').split(/[→⇔]/)[0] ?? '';
+  if (origin.id === 'fukuoka' && /小倉/.test(originPart)) {
+    return /山口/.test(originPart) ? '經小倉・山口' : '經小倉';
+  }
+  return '';
+}
+
+/** 表格列精簡特色文字：左欄已標示出發城市與朝發／夜行時，省略重複前綴保持單行 */
+function getCompactBadge(
+  badge: string | undefined,
+  origin: DepartureOriginInfo,
+  timing: { label: string; kind: 'night' | 'morning' } | null
+): string {
+  if (!badge) return '';
+  let text = badge.trim();
+  if (timing) {
+    text = text
+      .replace(new RegExp(`^${origin.short}${timing.label}(?:日歸)?[・、]?`), '')
+      .trim();
+  }
+  return text || badge.trim();
+}
+
 const classified = packages.map((pkg, idx) => ({
   pkg,
   idx,
   mode: resolveTransportMode(pkg),
+  origin: resolveDepartureOrigin(pkg),
+  timing: resolveTripTiming(pkg),
 }));
 
 const tourPackages = classified.filter((c) => c.mode === 'tour_bus');
 const transitPackages = classified.filter((c) => c.mode === 'public_transit');
+
+function buildOriginFilters(items: typeof classified) {
+  const map = new Map<string, { info: DepartureOriginInfo; count: number }>();
+  for (const item of items) {
+    const existing = map.get(item.origin.id);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      map.set(item.origin.id, { info: item.origin, count: 1 });
+    }
+  }
+  return Array.from(map.values());
+}
 
 // Default to whichever mode the first recommended package belongs to
 const defaultMode: TransportMode =
@@ -107,11 +129,14 @@ const defaultMode: TransportMode =
     <!-- Mode Panels -->
     {(['tour_bus', 'public_transit'] as TransportMode[]).map((modeKey) => {
       const items = modeKey === 'tour_bus' ? tourPackages : transitPackages;
+      const originFilters = buildOriginFilters(items);
+      const showOriginFilter = originFilters.length >= 2;
       const isDefault = modeKey === defaultMode;
+      const autoOpenSingle = items.length === 1;
 
       return (
         <div
-          class="plan-list"
+          class="mode-panel"
           role="tabpanel"
           data-mode-panel={modeKey}
           hidden={!isDefault}
@@ -129,153 +154,289 @@ const defaultMode: TransportMode =
               )}
             </div>
           ) : (
-            items.map(({ pkg, idx }) => {
-              const hasBooking = Boolean(pkg.url?.trim());
-              const infoUrl = pkg.info_url?.trim() || '';
-              const timetableLinks =
-                pkg.timetables && pkg.timetables.length > 0
-                  ? pkg.timetables.filter((item) => Boolean(item.url?.trim()))
-                  : pkg.timetable_url?.trim()
-                    ? [{ label: '時刻表', url: pkg.timetable_url.trim() }]
-                    : [];
-              const hasSecondaryLinks = timetableLinks.length > 0 || Boolean(infoUrl);
-              const priceLines = parsePriceLines(pkg.price_range_jpy);
-              const liftPill = renderIncludePill(pkg.includes_lift_pass, '雪票');
-              const rentalPill = renderIncludePill(pkg.includes_rental, '租借');
-              const hasSchedule =
-                Boolean(pkg.schedule_groups && pkg.schedule_groups.length > 0) ||
-                Boolean(pkg.schedule_summary?.trim());
-              const attachedGotchas = pkg.scope_label
-                ? gotchas.filter((g) => g.applies_to === pkg.scope_label)
-                : [];
-
-              return (
-                <article class="plan-card" id={`plan-${idx}`} data-plan-idx={idx}>
-                  <div class="plan-card__top">
-                    <div class="plan-card__body">
-                      <div class="plan-card__head">
-                        <div class="plan-card__pills">
-                          {pkg.badge && <span class="feature-pill">{pkg.badge}</span>}
-                          <span class={liftPill.cls}>{liftPill.text}</span>
-                          <span class={rentalPill.cls}>{rentalPill.text}</span>
-                        </div>
-                        <div class="plan-card__titles">
-                          <h3 class="plan-card__title">{pkg.provider}</h3>
-                          {pkg.provider_sub?.trim() && (
-                            <p class="plan-card__sub">
-                              <InlineTokens text={pkg.provider_sub} highlight={false} />
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div class="plan-card__route">
-                        <span class="route-badge">路線</span>
-                        <span class="route-text">
-                          {pkg.departure_point ? (
-                            splitRouteChunks(pkg.departure_point).map((chunk) => (
-                              <span class="route-chunk">
-                                {chunk.sep && (
-                                  <span class={chunk.sep.includes('→') || chunk.sep.includes('⇔') ? 'route-chunk__arrow' : 'route-chunk__dot'}>
-                                    {chunk.sep}
-                                  </span>
-                                )}
-                                <span>{chunk.text}</span>
-                              </span>
-                            ))
-                          ) : (
-                            '待核對'
-                          )}
-                        </span>
-                      </div>
-
-                      {/* Structured Schedule Card with Day-Type Toggle & Aligned Times */}
-                      {hasSchedule && (
-                        <ScheduleCard
-                          groups={pkg.schedule_groups}
-                          note={pkg.schedule_note}
-                          fallbackSummary={pkg.schedule_summary}
-                          timetableLinks={timetableLinks}
-                          infoUrl={infoUrl}
-                        />
-                      )}
-
-                      {/* If no schedule exists yet, still show quiet secondary links */}
-                      {!hasSchedule && hasSecondaryLinks && (
-                        <div class="inline-timetable-links">
-                          {timetableLinks.map((tt) => (
-                            <a
-                              href={tt.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="text-ext-link"
-                            >
-                              {formatTimetableText(tt.label, tt.url)} ↗
-                            </a>
-                          ))}
-                          {infoUrl && (
-                            <a
-                              href={infoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="text-ext-link"
-                            >
-                              查看方案說明 ↗
-                            </a>
-                          )}
-                        </div>
-                      )}
-
-                      {pkg.availability_note?.trim() && (
-                        <div class="plan-card__notes">
-                          <FormattedList text={pkg.availability_note} compact={true} />
-                        </div>
-                      )}
-                    </div>
-
-                    <aside class="plan-card__aside">
-                      <div class="price-box">
-                        <span class="price-box__label">參考價</span>
-                        {priceLines.length === 0 ? (
-                          <span class="tbd-chip">待核對</span>
-                        ) : (
-                          <div class="price-lines">
-                            {priceLines.map((p, i) => (
-                              <div class={i === 0 ? 'price-row price-row--main' : 'price-row price-row--sub'}>
-                                {p.prefix && <span class="price-unit">{p.prefix}</span>}
-                                <span class="price-num">{p.amount}</span>
-                                {p.unit && <span class="price-unit">{p.unit}</span>}
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      <div class="plan-card__actions">
-                        {hasBooking ? (
-                          <ExternalLink
-                            label={resolveBookingLabel(pkg)}
-                            url={pkg.url}
-                            isPr={pkg.is_pr}
-                          />
-                        ) : (
-                          <span class="no-reserve-pill">免預約・現場搭車</span>
-                        )}
-                      </div>
-                    </aside>
+            <>
+              {/* Per-Tab Departure Origin Filter Pills (auto-shown when >= 2 origins exist) */}
+              {showOriginFilter && (
+                <div class="origin-filter" role="group" aria-label="依出發地篩選">
+                  <span class="origin-filter__label">出發地</span>
+                  <div class="origin-filter__pills">
+                    <button
+                      type="button"
+                      class="origin-pill is-active"
+                      data-origin-pill=""
+                      aria-pressed="true"
+                    >
+                      <span>全部</span>
+                      <span class="origin-pill__count">{items.length}</span>
+                    </button>
+                    {originFilters.map(({ info, count }) => (
+                      <button
+                        type="button"
+                        class="origin-pill"
+                        data-origin-pill={info.id}
+                        aria-pressed="false"
+                      >
+                        <span>{info.label}</span>
+                        <span class="origin-pill__count">{count}</span>
+                      </button>
+                    ))}
                   </div>
+                </div>
+              )}
 
-                  {/* Per-plan gotchas as compact 1-line expandable alert strips */}
-                  {attachedGotchas.length > 0 && (
-                    <div class="plan-alerts">
-                      {attachedGotchas.map((item) => (
-                        <ShuttleTrapCard gotcha={item} compact={true} />
-                      ))}
-                    </div>
-                  )}
-                </article>
-              );
-            })
+              {/* Progressive-Disclosure 4-Column Comparison Table (aligned with TicketDealsTable) */}
+              <div class="plan-table" role="region" aria-label="交通方案比價清單">
+                <div class="plan-head" aria-hidden="true">
+                  <span>出發地</span>
+                  <span>方案</span>
+                  <span class="plan-head__price">參考價</span>
+                  <span class="plan-head__act">動作</span>
+                </div>
+
+                <div class="plan-rows">
+                  {items.map(({ pkg, idx, origin, timing }) => {
+                    const hasBooking = Boolean(pkg.url?.trim());
+                    const infoUrl = pkg.info_url?.trim() || '';
+                    const timetableLinks =
+                      pkg.timetables && pkg.timetables.length > 0
+                        ? pkg.timetables.filter((item) => Boolean(item.url?.trim()))
+                        : pkg.timetable_url?.trim()
+                          ? [{ label: '時刻表', url: pkg.timetable_url.trim() }]
+                          : [];
+                    const hasSecondaryLinks = timetableLinks.length > 0 || Boolean(infoUrl);
+                    const summaryPrice = resolveCompactBusPrice(pkg);
+                    const detailPriceText =
+                      pkg.price_detail?.trim() ||
+                      (summaryPrice?.showFullInDetail ? summaryPrice.fullText : '');
+                    const liftPill = renderIncludePill(pkg.includes_lift_pass, '雪票');
+                    const rentalPill = renderIncludePill(pkg.includes_rental, '租借');
+                    const hasSchedule =
+                      Boolean(pkg.schedule_groups && pkg.schedule_groups.length > 0) ||
+                      Boolean(pkg.schedule_summary?.trim());
+                    const attachedGotchas = pkg.scope_label
+                      ? gotchas.filter((g) => g.applies_to === pkg.scope_label)
+                      : [];
+                    const displayTitle = getCompactProviderTitle(pkg.provider);
+                    const displayBadge = getCompactBadge(pkg.badge, origin, timing);
+                    const viaStopTag = getViaStopTag(pkg, origin);
+                    const panelId = `plan-detail-${idx}`;
+
+                    return (
+                      <article
+                        class={`plan-row ${autoOpenSingle ? 'is-open' : ''}`}
+                        id={`plan-${idx}`}
+                        data-plan-row
+                        data-plan-idx={idx}
+                        data-origin={origin.id}
+                      >
+                        {/* Compact 4-Column Summary Row */}
+                        <div class="plan-summary">
+                          <div class="plan-col-origin">
+                            <span class={`origin-chip origin-chip--${origin.tone}`}>
+                              {origin.short}
+                            </span>
+                            {timing && (
+                              <span class={`timing-chip timing-chip--${timing.kind}`}>
+                                {timing.label}
+                              </span>
+                            )}
+                          </div>
+
+                          <div class="plan-col-main">
+                            <h3 class="plan-summary__title">
+                              <InlineTokens text={displayTitle} highlight={false} />
+                            </h3>
+                            <div class="plan-summary__chips">
+                              <span class={liftPill.cls}>{liftPill.text}</span>
+                              {viaStopTag && <span class="via-chip">{viaStopTag}</span>}
+                              {pkg.includes_rental === true && (
+                                <span class={rentalPill.cls}>{rentalPill.text}</span>
+                              )}
+                              {displayBadge && <span class="feature-tag">{displayBadge}</span>}
+                            </div>
+                          </div>
+
+                          <div class="plan-col-price">
+                            {!summaryPrice ? (
+                              <span class="tbd-chip">待核對</span>
+                            ) : (
+                              <span class="price-main">
+                                {summaryPrice.prefix && (
+                                  <span class="price-yen">{summaryPrice.prefix}</span>
+                                )}
+                                <span class="price-num">{summaryPrice.num}</span>
+                                {summaryPrice.suffix && (
+                                  <span class="price-suffix">{summaryPrice.suffix}</span>
+                                )}
+                              </span>
+                            )}
+                          </div>
+
+                          <div class="plan-col-actions">
+                            <button
+                              type="button"
+                              class="plan-detail-btn"
+                              data-plan-toggle
+                              aria-expanded={autoOpenSingle ? 'true' : 'false'}
+                              aria-controls={panelId}
+                            >
+                              <svg
+                                class="plan-help-icon"
+                                width="14"
+                                height="14"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" />
+                                <path
+                                  d="M6.25 6.35a1.85 1.85 0 0 1 3.55.72c0 1.05-1.3 1.4-1.65 2.08a1.2 1.2 0 0 0-.15.55"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"
+                                  stroke-linecap="round"
+                                />
+                                <circle cx="8" cy="11.75" r="0.85" fill="currentColor" />
+                              </svg>
+                              <span data-plan-toggle-text>
+                                {autoOpenSingle ? '收合' : '詳情'}
+                              </span>
+                            </button>
+
+                            {hasBooking ? (
+                              <span class="plan-go-wrap">
+                                <a
+                                  href={pkg.url}
+                                  target="_blank"
+                                  rel={
+                                    pkg.is_pr
+                                      ? 'sponsored noopener noreferrer'
+                                      : 'noopener noreferrer'
+                                  }
+                                  class="plan-go-btn"
+                                >
+                                  {resolveBookingLabel(pkg)} ↗
+                                </a>
+                                {pkg.is_pr && (
+                                  <span class="pr-tag" title="聯盟行銷／PR 連結">[PR]</span>
+                                )}
+                              </span>
+                            ) : (
+                              <span class="no-reserve-pill">免預約</span>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Full-Width Expandable Detail Drawer (Route + Schedule + Notes + Alerts) */}
+                        <div
+                          id={panelId}
+                          class="plan-detail"
+                          data-plan-panel
+                          hidden={!autoOpenSingle}
+                        >
+                          <div class="plan-detail__meta">
+                            {pkg.badge && !autoOpenSingle && (
+                              <span class="feature-pill">{pkg.badge}</span>
+                            )}
+                            {pkg.includes_rental !== true && (
+                              <span class={rentalPill.cls}>{rentalPill.text}</span>
+                            )}
+                            {pkg.provider_sub?.trim() && (
+                              <span class="plan-detail__sub">
+                                <InlineTokens text={pkg.provider_sub} highlight={false} />
+                              </span>
+                            )}
+                          </div>
+
+                          {detailPriceText && (
+                            <div class="plan-detail__price">
+                              <span class="route-badge">票價</span>
+                              <span class="detail-price-text">
+                                <InlineTokens text={detailPriceText} />
+                              </span>
+                            </div>
+                          )}
+
+                          <div class="plan-detail__route">
+                            <span class="route-badge">路線</span>
+                            <span class="route-text">
+                              {pkg.departure_point ? (
+                                splitRouteChunks(pkg.departure_point).map((chunk) => (
+                                  <span class="route-chunk">
+                                    {chunk.sep && (
+                                      <span
+                                        class={
+                                          chunk.sep.includes('→') || chunk.sep.includes('⇔')
+                                            ? 'route-chunk__arrow'
+                                            : 'route-chunk__dot'
+                                        }
+                                      >
+                                        {chunk.sep}
+                                      </span>
+                                    )}
+                                    <span>{chunk.text}</span>
+                                  </span>
+                                ))
+                              ) : (
+                                '待核對'
+                              )}
+                            </span>
+                          </div>
+
+                          {hasSchedule && (
+                            <ScheduleCard
+                              groups={pkg.schedule_groups}
+                              note={pkg.schedule_note}
+                              fallbackSummary={pkg.schedule_summary}
+                              timetableLinks={timetableLinks}
+                              infoUrl={infoUrl}
+                            />
+                          )}
+
+                          {!hasSchedule && hasSecondaryLinks && (
+                            <div class="inline-timetable-links">
+                              {timetableLinks.map((tt) => (
+                                <a
+                                  href={tt.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="text-ext-link"
+                                >
+                                  {formatTimetableText(tt.label, tt.url)} ↗
+                                </a>
+                              ))}
+                              {infoUrl && (
+                                <a
+                                  href={infoUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="text-ext-link"
+                                >
+                                  查看方案說明 ↗
+                                </a>
+                              )}
+                            </div>
+                          )}
+
+                          {pkg.availability_note?.trim() && (
+                            <div class="plan-detail__notes">
+                              <FormattedList text={pkg.availability_note} compact={true} />
+                            </div>
+                          )}
+
+                          {attachedGotchas.length > 0 && (
+                            <div class="plan-alerts">
+                              {attachedGotchas.map((item) => (
+                                <ShuttleTrapCard gotcha={item} compact={true} />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
           )}
         </div>
       );
@@ -286,50 +447,243 @@ const defaultMode: TransportMode =
 <script>
   const searchParams = new URLSearchParams(window.location.search);
   const urlMode = searchParams.get('mode');
+  const urlFrom = searchParams.get('from');
   const urlPlan = searchParams.get('plan');
 
   document.querySelectorAll<HTMLElement>('[data-transport-module]').forEach((mod) => {
     const tabs = Array.from(mod.querySelectorAll<HTMLButtonElement>('[data-mode-tab]'));
     const panels = Array.from(mod.querySelectorAll<HTMLElement>('[data-mode-panel]'));
 
-    function activate(target: string) {
+    function setRowOpen(row: HTMLElement, open: boolean) {
+      const btn = row.querySelector<HTMLButtonElement>('[data-plan-toggle]');
+      const panel = row.querySelector<HTMLElement>('[data-plan-panel]');
+      const txt = row.querySelector<HTMLElement>('[data-plan-toggle-text]');
+      if (!btn || !panel) return;
+      row.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      if (txt) txt.textContent = open ? '收合' : '詳情';
+    }
+
+    function activateMode(target: string) {
       tabs.forEach((t) => {
         const active = t.dataset.modeTab === target;
         t.classList.toggle('mode-tab--active', active);
         t.setAttribute('aria-selected', String(active));
       });
-
       panels.forEach((p) => {
         p.hidden = p.dataset.modePanel !== target;
       });
     }
 
-    if (urlMode === 'tour_bus' || urlMode === 'public_transit') {
-      activate(urlMode);
-    }
+    function applyOriginFilter(panelEl: HTMLElement, originId: string) {
+      const pills = Array.from(panelEl.querySelectorAll<HTMLButtonElement>('[data-origin-pill]'));
+      const rows = Array.from(panelEl.querySelectorAll<HTMLElement>('[data-plan-row]'));
 
-    // If a specific plan index was linked (when multiple routes share the same mode), scroll & highlight it
-    if (urlPlan !== null && /^\d+$/.test(urlPlan)) {
-      const targetCard = mod.querySelector<HTMLElement>(`[data-plan-idx="${urlPlan}"]`);
-      if (targetCard) {
-        const parentPanel = targetCard.closest<HTMLElement>('[data-mode-panel]');
-        if (parentPanel?.dataset.modePanel) {
-          activate(parentPanel.dataset.modePanel);
-        }
-        targetCard.classList.add('plan-card--targeted');
-        requestAnimationFrame(() => {
-          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
+      pills.forEach((pill) => {
+        const active = (pill.dataset.originPill ?? '') === originId;
+        pill.classList.toggle('is-active', active);
+        pill.setAttribute('aria-pressed', String(active));
+      });
+
+      const visibleRows: HTMLElement[] = [];
+      rows.forEach((row) => {
+        const match = !originId || row.dataset.origin === originId;
+        row.hidden = !match;
+        if (match) visibleRows.push(row);
+      });
+
+      // Auto-expand when filtered down to 1 item; collapse to compact comparison rows when >= 2
+      if (visibleRows.length === 1) {
+        setRowOpen(visibleRows[0], true);
+      } else {
+        visibleRows.forEach((row) => setRowOpen(row, false));
       }
     }
 
+    function getActiveMode(): string {
+      return tabs.find((t) => t.classList.contains('mode-tab--active'))?.dataset.modeTab ?? '';
+    }
+
+    function getActiveOrigin(panelEl: HTMLElement | undefined): string {
+      if (!panelEl) return '';
+      return (
+        panelEl.querySelector<HTMLButtonElement>('[data-origin-pill].is-active')?.dataset
+          .originPill ?? ''
+      );
+    }
+
+    function emitState(activePlanIdx: number | null, userTriggered: boolean) {
+      const mode = getActiveMode();
+      const activePanel = panels.find((p) => p.dataset.modePanel === mode);
+      const origin = getActiveOrigin(activePanel);
+      window.dispatchEvent(
+        new CustomEvent('transport:statechange', {
+          detail: { mode, origin, activePlanIdx, userTriggered },
+        })
+      );
+    }
+
+    // Bind row expand/collapse toggles
+    mod.querySelectorAll<HTMLElement>('[data-plan-row]').forEach((row) => {
+      const btn = row.querySelector<HTMLButtonElement>('[data-plan-toggle]');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        const nextOpen = !isOpen;
+        setRowOpen(row, nextOpen);
+
+        const parentPanel = row.closest<HTMLElement>('[data-mode-panel]');
+        if (nextOpen) {
+          const idxNum = Number(row.dataset.planIdx);
+          emitState(Number.isFinite(idxNum) ? idxNum : null, true);
+        } else {
+          const otherOpen = parentPanel?.querySelector<HTMLElement>(
+            '[data-plan-row].is-open:not([hidden])'
+          );
+          const otherIdx = otherOpen ? Number(otherOpen.dataset.planIdx) : NaN;
+          emitState(Number.isFinite(otherIdx) ? otherIdx : null, true);
+        }
+      });
+    });
+
+    // Bind per-panel origin filter pills
+    panels.forEach((panelEl) => {
+      panelEl.querySelectorAll<HTMLButtonElement>('[data-origin-pill]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          applyOriginFilter(panelEl, pill.dataset.originPill ?? '');
+          emitState(null, true);
+        });
+      });
+    });
+
+    // Bind mode tabs
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const target = tab.dataset.modeTab;
         if (!target) return;
-        activate(target);
+        activateMode(target);
+        emitState(null, true);
       });
     });
+
+    // Allow right sidebar origin overview cards to filter this transport table
+    window.addEventListener('transport:selectorigin', (ev) => {
+      const customEv = ev as CustomEvent<{ origin?: string }>;
+      const targetOrigin = customEv.detail?.origin ?? '';
+      const visiblePanel = panels.find((p) => !p.hidden);
+
+      if (!targetOrigin) {
+        if (visiblePanel) applyOriginFilter(visiblePanel, '');
+        emitState(null, true);
+        return;
+      }
+
+      const matchingPanel =
+        (visiblePanel?.querySelector(`[data-origin-pill="${CSS.escape(targetOrigin)}"]`)
+          ? visiblePanel
+          : panels.find((p) =>
+              Boolean(p.querySelector(`[data-origin-pill="${CSS.escape(targetOrigin)}"]`))
+            )) ?? null;
+
+      if (matchingPanel) {
+        if (matchingPanel.dataset.modePanel) {
+          activateMode(matchingPanel.dataset.modePanel);
+        }
+        applyOriginFilter(matchingPanel, targetOrigin);
+        emitState(null, true);
+      } else {
+        // Fallback when a single-origin panel doesn't have filter pills: find matching row directly
+        const rowPanel = panels.find((p) =>
+          Boolean(p.querySelector(`[data-plan-row][data-origin="${CSS.escape(targetOrigin)}"]`))
+        );
+        if (rowPanel?.dataset.modePanel) {
+          activateMode(rowPanel.dataset.modePanel);
+          const firstRow = rowPanel.querySelector<HTMLElement>(
+            `[data-plan-row][data-origin="${CSS.escape(targetOrigin)}"]`
+          );
+          const idxNum = firstRow ? Number(firstRow.dataset.planIdx) : NaN;
+          emitState(Number.isFinite(idxNum) ? idxNum : null, true);
+        }
+      }
+    });
+
+    // Deep-link handling: ?mode=&from=&plan=
+    let didDeepLink = false;
+    let deepPlanIdx: number | null = null;
+    const hasExplicitMode = urlMode === 'tour_bus' || urlMode === 'public_transit';
+
+    if (hasExplicitMode) {
+      activateMode(urlMode);
+      didDeepLink = true;
+    }
+
+    if (urlFrom) {
+      const visiblePanel = panels.find((p) => !p.hidden);
+      // When ?mode= is explicitly requested, NEVER hijack into the other tab just because it has origin pills
+      const matchingPanel = hasExplicitMode
+        ? visiblePanel?.querySelector(`[data-origin-pill="${CSS.escape(urlFrom)}"]`)
+          ? visiblePanel
+          : null
+        : (visiblePanel?.querySelector(`[data-origin-pill="${CSS.escape(urlFrom)}"]`)
+            ? visiblePanel
+            : panels.find((p) =>
+                Boolean(p.querySelector(`[data-origin-pill="${CSS.escape(urlFrom)}"]`))
+              )) ?? null;
+
+      if (matchingPanel) {
+        if (matchingPanel.dataset.modePanel) {
+          activateMode(matchingPanel.dataset.modePanel);
+        }
+        applyOriginFilter(matchingPanel, urlFrom);
+        didDeepLink = true;
+      } else if (!hasExplicitMode) {
+        // Fallback when no explicit mode and no origin pills exist: switch to panel containing a row from urlFrom
+        const rowPanel = panels.find((p) =>
+          Boolean(p.querySelector(`[data-plan-row][data-origin="${CSS.escape(urlFrom)}"]`))
+        );
+        if (rowPanel?.dataset.modePanel) {
+          activateMode(rowPanel.dataset.modePanel);
+          didDeepLink = true;
+        }
+      }
+    }
+
+    if (urlPlan !== null && /^\d+$/.test(urlPlan)) {
+      const targetRow = mod.querySelector<HTMLElement>(`[data-plan-idx="${urlPlan}"]`);
+      if (targetRow) {
+        const parentPanel = targetRow.closest<HTMLElement>('[data-mode-panel]');
+        if (parentPanel?.dataset.modePanel) {
+          activateMode(parentPanel.dataset.modePanel);
+        }
+        // If current origin filter hid the target row, reset origin filter to show it
+        if (targetRow.hidden && parentPanel) {
+          applyOriginFilter(parentPanel, '');
+        }
+        setRowOpen(targetRow, true);
+        targetRow.classList.add('plan-row--targeted');
+        deepPlanIdx = Number(urlPlan);
+        didDeepLink = true;
+        requestAnimationFrame(() => {
+          targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    }
+
+    if (didDeepLink) {
+      // Defer one tick so sidebar script has attached its listener; pass urlFrom when panel has no origin pills
+      queueMicrotask(() => {
+        const mode = getActiveMode();
+        const activePanel = panels.find((p) => p.dataset.modePanel === mode);
+        const pillOrigin = getActiveOrigin(activePanel);
+        const effectiveOrigin = pillOrigin || urlFrom || '';
+        window.dispatchEvent(
+          new CustomEvent('transport:statechange', {
+            detail: { mode, origin: effectiveOrigin, activePlanIdx: deepPlanIdx, userTriggered: true },
+          })
+        );
+      });
+    }
   });
 </script>
 
@@ -347,7 +701,7 @@ const defaultMode: TransportMode =
   .transport-module {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.85rem;
   }
 
   /* 2-Way Segmented Control */
@@ -367,7 +721,7 @@ const defaultMode: TransportMode =
     align-items: center;
     justify-content: center;
     gap: 0.2rem 0.45rem;
-    padding: 0.65rem 0.6rem;
+    padding: 0.62rem 0.6rem;
     border: 1px solid transparent;
     border-radius: calc(var(--radius-md) - 3px);
     background-color: transparent;
@@ -432,6 +786,12 @@ const defaultMode: TransportMode =
     color: var(--accent);
   }
 
+  .mode-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
   .mode-empty {
     background-color: var(--bg-surface);
     border: 1px dashed var(--border-default);
@@ -445,94 +805,284 @@ const defaultMode: TransportMode =
     margin: 0;
   }
 
-  .plan-list {
+  /* Per-Tab Departure Origin Filter Bar */
+  .origin-filter {
     display: flex;
-    flex-direction: column;
-    gap: 0.95rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.55rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
   }
 
-  .plan-card {
+  .origin-filter__label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .origin-filter__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .origin-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-page);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .origin-pill:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+    background-color: #ffffff;
+  }
+
+  .origin-pill.is-active {
+    background-color: var(--text-primary);
+    border-color: var(--text-primary);
+    color: #ffffff;
+  }
+
+  .origin-pill__count {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.02rem 0.36rem;
+    border-radius: 999px;
+    background-color: rgba(15, 23, 42, 0.08);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .origin-pill.is-active .origin-pill__count {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  /* Progressive-Disclosure Comparison Table */
+  .plan-table {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    scroll-margin-top: 5rem;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
-  .plan-card--targeted {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.16), var(--shadow-md);
-  }
-
-  .plan-card:hover {
-    border-color: var(--accent-border);
-    box-shadow: var(--shadow-md);
-  }
-
-  .plan-card__top {
-    display: grid;
-    grid-template-columns: 1fr;
+  .plan-head {
+    display: none;
   }
 
   @media (min-width: 680px) {
-    .plan-card__top {
-      grid-template-columns: minmax(0, 1fr) 210px;
+    .plan-head {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 114px 196px;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 1rem;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .plan-head__price {
+      text-align: right;
+    }
+
+    .plan-head__act {
+      text-align: right;
     }
   }
 
-  .plan-card__body {
-    padding: 1.1rem 1.2rem;
+  .plan-rows {
     display: flex;
     flex-direction: column;
-    gap: 0.72rem;
+  }
+
+  .plan-row {
+    border-bottom: 1px solid var(--border-light);
+    scroll-margin-top: 5rem;
+  }
+
+  .plan-row:last-child {
+    border-bottom: none;
+  }
+
+  .plan-row--targeted {
+    box-shadow: inset 3px 0 0 var(--accent);
+    background-color: #f8fbfe;
+  }
+
+  /* Compact 4-Column Summary Row */
+  .plan-summary {
+    padding: 0.8rem 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "origin price"
+      "main main"
+      "actions actions";
+    align-items: center;
+    gap: 0.48rem 0.75rem;
+    transition: background-color 0.14s ease;
+  }
+
+  .plan-summary:hover {
+    background-color: #f9fcff;
+  }
+
+  .plan-row.is-open .plan-summary {
+    background-color: #f8fbfe;
+  }
+
+  @media (min-width: 680px) {
+    .plan-summary {
+      grid-template-columns: 76px minmax(0, 1fr) 114px 196px;
+      grid-template-areas: "origin main price actions";
+      gap: 0.6rem;
+      padding: 0.82rem 1rem;
+    }
+  }
+
+  .plan-col-origin {
+    grid-area: origin;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 680px) {
+    .plan-col-origin {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.22rem;
+    }
+  }
+
+  .plan-col-main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
     min-width: 0;
   }
 
-  .plan-card__head {
+  .plan-summary__chips {
     display: flex;
-    flex-direction: column;
-    gap: 0.42rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
   }
 
-  .plan-card__titles {
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-  }
-
-  .plan-card__title {
+  .plan-summary__title {
     margin: 0;
-    font-size: 1.03rem;
+    font-size: 0.92rem;
     font-weight: 800;
     color: var(--text-primary);
     line-height: 1.38;
     text-wrap: pretty;
   }
 
-  .plan-card__sub {
-    margin: 0;
-    font-size: 0.77rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    line-height: 1.4;
+  .via-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.08rem 0.44rem;
+    border-radius: 5px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    background-color: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    white-space: nowrap;
   }
 
-  .plan-card__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.38rem;
+  .feature-tag {
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Semantic Origin & Timing Chips */
+  .origin-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.48rem;
+    border-radius: 5px;
+    font-size: 0.71rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .origin-chip--sky {
+    background-color: #e0f2fe;
+    color: #0369a1;
+  }
+
+  .origin-chip--indigo {
+    background-color: #e0e7ff;
+    color: #4338ca;
+  }
+
+  .origin-chip--teal {
+    background-color: #ccfbf1;
+    color: #0f766e;
+  }
+
+  .origin-chip--amber {
+    background-color: #fef3c7;
+    color: #b45309;
+  }
+
+  .origin-chip--slate {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+  }
+
+  .timing-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.44rem;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .timing-chip--night {
+    background-color: #1e293b;
+    color: #f8fafc;
+  }
+
+  .timing-chip--morning {
+    background-color: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
   }
 
   .feature-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.14rem 0.56rem;
+    padding: 0.12rem 0.52rem;
     border-radius: 999px;
-    font-size: 0.73rem;
+    font-size: 0.71rem;
     font-weight: 800;
     white-space: nowrap;
     background-color: var(--accent);
@@ -542,9 +1092,9 @@ const defaultMode: TransportMode =
   .inc-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.14rem 0.52rem;
+    padding: 0.1rem 0.48rem;
     border-radius: 999px;
-    font-size: 0.73rem;
+    font-size: 0.71rem;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -567,7 +1117,174 @@ const defaultMode: TransportMode =
     border: 1px solid #fde68a;
   }
 
-  .plan-card__route {
+  /* Price Column (Matches TicketDealsTable single-line rhythm) */
+  .plan-col-price {
+    grid-area: price;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    text-align: right;
+    min-width: 0;
+  }
+
+  .price-main {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.08rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .price-yen {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .price-num {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .price-suffix {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-left: 0.08rem;
+    white-space: nowrap;
+  }
+
+  .plan-detail__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .detail-price-text {
+    min-width: 0;
+  }
+
+  .tbd-chip {
+    display: inline-block;
+    padding: 0.14rem 0.48rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background-color: var(--amber-bg);
+    color: var(--amber-text);
+  }
+
+  /* Actions Column (Aligned 196px with TicketDealsTable) */
+  .plan-col-actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .plan-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.26rem;
+    padding: 0.38rem 0.58rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .plan-detail-btn:hover,
+  .plan-row.is-open .plan-detail-btn {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .plan-row.is-open .plan-detail-btn {
+    background-color: var(--accent-soft);
+  }
+
+  .plan-help-icon {
+    flex-shrink: 0;
+  }
+
+  .plan-go-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .plan-go-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.38rem 0.72rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.14s ease;
+  }
+
+  .plan-go-btn:hover {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+  }
+
+  .no-reserve-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.36rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Full-Width Expandable Detail Drawer */
+  .plan-detail {
+    padding: 0.85rem 1rem 1rem;
+    background-color: #fbfdff;
+    border-top: 1px dashed var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+  }
+
+  .plan-detail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem 0.55rem;
+  }
+
+  .plan-detail__sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .plan-detail__route {
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
@@ -616,7 +1333,6 @@ const defaultMode: TransportMode =
     gap: 0.35rem 0.9rem;
   }
 
-  /* Demoted Secondary Text Link for Official Timetables */
   .text-ext-link {
     display: inline-flex;
     align-items: center;
@@ -635,136 +1351,14 @@ const defaultMode: TransportMode =
     text-decoration-color: var(--accent);
   }
 
-  .plan-card__notes {
+  .plan-detail__notes {
     font-size: 0.84rem;
   }
 
-  /* Right Price & CTA Column */
-  .plan-card__aside {
-    background-color: #f8fbfe;
-    border-top: 1px solid var(--border-light);
-    padding: 1rem 1.15rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.85rem;
-  }
-
-  @media (min-width: 680px) {
-    .plan-card__aside {
-      border-top: none;
-      border-left: 1px solid var(--border-light);
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: space-between;
-      text-align: right;
-    }
-  }
-
-  .price-box {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .price-box__label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--text-muted);
-  }
-
-  .price-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 0.18rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .price-row {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.12rem;
-    line-height: 1.25;
-  }
-
-  @media (min-width: 680px) {
-    .price-row {
-      justify-content: flex-end;
-    }
-  }
-
-  .price-row--main .price-num {
-    font-size: 1.26rem;
-    font-weight: 800;
-    color: var(--text-primary);
-  }
-
-  .price-row--main .price-unit {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--text-muted);
-  }
-
-  .price-row--sub .price-num {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-  }
-
-  .price-row--sub .price-unit {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-
-  .tbd-chip {
-    display: inline-block;
-    padding: 0.16rem 0.5rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    background-color: var(--amber-bg);
-    color: var(--amber-text);
-  }
-
-  .plan-card__actions {
-    flex-shrink: 0;
-  }
-
-  @media (min-width: 680px) {
-    .plan-card__actions {
-      width: 100%;
-    }
-
-    .plan-card__actions :global(.ext-link-wrap),
-    .plan-card__actions :global(.ext-btn) {
-      width: 100%;
-    }
-  }
-
-  .no-reserve-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 0.45rem 0.75rem;
-    border-radius: var(--radius-sm);
-    background-color: var(--bg-subtle);
-    border: 1px solid var(--border-light);
-    color: var(--text-secondary);
-    font-size: 0.78rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  /* Compact 1-Line Expandable Alerts Attached to Card */
   .plan-alerts {
-    border-top: 1px solid var(--border-light);
-    background-color: #fafcfe;
-    padding: 0.6rem 0.95rem;
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
+    padding-top: 0.15rem;
   }
 </style>

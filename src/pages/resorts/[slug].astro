@@ -5,12 +5,15 @@ import BusComparisonTable from '../../components/BusComparisonTable.astro';
 import TicketDealsTable from '../../components/TicketDealsTable.astro';
 import ShuttleTrapCard from '../../components/ShuttleTrapCard.astro';
 import NotifyForm from '../../components/NotifyForm.astro';
+import InlineTokens from '../../components/InlineTokens.astro';
 import {
+  DEPARTURE_CITIES,
   getAllResorts,
   getDepartureLabel,
   getRegionGroup,
   t,
 } from '../../lib/resorts';
+import { buildDynamicBudgetModel } from '../../lib/budget';
 import type { ResortData } from '../../types/resort';
 
 export function getStaticPaths() {
@@ -35,20 +38,9 @@ const firstPrice = resort.bus_packages
   .map((p) => p.price_range_jpy)
   .find((p): p is string => Boolean(p && p.trim()));
 const quickPrice = firstPrice ? firstPrice.split(/[／/]/)[0].trim() : '待核對';
-const budgetItems = resort.budget_summary ?? [];
-
-/** 將「廣電巴士來回 ¥1,500 ＋ 早鳥 1 日券 ¥4,000–¥4,900」拆成對齊加總列（保留藍色價格高亮） */
-function parseBudgetRows(breakdown: string): { item: string; price: string }[] {
-  return breakdown
-    .split(/\s+＋\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .map((part) => {
-      const m = part.match(/^(.+?)\s+(¥[\d,]+(?:\s*[–—-]\s*¥?[\d,]+)?(?:[^\s]*)?)$/);
-      if (m) return { item: m[1].trim(), price: m[2].trim() };
-      return { item: part, price: '' };
-    });
-}
+const budgetModel = buildDynamicBudgetModel(resort);
+const initialBudgetCards = budgetModel.overview.cards;
+const hasDynamicBudget = initialBudgetCards.length > 0;
 
 const sameRegionResorts = allResorts.filter(
   (r) => r.slug !== resort.slug && getRegionGroup(r) === currentRegionGroup
@@ -67,16 +59,26 @@ const sharedGotchas = resort.gotchas.filter(
   (g) => !g.applies_to || !attachedScopes.has(g.applies_to)
 );
 const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
+const cityBreadcrumbMap = Object.fromEntries(
+  DEPARTURE_CITIES.map((c) => [c.id, c.name])
+);
 ---
 
 <BaseLayout
   title={`${resortName}｜交通與雪票攻略`}
   description={`${resortName} 不自駕滑雪交通：巴士套票比價、車站接駁注意事項與雪票優惠。`}
 >
-  <nav class="breadcrumb" aria-label="麵包屑">
-    <a href="/">雪場交通</a>
+  <nav
+    class="breadcrumb"
+    aria-label="麵包屑"
+    data-breadcrumb
+    data-city-map={JSON.stringify(cityBreadcrumbMap)}
+  >
+    <a href="/" data-crumb-root>雪場交通</a>
     <span class="crumb-sep" aria-hidden="true">/</span>
-    <a href={`/?region=${encodeURIComponent(currentRegionGroup)}`}>{currentRegionGroup}</a>
+    <a href={`/?region=${encodeURIComponent(currentRegionGroup)}`} data-crumb-group>
+      {currentRegionGroup}
+    </a>
     <span class="crumb-sep" aria-hidden="true">/</span>
     <span class="crumb-current">{resortName}</span>
   </nav>
@@ -149,54 +151,96 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
 
     <!-- Right Sticky Sidebar -->
     <aside class="detail-sidebar" aria-label="花費試算與快速切換">
-      <section class="side-card">
-        <h2 class="side-card__title">
-          {budgetItems.length > 0 ? '一日總花費參考（交通＋雪票）' : '交通速覽'}
-        </h2>
-        {budgetItems.length > 0 ? (
-          <div class="budget-list">
-            {budgetItems.map((item, idx) => {
-              const rows = parseBudgetRows(item.breakdown);
-              const isMulti = rows.length > 1;
-              return (
-                <div class={`budget-item ${idx === 0 ? 'budget-item--best' : ''}`}>
-                  <div class="budget-item__top">
-                    <span class="budget-item__label">{item.label}</span>
-                    <strong class="budget-item__total">{item.total_jpy}</strong>
-                  </div>
-                  <div class={`budget-rows ${isMulti ? 'budget-rows--multi' : ''}`} role="list">
-                    {rows.map((r, rIdx) => (
-                      <div class="budget-row" role="listitem">
-                        {isMulti && (
-                          <span class="budget-row__op" aria-hidden="true">
-                            {rIdx > 0 && (
-                              <svg
-                                class="budget-plus-icon"
-                                width="13"
-                                height="13"
-                                viewBox="0 0 16 16"
-                                fill="none"
-                              >
-                                <circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.14" />
-                                <path
-                                  d="M8 4.75V11.25M4.75 8H11.25"
-                                  stroke="currentColor"
-                                  stroke-width="1.8"
-                                  stroke-linecap="round"
-                                />
-                              </svg>
-                            )}
+      <section class="side-card" data-budget-widget>
+        <div class="side-card__head">
+          <h2 class="side-card__title">
+            {hasDynamicBudget ? '一日總花費參考（交通＋雪票）' : '交通速覽'}
+          </h2>
+          {hasDynamicBudget && (
+            <div class="budget-context-row">
+              <span class="budget-context-pill" data-budget-context>
+                {budgetModel.overview.contextLabel}
+              </span>
+              <button
+                type="button"
+                class="budget-reset-btn"
+                data-budget-reset
+                hidden
+              >
+                ↺ 回總覽
+              </button>
+            </div>
+          )}
+        </div>
+
+        {hasDynamicBudget ? (
+          <>
+            <div class="budget-list" data-budget-list>
+              {initialBudgetCards.map((card) => {
+                const isMulti = card.rows.length > 1;
+                const isClickableOrigin = Boolean(card.filterOriginId);
+                return (
+                  <div
+                    class={`budget-item ${card.isBest ? 'budget-item--best' : ''} ${isClickableOrigin ? 'budget-item--interactive' : ''}`}
+                    data-filter-origin={card.filterOriginId ?? ''}
+                    role={isClickableOrigin ? 'button' : undefined}
+                    tabindex={isClickableOrigin ? 0 : undefined}
+                    title={isClickableOrigin ? `點此篩選左側「${card.label.replace(/最省$/, '')}」方案` : undefined}
+                  >
+                    <div class="budget-item__top">
+                      <span class="budget-item__label">{card.label}</span>
+                      <strong
+                        class={`budget-item__total ${card.isRange ? 'budget-item__total--range' : ''}`}
+                      >
+                        {card.total}
+                      </strong>
+                    </div>
+                    <div class={`budget-rows ${isMulti ? 'budget-rows--multi' : ''}`} role="list">
+                      {card.rows.map((r, rIdx) => (
+                        <div class="budget-row" role="listitem">
+                          {isMulti && (
+                            <span class="budget-row__op" aria-hidden="true">
+                              {rIdx > 0 && (
+                                <svg
+                                  class="budget-plus-icon"
+                                  width="13"
+                                  height="13"
+                                  viewBox="0 0 16 16"
+                                  fill="none"
+                                >
+                                  <circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.14" />
+                                  <path
+                                    d="M8 4.75V11.25M4.75 8H11.25"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                  />
+                                </svg>
+                              )}
+                            </span>
+                          )}
+                          <span class="budget-row__item">
+                            <InlineTokens text={r.item} highlight={false} />
                           </span>
-                        )}
-                        <span class="budget-row__item">{r.item}</span>
-                        {r.price && <span class="budget-row__price">{r.price}</span>}
-                      </div>
-                    ))}
+                          {r.price && <span class="budget-row__price">{r.price}</span>}
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+            {budgetModel.isMultiOrigin && (
+              <p class="budget-hint" data-budget-hint>
+                點出發地可篩選方案；展開左側詳情即即時試算。
+              </p>
+            )}
+            <script
+              type="application/json"
+              data-budget-payload
+              set:html={JSON.stringify(budgetModel)}
+            />
+          </>
         ) : (
           <dl class="fact-list">
             <div>
@@ -270,6 +314,139 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     </p>
   </div>
 </BaseLayout>
+
+<script>
+  import type { BudgetCardView, DynamicBudgetModel } from '../../lib/budget';
+
+  // Context-aware breadcrumb: if arriving from /cities/ (?city=...), show 城市出發 / XX出發 / 雪場
+  const crumbNav = document.querySelector<HTMLElement>('[data-breadcrumb]');
+  const crumbParams = new URLSearchParams(window.location.search);
+  const fromCity = crumbParams.get('city');
+  if (crumbNav && fromCity) {
+    try {
+      const cityMap = JSON.parse(crumbNav.dataset.cityMap || '{}') as Record<string, string>;
+      const cityName = cityMap[fromCity];
+      const rootLink = crumbNav.querySelector<HTMLAnchorElement>('[data-crumb-root]');
+      const groupLink = crumbNav.querySelector<HTMLAnchorElement>('[data-crumb-group]');
+      if (cityName && rootLink && groupLink) {
+        rootLink.textContent = '城市出發';
+        rootLink.href = '/cities/';
+        groupLink.textContent = cityName;
+        groupLink.href = `/cities/?city=${encodeURIComponent(fromCity)}`;
+      }
+    } catch {
+      // keep default region breadcrumb
+    }
+  }
+
+  const widget = document.querySelector<HTMLElement>('[data-budget-widget]');
+  const payloadEl = widget?.querySelector<HTMLScriptElement>('[data-budget-payload]');
+  const listEl = widget?.querySelector<HTMLElement>('[data-budget-list]');
+  const contextEl = widget?.querySelector<HTMLElement>('[data-budget-context]');
+  const resetBtn = widget?.querySelector<HTMLButtonElement>('[data-budget-reset]');
+  const hintEl = widget?.querySelector<HTMLElement>('[data-budget-hint]');
+
+  if (widget && payloadEl && listEl && contextEl) {
+    let model: DynamicBudgetModel | null = null;
+    try {
+      model = JSON.parse(payloadEl.textContent || 'null') as DynamicBudgetModel | null;
+    } catch {
+      model = null;
+    }
+
+    const PLUS_SVG = `<svg class="budget-plus-icon" width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.14"/><path d="M8 4.75V11.25M4.75 8H11.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+    function esc(str: string): string {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderBudgetView(
+      view: { contextLabel: string; cards: BudgetCardView[] },
+      isPlanFocus: boolean,
+      canReset: boolean
+    ) {
+      contextEl!.textContent = view.contextLabel;
+      contextEl!.classList.toggle('budget-context-pill--focus', isPlanFocus);
+      if (resetBtn) resetBtn.hidden = !canReset;
+      if (hintEl) {
+        hintEl.textContent = isPlanFocus
+          ? '此為展開方案的一日試算（收合可回出發地總覽）。'
+          : canReset
+            ? '展開左側任一方案詳情，可即時試算該方案總花費。'
+            : '點出發地可篩選方案；展開左側詳情即即時試算。';
+      }
+
+      listEl!.innerHTML = view.cards
+        .map((card) => {
+          const isMulti = card.rows.length > 1;
+          const originAttr = card.filterOriginId ? ` data-filter-origin="${esc(card.filterOriginId)}"` : '';
+          const roleAttr = card.filterOriginId ? ' role="button" tabindex="0"' : '';
+          const cls = `budget-item${card.isBest ? ' budget-item--best' : ''}${card.filterOriginId ? ' budget-item--interactive' : ''}`;
+          const totalCls = `budget-item__total${card.isRange ? ' budget-item__total--range' : ''}`;
+
+          const rowsHtml = card.rows
+            .map((r, rIdx) => {
+              const opHtml = isMulti
+                ? `<span class="budget-row__op" aria-hidden="true">${rIdx > 0 ? PLUS_SVG : ''}</span>`
+                : '';
+              const priceHtml = r.price
+                ? `<span class="budget-row__price">${esc(r.price)}</span>`
+                : '';
+              return `<div class="budget-row" role="listitem">${opHtml}<span class="budget-row__item">${esc(r.item)}</span>${priceHtml}</div>`;
+            })
+            .join('');
+
+          return `<div class="${cls}"${originAttr}${roleAttr}><div class="budget-item__top"><span class="budget-item__label">${esc(card.label)}</span><strong class="${totalCls}">${esc(card.total)}</strong></div><div class="budget-rows${isMulti ? ' budget-rows--multi' : ''}" role="list">${rowsHtml}</div></div>`;
+        })
+        .join('');
+    }
+
+    // Event delegation: clicking an origin overview card filters the left transport table
+    listEl.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-filter-origin]');
+      const origin = target?.dataset.filterOrigin;
+      if (!origin) return;
+      window.dispatchEvent(new CustomEvent('transport:selectorigin', { detail: { origin } }));
+    });
+
+    listEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-filter-origin]');
+      const origin = target?.dataset.filterOrigin;
+      if (!origin) return;
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('transport:selectorigin', { detail: { origin } }));
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (!model) return;
+      renderBudgetView(model.overview, false, false);
+      window.dispatchEvent(new CustomEvent('transport:selectorigin', { detail: { origin: '' } }));
+    });
+
+    window.addEventListener('transport:statechange', (ev) => {
+      if (!model) return;
+      const detail = (ev as CustomEvent<{
+        origin?: string;
+        activePlanIdx?: number | null;
+      }>).detail;
+      const activePlanIdx = detail?.activePlanIdx;
+      const origin = detail?.origin ?? '';
+
+      if (typeof activePlanIdx === 'number' && model.byPlan[activePlanIdx]) {
+        renderBudgetView(model.byPlan[activePlanIdx], true, true);
+      } else if (origin && model.byOrigin[origin]) {
+        renderBudgetView(model.byOrigin[origin], false, true);
+      } else {
+        renderBudgetView(model.overview, false, false);
+      }
+    });
+  }
+</script>
 
 <style>
   .breadcrumb {
@@ -410,6 +587,7 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    min-width: 0;
   }
 
   @media (min-width: 900px) {
@@ -424,58 +602,131 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
-    padding: 1rem 1.1rem;
+    padding: 0.95rem 0.95rem;
+    min-width: 0;
+  }
+
+  .side-card__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.72rem;
   }
 
   .side-card__title {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.72rem;
     font-size: 0.86rem;
     font-weight: 800;
     color: var(--text-primary);
     letter-spacing: 0.01em;
   }
 
+  .side-card__head .side-card__title {
+    margin-bottom: 0;
+  }
+
+  .budget-context-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .budget-context-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.48rem;
+    border-radius: 999px;
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .budget-context-pill--focus {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .budget-reset-btn {
+    border: none;
+    background: transparent;
+    padding: 0.05rem 0.2rem;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .budget-reset-btn:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .budget-hint {
+    margin: 0.55rem 0 0;
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
   .budget-list {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.58rem;
   }
 
-  .budget-item {
-    padding: 0.68rem 0.78rem;
+  .budget-list :global(.budget-item) {
+    padding: 0.64rem 0.7rem;
     border-radius: var(--radius-sm);
     background-color: var(--bg-page);
     border: 1px solid var(--border-light);
     display: flex;
     flex-direction: column;
     gap: 0.28rem;
+    min-width: 0;
+    overflow: hidden;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
 
-  .budget-item--best {
+  .budget-list :global(.budget-item--interactive) {
+    cursor: pointer;
+  }
+
+  .budget-list :global(.budget-item--interactive:hover) {
+    border-color: var(--accent);
+    box-shadow: 0 2px 6px rgba(3, 105, 161, 0.1);
+  }
+
+  .budget-list :global(.budget-item--best) {
     background-color: #f0f9ff;
     border-color: var(--accent-border);
   }
 
-  .budget-item__top {
+  .budget-list :global(.budget-item__top) {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.14rem 0.45rem;
   }
 
-  .budget-item__label {
+  .budget-list :global(.budget-item__label) {
     font-size: 0.76rem;
     font-weight: 800;
     color: var(--text-muted);
     white-space: nowrap;
   }
 
-  .budget-item--best .budget-item__label {
+  .budget-list :global(.budget-item--best .budget-item__label) {
     color: var(--accent);
   }
 
-  .budget-item__total {
-    font-size: 1.02rem;
+  .budget-list :global(.budget-item__total) {
+    font-size: 0.98rem;
     font-weight: 800;
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
@@ -483,7 +734,12 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     line-height: 1.25;
   }
 
-  .budget-rows {
+  .budget-list :global(.budget-item__total--range) {
+    font-size: 0.92rem;
+    letter-spacing: -0.015em;
+  }
+
+  .budget-list :global(.budget-rows) {
     list-style: none;
     margin: 0.12rem 0 0;
     padding: 0;
@@ -492,41 +748,41 @@ const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
     gap: 0.24rem;
   }
 
-  .budget-row {
+  .budget-list :global(.budget-row) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.78rem;
-    line-height: 1.4;
+    align-items: baseline;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    line-height: 1.42;
     color: var(--text-secondary);
   }
 
-  .budget-rows--multi .budget-row {
-    grid-template-columns: 1rem minmax(0, 1fr) auto;
+  .budget-list :global(.budget-rows--multi .budget-row) {
+    grid-template-columns: 0.9rem minmax(0, 1fr) auto;
   }
 
-  .budget-row__op {
+  .budget-list :global(.budget-row__op) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1rem;
-    height: 1rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    align-self: start;
+    margin-top: 0.16rem;
     color: var(--accent);
   }
 
-  .budget-plus-icon {
+  .budget-list :global(.budget-plus-icon) {
     display: block;
   }
 
-  .budget-row__item {
+  .budget-list :global(.budget-row__item) {
     min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: break-word;
   }
 
-  .budget-row__price {
+  .budget-list :global(.budget-row__price) {
     font-weight: 800;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
