@@ -106,3 +106,8 @@ npm run build        # 靜態建置輸出至 dist/
 ### 5.3 數據追蹤（必裝）
 - **GA4（Google Analytics 4）**：於 Astro 全站共用 Layout（`src/layouts/BaseLayout.astro`）導入 GA4 追蹤碼，利用內建「加強型評估」追蹤外部連結點擊（Outbound Clicks），驗證各雪場的巴士／雪票跳轉率。
 - **Cloudflare Web Analytics**：保留作為基礎進站瀏覽量（Pageviews）交叉參考。
+
+### 5.4 上線驗證與聯盟行銷（PR）導入流程
+1. **上線起跑**：先把札幌雪場補齊上線 ＋ 裝好 GA4 ＋ 購買並綁定正式網域（`nocarski.com`）。
+2. **無分潤驗證需求（1–2 週）**：先維持原本的官方無分潤連結跑 1–2 週，透過 GA4 觀察實際進站與 Outbound Clicks 跳轉需求。
+3. **補頁送審與替換聯盟連結**：一旦從 GA4 看到實際點擊跳轉，馬上補齊 `About` / `Privacy` 頁面，優先送審第一梯隊聯盟平台（**Klook / KKday / Agoda**），審核通過後直接將原本的外部連結換成帶追蹤碼的聯盟連結（並同步標記 `is_pr: true`）。
