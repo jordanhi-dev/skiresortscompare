@@ -13,8 +13,11 @@ const resortModules = import.meta.glob<ResortData>(
   { eager: true, import: 'default' }
 );
 
-// Keep Hiroshima/Shimane, Kyushu, Fukushima, and Nagano groups in a predictable order
+// Keep Hokkaido, Hiroshima/Shimane, Kyushu, Fukushima, and Nagano groups in a predictable order
 const SLUG_ORDER = [
+  'sapporo-teine',
+  'sapporo-bankei',
+  'sapporo-moiwayama',
   'osorakan',
   'megahira',
   'mizuho-highland',
@@ -133,7 +136,7 @@ export function resolveDepartureOrigin(pkg: BusPackage): DepartureOriginInfo {
   if (/仙台/.test(hay)) {
     return { id: 'sendai', label: '仙台出發', short: '仙台', tone: 'teal' };
   }
-  if (/札幌|新千歲|旭川/.test(hay)) {
+  if (/札幌|手稻|手稲|圓山|円山|真駒內|真駒内|新千歲|新千歳|旭川/.test(hay)) {
     return { id: 'sapporo', label: '札幌出發', short: '札幌', tone: 'sky' };
   }
   if (/岡山|倉敷/.test(hay)) {
@@ -152,7 +155,9 @@ export function resolveTripTiming(pkg: BusPackage): { label: string; kind: 'nigh
 
 /** 精簡比價列業者名稱：省略尾端重複的「・雪場線」 */
 export function getCompactProviderTitle(provider: string): string {
-  return provider.replace(/・(?:女鹿平|恐羅漢|賽歐托|瑞穗高原|九重)線$/, '').trim();
+  return provider
+    .replace(/・(?:女鹿平|恐羅漢|賽歐托|瑞穗高原|九重|手稻|盤溪|藻岩山)線$/, '')
+    .trim();
 }
 
 export interface CompactBusPrice {
@@ -257,6 +262,10 @@ export const ACCESS_TYPE_LABELS: Record<AccessType, string> = {
 };
 
 export const DEPARTURE_HUB_LABELS: Record<string, string> = {
+  sapporo_city: '札幌市區',
+  sapporo_station: '札幌站',
+  maruyama_park_station: '圓山公園站',
+  makomanai_station: '真駒內站',
   hiroshima_station: '廣島站',
   hiroshima_bus_center: '廣島巴士中心',
   fukuoka_hakata: '福岡博多',
@@ -280,10 +289,11 @@ export const STATUS_LABELS: Record<VerificationStatus, string> = {
   placeholder: '待核對',
 };
 
-export type RegionTheme = 'hiroshima-shimane' | 'kyushu' | 'fukushima' | 'nagano' | 'default';
+export type RegionTheme = 'hokkaido' | 'hiroshima-shimane' | 'kyushu' | 'fukushima' | 'nagano' | 'default';
 
 /** 縣名對應至首頁顯示的地區分組（廣島與島根合併為「廣島・島根」，大分歸為「九州」） */
 const PREFECTURE_TO_REGION_GROUP: Record<string, string> = {
+  北海道: '北海道',
   廣島: '廣島・島根',
   島根: '廣島・島根',
   大分: '九州',
@@ -291,7 +301,7 @@ const PREFECTURE_TO_REGION_GROUP: Record<string, string> = {
   長野: '長野',
 };
 
-const REGION_GROUP_ORDER = ['廣島・島根', '九州', '福島', '長野'];
+const REGION_GROUP_ORDER = ['北海道', '廣島・島根', '九州', '福島', '長野'];
 
 /** 從 region["zh-TW"] 擷取縣名，例如「廣島・廿日市市」→「廣島」 */
 export function getPrefecture(resort: ResortData): string {
@@ -320,6 +330,7 @@ export function getAvailableRegionGroups(resorts: ResortData[]): string[] {
 }
 
 export function getRegionTheme(regionGroup: string): RegionTheme {
+  if (regionGroup === '北海道') return 'hokkaido';
   if (regionGroup === '廣島・島根') return 'hiroshima-shimane';
   if (regionGroup === '九州') return 'kyushu';
   if (regionGroup === '福島') return 'fukushima';
@@ -334,6 +345,11 @@ export interface RegionThemeStyle {
 }
 
 export const REGION_THEME_STYLES: Record<RegionTheme, RegionThemeStyle> = {
+  hokkaido: {
+    color: '#7c3aed',
+    softBg: '#f3e8ff',
+    border: '#c4b5fd',
+  },
   'hiroshima-shimane': {
     color: '#0284c7',
     softBg: '#e0f2fe',
@@ -368,6 +384,9 @@ export interface MapPoint {
 }
 
 export const RESORT_MAP_POINTS: Record<string, MapPoint> = {
+  'sapporo-teine': { x: 391, y: 111 },
+  'sapporo-bankei': { x: 395, y: 115 },
+  'sapporo-moiwayama': { x: 397, y: 118 },
   osorakan: { x: 133, y: 383 },
   megahira: { x: 134, y: 387 },
   'utopia-saioto': { x: 137, y: 379 },
@@ -393,6 +412,15 @@ export interface DepartureCityConfig {
 
 /** 「城市出發」頁面的住宿／交通樞紐城市分組 */
 export const DEPARTURE_CITIES: DepartureCityConfig[] = [
+  {
+    id: 'sapporo',
+    name: '札幌出發',
+    badge: '北海道・市區飯店直達＆地鐵接駁',
+    subtitle: '住札幌站、大通或薄野周邊，20–50 分鐘即可搭市區滑雪接駁、Big Runs 號或地鐵／JR 轉公車日歸滑雪。',
+    hubs: ['sapporo_city', 'sapporo_station', 'maruyama_park_station', 'makomanai_station'],
+    packagePattern: /札幌|手稻|手稲|圓山|円山|真駒內|真駒内/,
+    theme: 'hokkaido',
+  },
   {
     id: 'hiroshima',
     name: '廣島出發',
@@ -443,6 +471,13 @@ export interface CityMapConfig {
 }
 
 export const CITY_MAP_CONFIG: Record<string, CityMapConfig> = {
+  sapporo: {
+    shortName: '札幌',
+    pinX: 396,
+    pinY: 115,
+    labelX: 292,
+    labelY: 96,
+  },
   hiroshima: {
     shortName: '廣島',
     pinX: 143,
@@ -483,6 +518,13 @@ export interface RegionMapConfig {
 }
 
 export const REGION_MAP_CONFIG: Record<string, RegionMapConfig> = {
+  北海道: {
+    pinX: 395,
+    pinY: 115,
+    labelX: 292,
+    labelY: 96,
+    subtitle: '札幌市區直達接駁與地鐵轉公車雪場',
+  },
   '廣島・島根': {
     pinX: 137,
     pinY: 381,

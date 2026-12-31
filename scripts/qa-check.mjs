@@ -7,8 +7,12 @@
  *   npm run qa:links      # Includes live HTTP status verification for all URLs
  */
 
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { promisify } from 'node:util';
+
+const execFileAsync = promisify(execFile);
 
 const ROOT = process.cwd();
 const RESORTS_DIR = path.join(ROOT, 'src', 'data', 'resorts');
@@ -341,6 +345,24 @@ async function checkLiveLinks() {
           console.log(`  [OK ${res.status}] ${url}`);
         }
       } catch (err) {
+        // Some Japanese official sites omit an intermediate cert that browsers/OS Schannel resolve via AIA
+        if (err?.cause?.code === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE') {
+          try {
+            const { stdout } = await execFileAsync(
+              process.platform === 'win32' ? 'curl.exe' : 'curl',
+              ['-s', '-o', process.platform === 'win32' ? 'NUL' : '/dev/null', '-w', '%{http_code}', '-L', '--max-time', '12', url]
+            );
+            const code = Number(stdout.trim());
+            if (code >= 200 && code < 400) {
+              console.log(`  [OK ${code} via OS TLS] ${url}`);
+              return;
+            }
+            addError(`HTTP ${code || 'FAIL'}`, `${url} (${locStr})`);
+            return;
+          } catch {
+            // Fall through to report original error
+          }
+        }
         addError('HTTP FAIL', `${url} (${locStr}) -> ${err.message}`);
       }
     })

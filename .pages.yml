@@ -121,6 +121,14 @@ content:
           multiple: true
           creatable: true
           values:
+            - value: sapporo_city
+              label: 札幌市區
+            - value: sapporo_station
+              label: 札幌站
+            - value: maruyama_park_station
+              label: 圓山公園站
+            - value: makomanai_station
+              label: 真駒內站
             - value: hiroshima_station
               label: 廣島站
             - value: hiroshima_bus_center

@@ -95,8 +95,8 @@ const cityMapEntries = cityGroups.map((g) => ({
 ---
 
 <BaseLayout
-  title="城市出發｜從廣島、福岡、郡山站、飯山站搭車去滑雪"
-  description="以住宿城市與新幹線大站反查不自駕可去哪些日本雪場：整理廣島市區、福岡博多／小倉、東北新幹線郡山站、北陸新幹線飯山站的滑雪巴士團、大眾交通接駁與一日總花費。"
+  title="城市出發｜從札幌、廣島、福岡、郡山站、飯山站搭車去滑雪"
+  description="以住宿城市與新幹線大站反查不自駕可去哪些日本雪場：整理札幌市區、廣島市區、福岡博多／小倉、東北新幹線郡山站、北陸新幹線飯山站的滑雪巴士團、大眾交通接駁與一日總花費。"
 >
   <section class="city-hero">
     <div class="city-hero__eyebrow">以住宿城市／新幹線大站反查</div>
@@ -1171,6 +1171,11 @@ const cityMapEntries = cityGroups.map((g) => ({
     color: var(--accent);
   }
 
+  .city-section--hokkaido .city-section__badge {
+    background-color: #f3e8ff;
+    color: #6d28d9;
+  }
+
   .city-section--kyushu .city-section__badge {
     background-color: #fef3c7;
     color: #b45309;
@@ -1235,6 +1240,10 @@ const cityMapEntries = cityGroups.map((g) => ({
     height: 4px;
     width: 100%;
     background: linear-gradient(90deg, #0284c7, #38bdf8);
+  }
+
+  .city-card--hokkaido .city-card__accent {
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
   }
 
   .city-card--kyushu .city-card__accent {

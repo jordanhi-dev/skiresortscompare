@@ -1,0 +1,156 @@
+{
+  "slug": "sapporo-bankei",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・札幌市",
+    "ja": "北海道・札幌市"
+  },
+  "name": {
+    "zh-TW": "札幌盤溪滑雪場（さっぽろばんけい）",
+    "ja": "さっぽろばんけいスキー場"
+  },
+  "tagline": {
+    "zh-TW": "離札幌市中心最近的都會雪場，地鐵轉公車僅 13 分鐘，夜滑與新手練習超輕鬆。"
+  },
+  "highlights": [
+    "地鐵轉巴士 13 分",
+    "來回車資約 ¥900",
+    "夜滑只要 ¥2,500"
+  ],
+  "access_type": [
+    "route_bus",
+    "train_plus_shuttle",
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "maruyama_park_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.bankei.co.jp/",
+  "budget_summary": [
+    {
+      "label": "最省方案",
+      "mode": "public_transit",
+      "total_jpy": "約 ¥7,200–¥8,400",
+      "breakdown": "地鐵＋巴士來回 ¥900 ＋ 平日含餐 4 時／1 日券 ¥6,300–¥7,500"
+    },
+    {
+      "label": "夜滑方案",
+      "mode": "public_transit",
+      "total_jpy": "約 ¥3,400",
+      "breakdown": "地鐵＋巴士來回 ¥900 ＋ 夜滑券 ¥2,500"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "札幌地鐵＋盤溪巴士",
+      "provider_sub": "地下鉄円山公園駅＋ばんけいバス",
+      "mode": "public_transit",
+      "badge": "最省錢・班次密集",
+      "scope_label": "札幌地鐵＋盤溪巴士",
+      "departure_point": "札幌市區（地鐵圓山公園站 4 號月台）→ 盤溪滑雪場",
+      "price_range_jpy": "¥900（地鐵＋巴士來回）",
+      "price_detail": "來回約 ¥900（單程地鐵大通–圓山公園 ¥210＋盤溪巴士 ¥240）｜亦可從發寒南站或真駒內站轉搭",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約且全札幌無車滑雪車資最低，圓山公園站轉巴士僅 13 分鐘即達雪場門口；運行期間：冬季時刻表 2026/12/20–2027/3/31（12/31–1/1 採跨年特別班表）；支付方式：地鐵與巴士皆支援現金與交通系 IC 卡（SAPICA／Kitaca／Suica）",
+      "schedule_summary": "地鐵東西線至「圓山公園站」連通巴士總站 4 號月台轉搭盤溪巴士（円山線），車程約 13 分鐘直達；另有發寒南站與真駒內站路線（詳見官方冬季時刻表 PDF，可用「バスキタ！」查即時公車位置）",
+      "url": "",
+      "info_url": "https://www.bankei.co.jp/access/",
+      "timetables": [
+        {
+          "label": "冬季巴士時刻表（PDF）",
+          "url": "https://www.bankei.co.jp/wp1512/wp-content/themes/biz-vektor/assets/img/access/timetable_winter2027.pdf"
+        },
+        {
+          "label": "盤溪巴士路線總覽",
+          "url": "https://bankei-bus.com/route_bus/"
+        }
+      ],
+      "is_pr": false
+    },
+    {
+      "provider": "札幌市區滑雪接駁・盤溪線",
+      "provider_sub": "サッポロスキーシャトル",
+      "mode": "tour_bus",
+      "badge": "飯店直達・當日可訂",
+      "scope_label": "札幌市區滑雪接駁",
+      "departure_point": "札幌市中心指定飯店 → 盤溪滑雪場",
+      "price_range_jpy": "¥2,000（單程）／¥4,000（來回）",
+      "price_detail": "純車資單程 ¥2,000／來回 ¥4,000｜官網另售含雪票與含租借套組",
+      "includes_lift_pass": false,
+      "includes_rental": "optional",
+      "availability_note": "最大優點：札幌市 2026–27 官方實證直達專車，帶大件雪具不必換乘地鐵，空席當日 07:00 前仍可線上預約；運行期間：2026/12/26–2027/2/28；行李規定：支援載運雪板（長限 2.3m 內）",
+      "schedule_summary": "運行期間：2026/12/26–2027/2/28；停靠札幌市中心主要飯店直達盤溪滑雪場，確切發車時刻依官方預約頁日曆為準",
+      "url": "https://snowsapporo.com/shuttlebus/",
+      "info_url": "https://www.bankei.co.jp/access/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "札幌地鐵＋盤溪巴士",
+      "tag": "跨年特別班表",
+      "title": "12/31 與 1/1 盤溪巴士改採年末年始特別班表，班次較少",
+      "detail": "冬季時刻表（12/20–3/31）在 12/31 與 1/1 兩日會改採特別減班時刻表，建議先看盤溪巴士官網或用「バスキタ！ばんけい」即時查詢公車動態；若不想等車，從圓山公園站搭計程車約 10 分鐘（約 ¥2,000）。",
+      "source_url": "https://www.bankei.co.jp/access/"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "道民割不適用旅客",
+      "title": "官網票價表「道民」欄位限北海道居民，外國旅客須看「一般」價",
+      "detail": "盤溪官網標示的 1 日券 ¥6,300／4 小時券 ¥5,400 屬於「道民割」，現場須出示北海道居住身分證件；一般旅客請看「一般」價（1 日券 ¥7,500／4 小時券 ¥6,600），平日則推薦改買 ¥6,300 含餐 4 小時券。",
+      "source_url": "https://www.bankei.co.jp/liftprice/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "平日限定大人 4 小時券＋餐點套票 ¥6,300（比單買還省 ¥300）",
+      "platform": "札幌盤溪官網（現場窗口）",
+      "min_price_jpy": "¥6,300/4時",
+      "deal_tag": "限定",
+      "condition": "超值價差：單買 4 小時券原價 ¥6,600，平日改買含餐套票只要 ¥6,300 還送餐廳主餐一份；適用對象：限平日大人使用，現場窗口直接購買",
+      "url": "https://www.bankei.co.jp/liftprice/",
+      "is_pr": false
+    },
+    {
+      "title": "雙人／親子組合與超值夜滑券（16:00 起 ¥2,500）",
+      "platform": "札幌盤溪官網（現場窗口）",
+      "min_price_jpy": "¥2,500/夜滑",
+      "deal_tag": "常時",
+      "condition": "夜滑超便宜：16:00 起不限大人兒童皆為 ¥2,500；多人折扣：雙人 4 小時券 ¥12,100（平均 ¥6,050／人）、三人 ¥17,500（平均 ¥5,833／人）；親子套票：1 大 1 小 4 小時 ¥10,200／1 日 ¥12,000",
+      "url": "https://www.bankei.co.jp/liftprice/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】窗口一般 1 日券 ¥7,500／4 小時券 ¥6,600",
+      "platform": "札幌盤溪官網（現場窗口）",
+      "min_price_jpy": "¥6,600/4時",
+      "deal_tag": "原價",
+      "condition": "一般票價：大人 1 日券 ¥7,500、4 小時券 ¥6,600、單趟 ¥500（國中以下 1 日券 ¥6,000／4 小時 ¥4,800）；加餐優惠：1 日券或 4 小時券加 ¥1,000 可升級附餐；道民割提醒：道民優惠價須出示北海道居住證件，一般旅客不適用",
+      "url": "https://www.bankei.co.jp/liftprice/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "札幌盤溪官方纜車票價頁",
+      "url": "https://www.bankei.co.jp/liftprice/",
+      "check_type": "diff"
+    },
+    {
+      "label": "札幌盤溪官方交通與時刻表頁",
+      "url": "https://www.bankei.co.jp/access/",
+      "check_type": "diff"
+    },
+    {
+      "label": "盤溪巴士路線總覽頁",
+      "url": "https://bankei-bus.com/route_bus/",
+      "check_type": "diff"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "slug": "sapporo-moiwayama",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・札幌市",
+    "ja": "北海道・札幌市"
+  },
+  "name": {
+    "zh-TW": "札幌藻岩山滑雪場（札幌藻岩山スキー場）",
+    "ja": "札幌藻岩山スキー場"
+  },
+  "tagline": {
+    "zh-TW": "俯瞰札幌百萬夜景的市郊人氣雪場，現已全面解禁單板，地鐵轉專車 15 分直達。"
+  },
+  "highlights": [
+    "單板已全面解禁",
+    "札幌夜景夜滑",
+    "真駒內站 15 分直達"
+  ],
+  "access_type": [
+    "train_plus_shuttle",
+    "shuttle_from_station",
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "makomanai_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://sapporo-moiwa.jp/",
+  "budget_summary": [
+    {
+      "label": "最省方案",
+      "mode": "public_transit",
+      "total_jpy": "約 ¥9,080–¥10,080",
+      "breakdown": "地鐵＋接駁來回 ¥2,580 ＋ 5 時／1 日券 ¥6,500–¥7,500"
+    },
+    {
+      "label": "夜滑方案",
+      "mode": "public_transit",
+      "total_jpy": "約 ¥5,380–¥5,880",
+      "breakdown": "地鐵＋接駁來回 ¥2,580 ＋ 夜滑券 ¥2,800–¥3,300"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "札幌地鐵＋藻岩山接駁巴士",
+      "provider_sub": "地下鉄真駒内駅＋北斜面シャトル",
+      "mode": "public_transit",
+      "badge": "每日多班・直達北斜面",
+      "scope_label": "札幌地鐵＋藻岩山接駁",
+      "departure_point": "札幌市區（地鐵真駒內站）→ 藻岩山北斜面",
+      "price_range_jpy": "¥2,580（地鐵＋接駁來回）",
+      "price_detail": "來回約 ¥2,580（單程地鐵札幌–真駒內 ¥290＋官方接駁 ¥1,000）｜未滿 6 歲免費",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約每日固定多班次，從真駒內站約 15 分直達可租雪具的「北斜面」；運行期間：2026/12/20–2027/3/14 每日運行；支付方式：支援雪場上下車現金／無現金支付，或點本頁「前往購票」於 Hokkaido MaaS 預購電子車票",
+      "schedule_groups": [
+        {
+          "label": "平日",
+          "trips": [
+            {
+              "dir": "out",
+              "label": "地鐵真駒內站（真駒內中學校前）→ 藻岩山北斜面（約 15 分）",
+              "times": ["08:30", "09:30", "10:30", "11:30", "14:30", "15:30", "17:00", "18:30"]
+            },
+            {
+              "dir": "back",
+              "label": "藻岩山北斜面 → 地鐵真駒內站",
+              "times": ["09:00", "10:00", "11:00", "14:00", "15:00", "16:30", "18:00", "19:30"]
+            }
+          ]
+        },
+        {
+          "label": "週末假日",
+          "trips": [
+            {
+              "dir": "out",
+              "label": "地鐵真駒內站 → 衛星停車場 → 藻岩山北斜面（約 15 分）",
+              "times": ["08:30", "09:50", "11:10", "14:40", "15:50", "17:10", "18:40"]
+            },
+            {
+              "dir": "back",
+              "label": "藻岩山北斜面 → 衛星停車場 → 地鐵真駒內站",
+              "times": ["09:20", "10:40", "14:00", "15:10", "16:30", "18:00", "19:30"]
+            }
+          ]
+        }
+      ],
+      "schedule_note": "12:00–13:59 中午時段無接駁班次；搭計程車從真駒內站至雪場約 10–15 分鐘",
+      "url": "https://cs.gurutto.hokkaido-maas.jp/tabs/home/merchandises/select-ticket?agency-id=5430001081256&item=MOI-002",
+      "timetable_url": "https://sapporo-moiwa.jp/access/#by-bus",
+      "is_pr": false
+    },
+    {
+      "provider": "札幌市區滑雪接駁・藻岩山線",
+      "provider_sub": "サッポロスキーシャトル",
+      "mode": "tour_bus",
+      "badge": "飯店直達・當日可訂",
+      "scope_label": "札幌市區滑雪接駁",
+      "departure_point": "札幌市中心指定飯店 → 藻岩山滑雪場",
+      "price_range_jpy": "¥2,000（單程）／¥4,000（來回）",
+      "price_detail": "純車資單程 ¥2,000／來回 ¥4,000｜官網另售含雪票與含租借套組",
+      "includes_lift_pass": false,
+      "includes_rental": "optional",
+      "availability_note": "最大優點：札幌市 2026–27 官方實證直達專車，市中心飯店免轉地鐵直達雪場，空席當日 07:00 前可線上預訂；運行期間：2026/12/26–2027/2/28；行李規定：支援載運雪板（長限 2.3m 內）",
+      "schedule_summary": "運行期間：2026/12/26–2027/2/28；停靠札幌市中心主要飯店直達藻岩山滑雪場，確切發車時刻依官方預約頁日曆為準",
+      "url": "https://snowsapporo.com/shuttlebus/",
+      "info_url": "https://sapporo-moiwa.jp/access/#by-bus",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "札幌地鐵＋藻岩山接駁",
+      "tag": "南斜面無租借",
+      "title": "需租雪具務必搭官方接駁至「北斜面」，切勿搭【南 98】去南斜面",
+      "detail": "真駒內站 6 號月台的【南 98】路線巴士終點為「南斜面」，但南斜面完全不提供雪具租借服務；欲租借雪具或搭官方接駁車，請於真駒內中學校前巴士站搭乘往「北斜面」之官方接駁車。",
+      "source_url": "https://sapporo-moiwa.jp/access/#by-bus"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "單板已解禁與跨年夜滑",
+      "title": "全雪道已全面解禁單板（舊文章多寫禁單板）；12/31 與 1/1 無夜滑",
+      "detail": "藻岩山過去多年為雙板專用雪場，但自 2025–26 雪季起已全面開放單板（Snowboard）全雪道滑行；一般營業為 09:00–16:00、夜滑 16:00–21:00（末班纜車 20:30），惟 12/31 與 1/1 不開放夜滑。",
+      "source_url": "https://sapporo-moiwa.jp/access/"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "道民割不適用旅客",
+      "title": "官網「どうみん割」限北海道居民，外國旅客須看「一般券」價",
+      "detail": "官網標示的 1 日券 ¥4,700 屬北海道居民專屬「どうみん割」，現場須出示居住證明；外國與道外旅客適用「一般券」（1 日券 ¥7,500／5 小時券 ¥6,500）。",
+      "source_url": "https://sapporo-moiwa.jp/ticket/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "夜滑券 16:00 起 ¥3,300／18:00 起 ¥2,800（含餐套票 ¥4,200）",
+      "platform": "札幌藻岩山官網（現場窗口）",
+      "min_price_jpy": "¥2,800/夜滑",
+      "deal_tag": "常時",
+      "condition": "夜滑選項：16:00–21:00 ¥3,300、18:00–21:00 ¥2,800（12/31・1/1 無夜滑）；含餐優惠：1 日券＋¥1,000 餐券 ¥8,400（省 ¥100）、夜滑 16＋餐券 ¥4,200；親子 5 小時券：1 大 1 小 ¥10,000（比單買省 ¥1,000）",
+      "url": "https://sapporo-moiwa.jp/ticket/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】窗口一般 1 日券 ¥7,500／5 小時券 ¥6,500／3 小時券 ¥5,500",
+      "platform": "札幌藻岩山官網（現場窗口）",
+      "min_price_jpy": "¥5,500/3時",
+      "deal_tag": "原價",
+      "condition": "一般票價：大人（16–64 歲）1 日券 ¥7,500、5 小時 ¥6,500、3 小時 ¥5,500；優惠對象：65 歲以上 1 日券 ¥6,500、4–15 歲兒童 1 日券 ¥5,500；道民割提醒：どうみん割限北海道居民出示證件，一般旅客不適用",
+      "url": "https://sapporo-moiwa.jp/ticket/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "札幌藻岩山官方纜車票價頁",
+      "url": "https://sapporo-moiwa.jp/ticket/",
+      "check_type": "diff"
+    },
+    {
+      "label": "札幌藻岩山官方交通與接駁時刻頁",
+      "url": "https://sapporo-moiwa.jp/access/",
+      "check_type": "diff"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "slug": "sapporo-teine",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "北海道・札幌市",
+    "ja": "北海道・札幌市"
+  },
+  "name": {
+    "zh-TW": "札幌手稻滑雪場（サッポロテイネ）",
+    "ja": "サッポロテイネ"
+  },
+  "tagline": {
+    "zh-TW": "1972 冬奧賽場，距札幌市區僅 40 分鐘，擁有 1,023m 山頂粉雪與石狩灣海景。"
+  },
+  "highlights": [
+    "冬奧賽道與海景",
+    "距札幌約 40 分",
+    "官網預購省 ¥1,000"
+  ],
+  "access_type": [
+    "bus_package",
+    "train_plus_shuttle",
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "sapporo_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://sapporo-teine.com/snow/",
+  "budget_summary": [
+    {
+      "label": "最省方案",
+      "mode": "public_transit",
+      "total_jpy": "¥9,280–¥11,480",
+      "breakdown": "JR＋巴士來回 ¥2,680 ＋ 預售 5 時／1 日券 ¥6,600–¥8,800"
+    },
+    {
+      "label": "滑雪巴士團",
+      "mode": "tour_bus",
+      "total_jpy": "¥11,000",
+      "breakdown": "Big Runs 來回（含 7 小時券） ¥11,000"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "Big Runs 號滑雪專車・手稻線",
+      "provider_sub": "ビッグランズ号 テイネ線",
+      "mode": "tour_bus",
+      "badge": "飯店直達・1 人成團",
+      "scope_label": "Big Runs 號滑雪專車",
+      "departure_point": "札幌市區指定飯店 → 手稻奧林匹亞 → 手稻高地",
+      "price_range_jpy": "¥11,000（含 7 小時券）／¥8,000（純車資）",
+      "price_detail": "含 7 小時券 ¥11,000（兒童 ¥7,500）｜純車資來回 ¥8,000／單程 ¥4,000（限線上預購）",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：札幌市區飯店直達免換車，1 人即成團且換算 7 小時雪票僅 ¥3,000；運行期間：2026/12/5–2027/3/28 每日運行（非住客亦可搭）；預約截止：原則出發前 10 日 18:00（空席最晚前 2 日 09:00，須線上刷卡預付）",
+      "schedule_groups": [
+        {
+          "label": "每日運行（12/5–3/28）",
+          "rows": [
+            { "dir": "out", "via": "4401／4403 便", "time": "07:55 → 09:25", "route": "札幌市區飯店 → 手稻奧林匹亞" },
+            { "dir": "", "via": "同車續行", "time": "→ 09:35", "route": "手稻奧林匹亞 → 手稻高地" },
+            { "dir": "back", "via": "4402／4404 便", "time": "16:00 → 17:10", "route": "手稻高地 → 札幌市區飯店" }
+          ]
+        }
+      ],
+      "schedule_note": "停靠：4401 便經新大谷、ANA、京王廣場、札幌王子，4403 便經東急 Excel、萬楓、東急 REI；回程 16:10 經奧林匹亞，各飯店發車前 10 分集合",
+      "url": "https://bigruns.com/basu_group/%e5%86%ac%e5%ad%a3%e9%81%8b%e8%a1%8c-%e6%9c%ad%e5%b9%8c%e5%b8%82%e5%86%85%e6%8c%87%e5%ae%9a%e3%83%9b%e3%83%86%e3%83%ab-%e3%82%b5%e3%83%83%e3%83%9d%e3%83%ad%e3%83%86%e3%82%a4%e3%83%8d",
+      "info_url": "https://sapporo-teine.com/snow/plan/bus-pack",
+      "is_pr": false
+    },
+    {
+      "provider": "札幌市區滑雪接駁・手稻線",
+      "provider_sub": "サッポロスキーシャトル",
+      "mode": "tour_bus",
+      "badge": "當日 7 點前可訂",
+      "scope_label": "札幌市區滑雪接駁",
+      "departure_point": "札幌市中心指定飯店 → 手稻奧林匹亞",
+      "price_range_jpy": "¥4,000（單程）／¥8,000（來回）",
+      "price_detail": "純車資單程 ¥4,000／來回 ¥8,000｜官網另售含雪票與含租借套組",
+      "includes_lift_pass": false,
+      "includes_rental": "optional",
+      "availability_note": "最大優點：札幌市 2026–27 官方實證直達專車，空席最晚出發當日 07:00 前仍可線上預約；運行期間：2026/12/19–2027/2/28；行李規定：支援免費載運雪板（長限 2.3m 內）",
+      "schedule_summary": "運行期間：2026/12/19–2027/2/28 每日運行；停靠飯店：JR Tower 日航札幌、萬楓酒店（Fairfield）等市中心主要飯店直達奧林匹亞滑雪中心；預約方式：須於官方預約頁線上刷卡預訂，確切班次依預約日曆為準",
+      "url": "https://snowsapporo.com/shuttlebus/",
+      "info_url": "https://sapporo-teine.com/snow/access",
+      "is_pr": false
+    },
+    {
+      "provider": "JR 函館線＋JR 北海道巴士",
+      "provider_sub": "JR 手稲駅＋ていね山線",
+      "mode": "public_transit",
+      "badge": "免預約・每日班次多",
+      "scope_label": "JR＋JR 北海道巴士",
+      "departure_point": "JR 札幌站 → JR 手稻站南口 ③ 月台 → 手稻奧林匹亞 → 手稻高地",
+      "price_range_jpy": "¥2,680（JR＋巴士來回）",
+      "price_detail": "來回 ¥2,680（單程 JR 札幌–手稻 ¥340＋JR 北海道巴士 ¥1,000）｜兒童巴士單程 ¥500",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約彈性出發，JR 札幌搭快速列車約 11 分抵手稻站，轉巴士約 16 分抵奧林匹亞／28 分抵高地；運行期間：2026/12/5–2027/3/28；支付方式：支援現金與 Kitaca／Suica／SAPICA（前門上車先付費）",
+      "schedule_summary": "前段 JR：札幌站搭函館本線至手稻站約 11–18 分（班距約 10–15 分）；後段巴士：手稻站南口 3 號月台搭「ていね山線」，抵奧林匹亞約 16 分、抵高地約 28 分（平假日與跨年詳見官方時刻表 PDF）",
+      "url": "",
+      "info_url": "https://sapporo-teine.com/snow/access/other",
+      "timetable_url": "https://sapporo-teine.com/snow/wp-content/uploads/2026/11/JRBusTimeTable_JP.pdf",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "JR＋JR 北海道巴士",
+      "tag": "巴士票價與 Pass 限制",
+      "title": "JR 手稻山線巴士已調漲至單程 ¥1,000，且不適用北海道鐵路周遊券",
+      "detail": "許多舊遊記仍寫單程 ¥370，但 2026–27 雪季「ていね山線」全區間均一單程 ¥1,000（兒童 ¥500）；採前門上車先付費制（支援 Suica／Kitaca／現金）；北海道鐵路周遊券（JR Hokkaido Rail Pass）與一日乘車券皆不可折抵此段巴士。",
+      "source_url": "https://sapporo-teine.com/snow/access/other"
+    },
+    {
+      "severity": "high",
+      "applies_to": "Big Runs 號滑雪專車",
+      "tag": "預約截止與取消費",
+      "title": "須事前預約刷卡，出發前 7 日起取消即收 30%–100% 取消費",
+      "detail": "原則須於出發前 10 日 18:00 前預約（空席最晚前 2 日 09:00 截止，無預約之站點不停車）；禁止穿雪靴上車；出發前 7–2 日取消收 30%、前日 40%、當日出發前 50%、未到 100%。",
+      "source_url": "https://sapporo-teine.com/snow/plan/bus-pack"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "兩大雪區選擇",
+      "title": "初學者建議在「奧林匹亞區」下車，中高階再搭至「高地區」",
+      "detail": "手稻分為山腰的奧林匹亞區（オリンピア，初級滑道、魔毯與夜滑）與山頂的高地區（ハイランド，中上級與奧運賽道）；新手建議先在奧林匹亞下車，避免直接搭到高地無緩坡可下。",
+      "source_url": "https://sapporo-teine.com/snow/access"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "官網預售 1 日券 ¥8,800／5 小時券 ¥6,600（全面省 ¥1,000）",
+      "platform": "札幌手稻官網（Axess Web 商店）",
+      "min_price_jpy": "¥6,600/5時",
+      "deal_tag": "早鳥",
+      "condition": "預購價差：常規季（12/19–3/7）1 日券 ¥8,800（省 ¥1,000，含夜滑至 20:00）、5 小時券 ¥6,600、夜滑 ¥2,900；使用條件：須免費註冊會員並線上刷卡，憑 QR Code 現場自動取卡免排人工窗口；跨日推薦：另有全季分次用 25 小時券 ¥28,500（平均 ¥1,140／小時）",
+      "url": "https://teine.axess.shop/ja/Products/Tickets",
+      "is_pr": false
+    },
+    {
+      "title": "往返巴士＋7 小時纜車券套票 ¥11,000（換算雪票僅 ¥3,000）",
+      "platform": "Big Runs 號（ビッグランズ号）",
+      "min_price_jpy": "¥3,000/日 換算",
+      "deal_tag": "限定",
+      "condition": "價差換算：較純車資 ¥8,000 僅加 ¥3,000 即含 7 小時券（比單買官網預售省 ¥3,600 以上）；預約規則：須事先線上刷卡預訂，1 人成團，上車領取兌換券至窗口換票",
+      "url": "https://sapporo-teine.com/snow/plan/bus-pack",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】窗口 1 日券 ¥9,800／5 小時券 ¥7,600／夜滑 ¥3,900",
+      "platform": "札幌手稻官網（現場窗口）",
+      "min_price_jpy": "¥7,600/5時",
+      "deal_tag": "原價",
+      "condition": "適用期間：常規季 2026/12/19–2027/3/7（初滑至 12/18 窗口 1 日券 ¥9,400）；兒童與青少年：國高中／65 歲以上 1 日券 ¥8,500、兒童（4–12 歲）¥6,500；夜滑時間：16:00–20:00（1 日券已內含夜滑）",
+      "url": "https://sapporo-teine.com/snow/lift-time",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "札幌手稻官方纜車票價頁",
+      "url": "https://sapporo-teine.com/snow/lift-time",
+      "check_type": "diff"
+    },
+    {
+      "label": "札幌手稻 Big Runs 號巴士套票頁",
+      "url": "https://sapporo-teine.com/snow/plan/bus-pack",
+      "check_type": "diff"
+    },
+    {
+      "label": "札幌手稻公共交通頁（JR＋JR 北海道巴士）",
+      "url": "https://sapporo-teine.com/snow/access/other",
+      "check_type": "diff"
+    }
+  ]
+}
