@@ -6,6 +6,7 @@ import {
   getDepartureLabel,
   getRegionGroup,
   getRegionTheme,
+  getResortDisplayName,
   STATUS_LABELS,
   t,
 } from '../lib/resorts';
@@ -15,7 +16,7 @@ interface Props {
 }
 
 const { resort } = Astro.props;
-const resortName = t(resort.name);
+const displayName = getResortDisplayName(resort);
 const regionText = t(resort.region);
 const regionGroup = getRegionGroup(resort);
 const regionTheme = getRegionTheme(regionGroup);
@@ -60,11 +61,16 @@ const departureSummary = resort.departure_hubs
     </div>
 
     <div class="resort-card__heading">
-      <h2 class="resort-card__title">
-        <a href={`/resorts/${resort.slug}/`} class="resort-card__anchor">
-          {resortName}
-        </a>
-      </h2>
+      <div class="resort-card__titles">
+        <h2 class="resort-card__title">
+          <a href={`/resorts/${resort.slug}/`} class="resort-card__anchor">
+            {displayName.zh}
+          </a>
+        </h2>
+        {displayName.ja && (
+          <p class="resort-card__ja" lang="ja">{displayName.ja}</p>
+        )}
+      </div>
       {cardPrice && (
         <span class="resort-card__price">{cardPrice}</span>
       )}
@@ -187,13 +193,38 @@ const departureSummary = resort.departure_hubs
     gap: 0.75rem;
   }
 
-  .resort-card__title {
-    margin: 0;
-    font-size: 1.1rem;
-    font-weight: 800;
-    line-height: 1.35;
+  .resort-card__titles {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+  }
+
+  @media (min-width: 640px) {
+    .resort-card__titles {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.14rem 0.45rem;
+    }
+  }
+
+  .resort-card__title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .resort-card__ja {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    max-width: 100%;
   }
 
   .resort-card__anchor {

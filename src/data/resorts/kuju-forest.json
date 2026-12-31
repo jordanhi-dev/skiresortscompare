@@ -54,7 +54,7 @@
       "price_range_jpy": "¥12,800–¥17,300（含雪票）／¥18,800–¥23,300（全套）",
       "price_detail": "含雪票 SP ¥12,800／A ¥13,800／B ¥14,800／C ¥16,300／D ¥17,300（特定女／男日 ¥9,800）｜全套含租借＋泡湯 ¥18,800–¥23,300（含 ¥500 押金）",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "optional",
       "availability_note": "加購與優惠：單含雪票方案加 ¥500 可順泡筋湯溫泉，九重 IC 上車折 ¥3,000；成團門檻：最少 20 人成團",
       "schedule_groups": [
         {

@@ -212,8 +212,18 @@ content:
             label: 是否含纜車雪票
             type: boolean
           - name: includes_rental
-            label: 是否含雪具租借
-            type: boolean
+            label: 雪具租借選項（含租借／可加購租借／享租借折扣／不含租借）
+            type: select
+            options:
+              values:
+                - value: true
+                  label: 含租借（true）
+                - value: optional
+                  label: 可加購租借（optional）
+                - value: discount
+                  label: 享租借折扣（discount）
+                - value: false
+                  label: 不含租借（false）
           - name: availability_note
             label: 卡片精簡特點（2–3 點即可，強調怎麼轉與為什麼選這個方案）
             type: text

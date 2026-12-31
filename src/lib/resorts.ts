@@ -44,6 +44,21 @@ export function t(text: LocalizedText | null | undefined, fallback = '待核對'
   return val && val.length > 0 ? val : fallback;
 }
 
+export interface ResortDisplayName {
+  /** 純繁體中文主標（去除尾端括弧原名，例：「恐羅漢滑雪場」） */
+  zh: string;
+  /** 官方純日文副標（來自 name.ja，例：「恐羅漢スノーパーク」） */
+  ja: string;
+}
+
+/** 將雪場名稱拆為「純繁中主標」與「官方純日文副標」，供卡片與內頁採兩行層級顯示 */
+export function getResortDisplayName(resort: ResortData): ResortDisplayName {
+  const rawZh = t(resort.name);
+  const zh = rawZh.replace(/[（(][^）)]*[）)]\s*$/, '').trim() || rawZh;
+  const ja = resort.name?.ja?.trim() ?? '';
+  return { zh, ja };
+}
+
 export function formatVerifiedDate(date: string | null | undefined): string {
   if (!date || date.trim() === '') return '待核對';
   return date;

@@ -121,7 +121,13 @@
           "departure_point": { "type": "string" },
           "price_range_jpy": { "type": ["string", "null"] },
           "includes_lift_pass": { "type": ["boolean", "null"] },
-          "includes_rental": { "type": ["boolean", "null"] },
+          "includes_rental": {
+            "description": "雪具租借狀態：true=基本價已含、\"optional\"=可加購含租借全套或選項、\"discount\"=參團享雪場租借折扣、false=完全不含、null=待核對",
+            "oneOf": [
+              { "type": ["boolean", "null"] },
+              { "type": "string", "enum": ["optional", "discount"] }
+            ]
+          },
           "availability_note": { "type": "string" },
           "schedule_groups": {
             "type": "array",

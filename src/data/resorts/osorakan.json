@@ -140,7 +140,7 @@
       "price_range_jpy": "¥11,600／¥8,000（純車資）",
       "price_detail": "含雪票 ¥11,600｜純車資 ¥8,000（全營業日均一價）",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "discount",
       "availability_note": "最大優點：免換車直達雪場，附雪具／雪衣租借折扣 ¥1,000；運行與成團：1/9 起限週末假日運行，最少 25 人成團（未成團前 3 日通知）；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
       "schedule_groups": [
         {
@@ -175,9 +175,9 @@
       "scope_label": "奧利安旅遊夜行巴士",
       "departure_point": "博多站筑紫口・小倉站 → 恐羅漢",
       "price_range_jpy": "¥14,600–¥19,100（含雪票）",
-      "price_detail": "含雪票 ¥14,600–¥19,100（依出發日浮動，現場另付 IC 卡押金 ¥500）",
+      "price_detail": "含雪票 ¥14,600–¥19,100（依出發日浮動，現場另付 IC 卡押金 ¥500）｜含雪票＋租借 ¥17,400–¥22,900",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "optional",
       "availability_note": "最大優點：從福岡博多・小倉前夜出發車中泊，一早即抵雪場全天滑走，1 人即可報名；運行日：每週五六日為主（依官網即時空席日曆為準）；現場押金：兌換恐羅漢 IC 纜車卡另付押金 ¥500",
       "schedule_groups": [
         {
@@ -214,7 +214,7 @@
       "price_range_jpy": "¥16,800–¥17,800（含雪票）／¥12,800（純車資）",
       "price_detail": "含雪票 12・3 月 ¥16,800／1・2 月 ¥17,800（補助團 ¥11,800）｜純車資 ¥12,800｜全套含租借 ¥20,800–¥22,800",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "optional",
       "availability_note": "補助特價團：安藝太田町補助團 1/29・2/26 夜發含雪票 ¥11,800（限 43 名，直達免換車）；成團與優惠：最少 20 人成團（未成團前 3 日通知），小倉／山口大學前上車折 ¥500",
       "schedule_groups": [
         {

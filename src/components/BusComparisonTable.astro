@@ -1,5 +1,5 @@
 ---
-import type { BusPackage, GotchaItem, TransportMode } from '../types/resort';
+import type { BusPackage, GotchaItem, RentalOption, TransportMode } from '../types/resort';
 import { splitPipeSegments, splitRouteChunks } from '../lib/format';
 import {
   getCompactProviderTitle,
@@ -26,6 +26,14 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
   if (val === true) return { cls: 'inc-pill inc-pill--yes', text: `✓ 含${label}` };
   if (val === false) return { cls: 'inc-pill inc-pill--no', text: `不含${label}` };
   return { cls: 'inc-pill inc-pill--tbd', text: `${label}待核對` };
+}
+
+function renderRentalPill(val: RentalOption | undefined) {
+  if (val === true) return { cls: 'inc-pill inc-pill--yes', text: '✓ 含租借' };
+  if (val === 'optional') return { cls: 'inc-pill inc-pill--opt', text: '可加購租借' };
+  if (val === 'discount') return { cls: 'inc-pill inc-pill--opt', text: '享租借折扣' };
+  if (val === false) return { cls: 'inc-pill inc-pill--no', text: '不含租借' };
+  return { cls: 'inc-pill inc-pill--tbd', text: '租借待核對' };
 }
 
 function formatTimetableText(label: string, url: string): string {
@@ -216,7 +224,7 @@ const defaultMode: TransportMode =
                       (summaryPrice?.showFullInDetail ? summaryPrice.fullText : '');
                     const detailPriceSegments = splitPipeSegments(detailPriceText);
                     const liftPill = renderIncludePill(pkg.includes_lift_pass, '雪票');
-                    const rentalPill = renderIncludePill(pkg.includes_rental, '租借');
+                    const rentalPill = renderRentalPill(pkg.includes_rental);
                     const hasSchedule =
                       Boolean(pkg.schedule_groups && pkg.schedule_groups.length > 0) ||
                       Boolean(pkg.schedule_summary?.trim());
@@ -1123,6 +1131,12 @@ const defaultMode: TransportMode =
     background-color: var(--green-bg);
     color: var(--green-text);
     border: 1px solid #a7f3d0;
+  }
+
+  .inc-pill--opt {
+    background-color: #f0f9ff;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
   }
 
   .inc-pill--no {

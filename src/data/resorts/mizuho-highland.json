@@ -53,7 +53,7 @@
       "price_range_jpy": "¥11,500–¥13,300（含雪票）／¥7,500（純車資）",
       "price_detail": "含雪票 S ¥11,500／A ¥11,800／B ¥13,300｜純車資 ¥7,500",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "discount",
       "availability_note": "最大優點：廣島市區直達雪場免換車，含雪票方案換算雪票最低 ¥4,000（現場另付押金 ¥500）；預約與成團：25 人成團，刷卡前 2 日 24:00／超商前 3 日 12:00 截止",
       "schedule_groups": [
         {

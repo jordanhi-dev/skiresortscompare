@@ -22,6 +22,9 @@ export interface TimetableLink {
 
 export type TransportMode = 'tour_bus' | 'public_transit';
 
+/** 租借方案狀態：true=基本價已含、'optional'=可加購含租借全套／選項、'discount'=參團享雪場租借折扣、false=完全不含、null=待核對 */
+export type RentalOption = boolean | 'optional' | 'discount' | null;
+
 export interface ScheduleRow {
   /** 'out' = 去程徽章, 'back' = 回程徽章, '' = 接續上一段轉乘（左側縮排對齊） */
   dir?: 'out' | 'back' | '';
@@ -64,7 +67,7 @@ export interface BusPackage {
   /** 展開詳情列「票價」欄專用明細（例：各段單程拆解、套票原價對比、S/A/B 分級價與純車資） */
   price_detail?: string;
   includes_lift_pass: boolean | null;
-  includes_rental: boolean | null;
+  includes_rental: RentalOption;
   availability_note: string;
   /** 結構化時刻表分組（支援假日／平日切換與對齊排表） */
   schedule_groups?: ScheduleGroup[];

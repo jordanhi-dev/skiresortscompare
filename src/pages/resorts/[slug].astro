@@ -11,6 +11,7 @@ import {
   getAllResorts,
   getDepartureLabel,
   getRegionGroup,
+  getResortDisplayName,
   t,
 } from '../../lib/resorts';
 import { buildDynamicBudgetModel } from '../../lib/budget';
@@ -30,7 +31,10 @@ interface Props {
 }
 
 const { resort, allResorts } = Astro.props;
-const resortName = t(resort.name);
+const displayName = getResortDisplayName(resort);
+const seoResortName = displayName.ja
+  ? `${displayName.zh}（${displayName.ja}）`
+  : displayName.zh;
 const regionText = t(resort.region);
 const currentRegionGroup = getRegionGroup(resort);
 
@@ -65,8 +69,8 @@ const cityBreadcrumbMap = Object.fromEntries(
 ---
 
 <BaseLayout
-  title={`${resortName}｜交通與雪票攻略`}
-  description={`${resortName} 不自駕滑雪交通：巴士套票比價、車站接駁注意事項與雪票優惠。`}
+  title={`${seoResortName}｜交通與雪票攻略`}
+  description={`${seoResortName} 不自駕滑雪交通：巴士套票比價、車站接駁注意事項與雪票優惠。`}
 >
   <nav
     class="breadcrumb"
@@ -80,7 +84,7 @@ const cityBreadcrumbMap = Object.fromEntries(
       {currentRegionGroup}
     </a>
     <span class="crumb-sep" aria-hidden="true">/</span>
-    <span class="crumb-current">{resortName}</span>
+    <span class="crumb-current">{displayName.zh}</span>
   </nav>
 
   <!-- Compact Mobile-First Header (Snow Resort Name + Official Site Link + Status Badge) -->
@@ -88,7 +92,10 @@ const cityBreadcrumbMap = Object.fromEntries(
     <div class="detail-header__main">
       <span class="region-label">{regionText}</span>
       <div class="detail-header__title-row">
-        <h1>{resortName}</h1>
+        <h1>{displayName.zh}</h1>
+        {displayName.ja && (
+          <span class="detail-header__ja" lang="ja">{displayName.ja}</span>
+        )}
         {resort.official_url && (
           <a
             href={resort.official_url}
@@ -265,7 +272,7 @@ const cityBreadcrumbMap = Object.fromEntries(
               {sameRegionResorts.map((r) => (
                 <li>
                   <a href={`/resorts/${r.slug}/`} class="switcher-link switcher-link--same">
-                    <span class="switcher-name">{t(r.name)}</span>
+                    <span class="switcher-name">{getResortDisplayName(r).zh}</span>
                     <span class="switcher-region switcher-region--same">{getRegionGroup(r)}</span>
                   </a>
                 </li>
@@ -283,7 +290,7 @@ const cityBreadcrumbMap = Object.fromEntries(
               {otherRegionResorts.map((r) => (
                 <li>
                   <a href={`/resorts/${r.slug}/`} class="switcher-link">
-                    <span class="switcher-name">{t(r.name)}</span>
+                    <span class="switcher-name">{getResortDisplayName(r).zh}</span>
                     <span class="switcher-region">{getRegionGroup(r)}</span>
                   </a>
                 </li>
@@ -293,7 +300,7 @@ const cityBreadcrumbMap = Object.fromEntries(
         )}
       </nav>
 
-      <NotifyForm resortSlug={resort.slug} resortName={resortName} compact={true} />
+      <NotifyForm resortSlug={resort.slug} resortName={displayName.zh} compact={true} />
     </aside>
   </div>
 
@@ -504,11 +511,12 @@ const cityBreadcrumbMap = Object.fromEntries(
   .detail-header__title-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem 0.7rem;
+    align-items: baseline;
+    gap: 0.25rem 0.65rem;
   }
 
   .detail-header h1 {
+    order: 1;
     margin: 0;
     font-size: 1.35rem;
     font-weight: 800;
@@ -517,7 +525,20 @@ const cityBreadcrumbMap = Object.fromEntries(
     color: var(--text-primary);
   }
 
+  .detail-header__ja {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+
   .official-site-link {
+    order: 2;
+    align-self: center;
     display: inline-flex;
     align-items: center;
     gap: 0.2rem;
@@ -542,6 +563,16 @@ const cityBreadcrumbMap = Object.fromEntries(
   @media (min-width: 768px) {
     .detail-header h1 {
       font-size: 1.68rem;
+    }
+
+    .detail-header__ja {
+      order: 2;
+      flex-basis: auto;
+      font-size: 0.9rem;
+    }
+
+    .official-site-link {
+      order: 3;
     }
   }
 

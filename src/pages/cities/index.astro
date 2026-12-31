@@ -10,6 +10,7 @@ import {
   getBudgetTotalForMode,
   getCompactProviderTitle,
   getDepartureLabel,
+  getResortDisplayName,
   REGION_THEME_STYLES,
   resolveCompactBusPrice,
   resolveDepartureOrigin,
@@ -260,6 +261,7 @@ const cityMapEntries = cityGroups.map((g) => ({
             const matchingHubs = resort.departure_hubs.filter((h) =>
               city.hubs.includes(h)
             );
+            const displayName = getResortDisplayName(resort);
             const taglineText = resort.tagline ? t(resort.tagline, '') : '';
             const highlights = resort.highlights ?? [];
             return (
@@ -289,16 +291,21 @@ const cityMapEntries = cityGroups.map((g) => ({
                   </div>
 
                   <div class="city-card__heading">
-                    <h3 class="city-card__title">
-                      <a
-                        href={`/resorts/${resort.slug}/?city=${city.id}&from=${city.id}`}
-                        data-base-href={`/resorts/${resort.slug}/`}
-                        data-card-from={city.id}
-                        class="city-card__stretched"
-                      >
-                        {t(resort.name)}
-                      </a>
-                    </h3>
+                    <div class="city-card__titles">
+                      <h3 class="city-card__title">
+                        <a
+                          href={`/resorts/${resort.slug}/?city=${city.id}&from=${city.id}`}
+                          data-base-href={`/resorts/${resort.slug}/`}
+                          data-card-from={city.id}
+                          class="city-card__stretched"
+                        >
+                          {displayName.zh}
+                        </a>
+                      </h3>
+                      {displayName.ja && (
+                        <p class="city-card__ja" lang="ja">{displayName.ja}</p>
+                      )}
+                    </div>
                     {budgetAll && (
                       <div class="city-card__budget">
                         <span class="city-card__budget-label" data-budget-label>一日參考</span>
@@ -1284,11 +1291,38 @@ const cityMapEntries = cityGroups.map((g) => ({
     gap: 0.75rem;
   }
 
+  .city-card__titles {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+  }
+
+  @media (min-width: 640px) {
+    .city-card__titles {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.14rem 0.45rem;
+    }
+  }
+
   .city-card__title {
     margin: 0;
     font-size: 1.08rem;
     font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .city-card__ja {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
     line-height: 1.35;
+    letter-spacing: 0.02em;
+    max-width: 100%;
   }
 
   .city-card__stretched {

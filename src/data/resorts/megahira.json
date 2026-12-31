@@ -54,7 +54,7 @@
       "price_range_jpy": "¥10,000–¥11,300（含雪票）／¥7,500（純車資）",
       "price_detail": "含雪票 S ¥10,000／A ¥10,600／B ¥11,300｜純車資 ¥7,500",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "discount",
       "availability_note": "最大優點：廣島唯一免轉乘直達，換算 1 日券只要 ¥2,500 起；公休與成團：每週二公休（12/29・2/23 營業），最少 25 人成團；預約截止：刷卡出發前 2 日 24:00／超商前 3 日 12:00",
       "schedule_groups": [
         {
@@ -90,7 +90,7 @@
       "price_range_jpy": "¥11,800–¥16,900（含雪票）／¥8,800（純車資）",
       "price_detail": "含雪票 ¥11,800–¥16,900（平日特價 ¥11,800／3/13 ¥12,800／假日 ¥16,900）｜全套含租借 ¥16,800–¥21,900｜純車資 ¥8,800（限雪マジ）",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "optional",
       "availability_note": "最大優點：不搭夜車也能從福岡當日往返直達雪場，平日特價日含雪票僅 ¥11,800；運行日：2026–27 全 7 日（平日特價 1/8・1/18・2/12・2/22、國定假日 1/11・2/11、3/13）；成團與優惠：15 人成團，小倉／山口大學前上車折 ¥500",
       "schedule_groups": [
         {
@@ -114,9 +114,9 @@
       "scope_label": "奧利安旅遊夜行巴士",
       "departure_point": "博多站筑紫口・小倉站 → 女鹿平",
       "price_range_jpy": "¥15,000–¥19,900（含雪票）",
-      "price_detail": "含雪票 ¥15,000–¥19,900（依出發日浮動）",
+      "price_detail": "含雪票 ¥15,000–¥19,900（依出發日浮動，預約後可加購團客租借）",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "optional",
       "availability_note": "最大優點：從福岡博多・小倉前夜出發車中泊，隔天一早進場滑滿全天，1 人即可報名；運行日：每週五六日為主（依官網即時空席日曆為準）",
       "schedule_groups": [
         {
@@ -143,7 +143,7 @@
       "price_range_jpy": "¥16,800–¥17,800（含雪票）／¥12,800（純車資）",
       "price_detail": "含雪票 12・3 月 ¥16,800／1・2 月 ¥17,800｜純車資 ¥12,800｜全套含租借 ¥20,800–¥22,800",
       "includes_lift_pass": true,
-      "includes_rental": false,
+      "includes_rental": "optional",
       "availability_note": "運行日：12/29 及指定週五共 8 日（1/8・15・22、2/5・12・19、3/5）；成團與優惠：20 人成團，小倉／山口大學前上車折 ¥500",
       "schedule_groups": [
         {

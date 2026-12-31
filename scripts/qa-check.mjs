@@ -197,6 +197,18 @@ for (const file of jsonFiles) {
         `provider_sub is ${(pkg.provider_sub ?? '').trim().length} chars (keep <= 24 chars, official Japanese name / ticket name only)`
       );
     }
+    if (
+      pkg.includes_rental !== true &&
+      pkg.includes_rental !== false &&
+      pkg.includes_rental !== null &&
+      pkg.includes_rental !== 'optional' &&
+      pkg.includes_rental !== 'discount'
+    ) {
+      addError(
+        `${scope}.includes_rental`,
+        `Invalid includes_rental value "${pkg.includes_rental}" (expected true, false, null, "optional", or "discount")`
+      );
+    }
     checkFormattingRules(pkg.availability_note, `${scope}.availability_note`);
     checkFormattingRules(pkg.schedule_note, `${scope}.schedule_note`);
     checkDeepUrl(pkg.url, `${scope}.url`, { isBookingField: true });
