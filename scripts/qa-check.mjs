@@ -185,6 +185,18 @@ for (const file of jsonFiles) {
   // Bus packages
   (data.bus_packages ?? []).forEach((pkg, idx) => {
     const scope = `${file} bus_packages[${idx}] (${pkg.provider})`;
+    if (/[⇔～－「」（）()]/.test(pkg.provider ?? '')) {
+      addError(
+        `${scope}.provider`,
+        'Provider title must not contain route symbols or brackets (⇔, ～, －, 「」, （）) — move official route names to provider_sub'
+      );
+    }
+    if ((pkg.provider_sub ?? '').trim().length > 26) {
+      addWarning(
+        `${scope}.provider_sub`,
+        `provider_sub is ${(pkg.provider_sub ?? '').trim().length} chars (keep <= 24 chars, official Japanese name / ticket name only)`
+      );
+    }
     checkFormattingRules(pkg.availability_note, `${scope}.availability_note`);
     checkFormattingRules(pkg.schedule_note, `${scope}.schedule_note`);
     checkDeepUrl(pkg.url, `${scope}.url`, { isBookingField: true });

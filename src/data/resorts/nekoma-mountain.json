@@ -42,9 +42,9 @@
   ],
   "bus_packages": [
     {
-      "provider": "會津巴士 郡山 ⇔ 貓魔南區直達線",
-      "provider_sub": "Aizu Bus・ネコマ マウンテン南エリア",
-      "badge": "新幹線郡山站直達",
+      "provider": "會津巴士 郡山發直達巴士",
+      "provider_sub": "会津バス 郡山～ネコマ南エリア線",
+      "badge": "新幹線直達",
       "scope_label": "會津巴士郡山直達線",
       "departure_point": "JR 郡山站前 → 貓魔南區・磐梯山溫泉飯店",
       "price_range_jpy": "¥1,800（單程）／¥3,600（來回）",

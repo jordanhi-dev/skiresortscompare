@@ -45,9 +45,9 @@
   ],
   "bus_packages": [
     {
-      "provider": "福島交通「郡山～裏磐梯線」冬季直達巴士",
-      "provider_sub": "全席指定席・須事前預約",
-      "badge": "新幹線郡山站直達",
+      "provider": "福島交通 郡山發直達巴士",
+      "provider_sub": "福島交通「郡山～裏磐梯線」",
+      "badge": "新幹線直達",
       "scope_label": "郡山直達滑雪巴士",
       "departure_point": "JR 郡山站西口（6・7 月台間）→ 豬苗代利斯特飯店 → 格蘭德科",
       "price_range_jpy": "¥2,250（單程）／¥4,500（來回）",
@@ -72,8 +72,8 @@
     },
     {
       "provider": "JR 豬苗代站 免費接駁巴士",
-      "provider_sub": "無料シャトルバス・前日 17:00 前預約",
-      "badge": "最省錢・免費接駁",
+      "provider_sub": "無料シャトルバス",
+      "badge": "最省錢",
       "scope_label": "豬苗代站免費接駁",
       "departure_point": "JR 豬苗代站 → 格蘭德科山岳中心",
       "price_range_jpy": "¥0（免費）",

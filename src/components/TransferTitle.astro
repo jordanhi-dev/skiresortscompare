@@ -1,0 +1,120 @@
+---
+import InlineTokens from './InlineTokens.astro';
+
+interface Props {
+  text: string;
+  compact?: boolean;
+}
+
+const { text, compact = false } = Astro.props;
+const legs = text.includes('＋')
+  ? text
+      .split('＋')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  : [text];
+---
+
+{legs.length <= 1 ? (
+  <InlineTokens text={text} highlight={false} />
+) : (
+  <span class={compact ? 'transfer-title transfer-title--compact' : 'transfer-title'}>
+    {legs.map((leg, i) => (
+      <>
+        {i > 0 && (
+          <span
+            class={compact ? 'transfer-sep transfer-sep--sm' : 'transfer-sep'}
+            role="img"
+            aria-label="轉乘"
+            title="轉乘"
+          >
+            <svg
+              class="transfer-sep__svg"
+              width={compact ? '9' : '10'}
+              height={compact ? '9' : '10'}
+              viewBox="0 0 12 12"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2.5 6h7M6.5 3L9.5 6l-3 3"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        )}
+        <span class="transfer-leg">
+          <InlineTokens text={leg} highlight={false} />
+        </span>
+      </>
+    ))}
+  </span>
+)}
+
+<style>
+  .transfer-title {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.12rem 0.28rem;
+  }
+
+  .transfer-title--compact {
+    flex-wrap: nowrap;
+    gap: 0.22rem;
+    max-width: 100%;
+  }
+
+  .transfer-leg {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    line-height: 1.25;
+  }
+
+  /* 裁掉 Noto Sans TC 上下不對稱的隱形字框留白，讓字型載入前後箭頭皆鎖死視覺置中 */
+  @supports (text-box-trim: trim-both) {
+    .transfer-leg {
+      text-box-trim: trim-both;
+      text-box-edge: cap alphabetic;
+    }
+
+    /* 中文字底緣略低於英文 alphabetic 基線約 1px，微調對齊中文視覺中心 */
+    .transfer-sep {
+      transform: translateY(1px);
+    }
+  }
+
+  @supports not (text-box-trim: trim-both) {
+    .transfer-sep {
+      transform: translateY(-0.1em);
+    }
+  }
+
+  .transfer-sep {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .transfer-sep--sm {
+    width: 14px;
+    height: 14px;
+  }
+
+  .transfer-sep__svg {
+    display: block;
+    flex-shrink: 0;
+  }
+</style>

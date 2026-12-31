@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import VerificationBadge from '../../components/VerificationBadge.astro';
 import InlineTokens from '../../components/InlineTokens.astro';
+import TransferTitle from '../../components/TransferTitle.astro';
 import JapanCityMap from '../../components/JapanCityMap.astro';
 import {
   DEPARTURE_CITIES,
@@ -360,7 +361,9 @@ const cityMapEntries = cityGroups.map((g) => ({
                                 </span>
                               )}
                             </span>
-                            <span class="route-row__name">{compactTitle}</span>
+                            <span class="route-row__name">
+                              <TransferTitle text={compactTitle} compact={true} />
+                            </span>
                             <span class="route-row__price">
                               {compactPrice ? (
                                 <>

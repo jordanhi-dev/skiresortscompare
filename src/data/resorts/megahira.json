@@ -48,7 +48,7 @@
     {
       "provider": "廣交觀光滑雪專車・女鹿平線",
       "provider_sub": "広交観光 スノーライナー",
-      "badge": "免轉乘直達・套票最划算",
+      "badge": "直達・套票划算",
       "scope_label": "廣交觀光滑雪專車",
       "departure_point": "廣島站新幹線口・廣島巴士中心（SOGO 3F）・古市站下 → 女鹿平",
       "price_range_jpy": "¥10,000–¥11,300（含雪票）／¥7,500（純車資）",
@@ -82,7 +82,7 @@
     },
     {
       "provider": "捷特旅行朝發日歸巴士・女鹿平線",
-      "provider_sub": "ジェット旅行 朝発日帰り（福岡博多・小倉出發）",
+      "provider_sub": "ジェット旅行 朝発日帰り",
       "mode": "tour_bus",
       "badge": "福岡朝發日歸・免睡車上",
       "scope_label": "捷特旅行朝發巴士",
@@ -108,7 +108,7 @@
     },
     {
       "provider": "奧利安旅遊夜行日歸巴士・女鹿平線",
-      "provider_sub": "オリオンツアー 夜発日帰り（福岡博多・小倉出發）",
+      "provider_sub": "オリオンツアー 夜発日帰り",
       "mode": "tour_bus",
       "badge": "福岡夜行日歸・1 人可報",
       "scope_label": "奧利安旅遊夜行巴士",
@@ -135,7 +135,7 @@
     },
     {
       "provider": "捷特旅行夜行日歸巴士・女鹿平線",
-      "provider_sub": "ジェット旅行 夜行日帰り（福岡天神・博多・小倉出發）",
+      "provider_sub": "ジェット旅行 夜発日帰り",
       "mode": "tour_bus",
       "badge": "福岡夜行直達・可選純車資",
       "scope_label": "捷特旅行夜行巴士",
@@ -161,9 +161,9 @@
     },
     {
       "provider": "JR 山陽線＋廣電 13＋櫻花巴士",
-      "provider_sub": "JR 山陽本線＋広電バス 13号線＋廿日市市 吉和さくらバス",
+      "provider_sub": "JR 山陽線＋広電 13号線＋吉和さくらバス",
       "mode": "public_transit",
-      "badge": "最省錢・1 人可出發免預約",
+      "badge": "免預約・1 人可搭",
       "scope_label": "JR＋廣電佐伯線＋吉和櫻花巴士",
       "departure_point": "廣島站 → 宮內串戶站 → 佐伯文化中心 → 女鹿平（クヴェーレ吉和）",
       "price_range_jpy": "¥1,760（JR＋兩段公車來回）",

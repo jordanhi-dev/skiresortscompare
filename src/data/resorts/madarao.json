@@ -37,9 +37,9 @@
   ],
   "bus_packages": [
     {
-      "provider": "長電巴士 急行「飯山站－斑尾高原線」",
-      "provider_sub": "飯山駅－斑尾高原－タングラム線・免預約",
-      "badge": "免預約・約 25–30 分直達",
+      "provider": "長電巴士 飯山發急行巴士",
+      "provider_sub": "長電バス 急行 斑尾高原線",
+      "badge": "免預約・約 25 分",
       "scope_label": "長電巴士飯山線",
       "departure_point": "JR 飯山站千曲川口 1 號月台 → 斑尾高原・東急唐格拉姆雪場",
       "price_range_jpy": "¥800（單程）／¥1,600（來回）",

@@ -46,9 +46,9 @@
   "bus_packages": [
     {
       "provider": "捷特旅行朝發日歸巴士・九重線",
-      "provider_sub": "ジェット旅行 日帰りバス（福岡博多出發・可加筋湯溫泉）",
+      "provider_sub": "ジェット旅行 朝発日帰り",
       "mode": "tour_bus",
-      "badge": "博多直達・可選全套租借＋泡湯",
+      "badge": "可加租借與泡湯",
       "scope_label": "捷特旅行日歸巴士",
       "departure_point": "博多站前・基山 PA・九重 IC → 九重森林公園",
       "price_range_jpy": "¥12,800–¥17,300（含雪票）／¥18,800–¥23,300（全套）",
@@ -72,9 +72,9 @@
     },
     {
       "provider": "JR 豊後中村站 免費接駁巴士",
-      "provider_sub": "くじゅうスキー場 無料送迎バス（完全預約制・每日 1 班）",
+      "provider_sub": "くじゅう 無料送迎バス",
       "mode": "public_transit",
-      "badge": "免費接駁・銜接特急由布 1 號",
+      "badge": "銜接特急由布 1 號",
       "scope_label": "JR 豊後中村站免費接駁",
       "departure_point": "JR 豊後中村站 → 九重 IC → 筋湯溫泉 → 九重森林公園",
       "price_range_jpy": "¥0（免費）",

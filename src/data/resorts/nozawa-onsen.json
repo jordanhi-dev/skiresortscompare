@@ -38,8 +38,8 @@
   ],
   "bus_packages": [
     {
-      "provider": "野澤溫泉直達巴士（飯山站線）",
-      "provider_sub": "野沢温泉ライナー・免預約",
+      "provider": "野澤溫泉交通 飯山發直達巴士",
+      "provider_sub": "野沢温泉ライナー",
       "badge": "免預約・25 分直達",
       "scope_label": "野澤溫泉直達巴士",
       "departure_point": "JR 飯山站千曲川口 4 號月台 → 野澤溫泉中央轉運站",

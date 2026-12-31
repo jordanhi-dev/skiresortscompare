@@ -336,6 +336,39 @@ function tokenizeStopListLine(line: string): InlineToken[] {
 }
 
 /**
+ * 依括弧外的全形／半形直線「｜」「|」切分多段票價明細，
+ * 讓前端以段落為單位彈性換行，避免把「｜戶河內 IC 接駁免費」從中間劈斷。
+ */
+export function splitPipeSegments(raw: string | null | undefined): string[] {
+  if (!raw || !raw.trim()) return [];
+  const s = raw.trim();
+  const segments: string[] = [];
+  let depth = 0;
+  let current = '';
+
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '（' || ch === '(') {
+      depth++;
+      current += ch;
+    } else if (ch === '）' || ch === ')') {
+      depth = Math.max(0, depth - 1);
+      current += ch;
+    } else if (depth === 0 && (ch === '｜' || ch === '|')) {
+      const trimmed = current.trim();
+      if (trimmed) segments.push(trimmed);
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+
+  const tail = current.trim();
+  if (tail) segments.push(tail);
+  return segments;
+}
+
+/**
  * 將備註依括弧外的分號「；」拆成多行並套用全站不拆行 token 保護。
  * 以「停靠：」開頭的停靠站清單會將每一站（含該站專屬時間或營業日備註）視為完整單元，僅在「、」處換行。
  */
