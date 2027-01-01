@@ -1,0 +1,77 @@
+---
+interface Props {
+  tags?: string[];
+}
+
+const { tags = [] } = Astro.props;
+const validTags = tags.map((t) => t?.trim()).filter((t): t is string => Boolean(t));
+---
+
+{validTags.length > 0 && (
+  <div class="review-tags" aria-label="實測體驗標籤">
+    <span class="review-tags__label">實測體感</span>
+    <ul class="review-tags__list">
+      {validTags.map((tag) => (
+        <li class="review-tag">
+          <span class="review-tag__dot" aria-hidden="true"></span>
+          <span>{tag}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+  .review-tags {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem 0.5rem;
+    margin-top: 0.25rem;
+    min-width: 0;
+  }
+
+  .review-tags__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .review-tags__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.34rem;
+    min-width: 0;
+  }
+
+  /* Low-saturation sage-slate pill: distinct from sky accent, green verified, and amber/red alerts */
+  .review-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.14rem 0.56rem;
+    border-radius: 999px;
+    background-color: #f1f5f4;
+    border: 1px solid #d5e2df;
+    color: #3d524e;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .review-tag__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #648780;
+    flex-shrink: 0;
+  }
+</style>

@@ -87,6 +87,11 @@ content:
         type: string
         list: true
 
+      - name: review_tags
+        label: 實測體驗標籤（選填，建議 3–5 個客觀標籤，例：當天來回順暢、接駁準時、雪板好放、實車偏空）
+        type: string
+        list: true
+
       - name: region
         label: 地區
         type: object
@@ -182,6 +187,37 @@ content:
             label: 費用拆解（例：廣電來回 ¥1,500＋早鳥雪票 ¥4,000–¥4,900）
             type: text
             required: true
+
+      - name: pitfalls
+        label: 避坑提醒（選填，醒目顯示於交通方案比較上方）
+        type: object
+        list: true
+        fields:
+          - name: level
+            label: 警示等級
+            type: select
+            default: warning
+            options:
+              values:
+                - value: warning
+                  label: 注意提醒（warning・淡黃）
+                - value: critical
+                  label: 重大避坑（critical・淡紅）
+          - name: tag
+            label: 分類標籤（簡短 2–4 字，例：預約落差、行李、現場）
+            type: string
+            required: true
+          - name: text
+            label: 客觀說明（1–2 句話，避免主觀情緒用語）
+            type: text
+            required: true
+          - name: source
+            label: 來源（選填，例：實測、網友回報）
+            type: string
+          - name: date
+            label: 確認年月（選填，格式 YYYY-MM，例：2027-01）
+            type: string
+            pattern: "^\\d{4}-\\d{2}$"
 
       - name: bus_packages
         label: 巴士套票／接駁比較表

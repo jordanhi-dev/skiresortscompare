@@ -47,6 +47,11 @@
       "description": "首頁卡片 2–3 個超精煉特點標籤（每個 4–8 字，例：西日本最大級、最長滑道 10km、平日雪票 ¥0）",
       "items": { "type": "string" }
     },
+    "review_tags": {
+      "type": "array",
+      "description": "客觀、功能導向的實測體驗膠囊標籤（選填，建議 3–5 個，例：當天來回順暢、接駁準時、雪板好放、實車偏空）",
+      "items": { "type": "string" }
+    },
     "access_type": {
       "type": "array",
       "items": {
@@ -82,6 +87,39 @@
           },
           "total_jpy": { "type": "string" },
           "breakdown": { "type": "string" }
+        }
+      }
+    },
+    "pitfalls": {
+      "type": "array",
+      "description": "實測／現場避坑警告（選填，醒目呈現於雪場內頁交通方案比較上方）",
+      "items": {
+        "type": "object",
+        "required": ["tag", "text"],
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": ["critical", "warning"],
+            "default": "warning",
+            "description": "警示等級：critical（重大避坑・淡紅）或 warning（注意提醒・淡黃，預設）"
+          },
+          "tag": {
+            "type": "string",
+            "description": "簡短分類標籤（例：預約落差、行李、現場）"
+          },
+          "text": {
+            "type": "string",
+            "description": "客觀陳述的一至兩句話，避免主觀情緒用語"
+          },
+          "source": {
+            "type": "string",
+            "description": "資訊來源（選填，例：實測、網友回報）"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "確認年月（選填，格式 YYYY-MM，例：2027-01）"
+          }
         }
       }
     },

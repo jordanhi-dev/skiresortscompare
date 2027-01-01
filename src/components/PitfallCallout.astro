@@ -1,0 +1,170 @@
+---
+import type { PitfallItem } from '../types/resort';
+import InlineTokens from './InlineTokens.astro';
+
+interface Props {
+  pitfalls?: PitfallItem[];
+}
+
+const { pitfalls = [] } = Astro.props;
+const validPitfalls = pitfalls.filter((item) => item && item.text?.trim());
+---
+
+{validPitfalls.length > 0 && (
+  <section class="pitfall-panel" aria-label="實測避坑提醒">
+    <div class="pitfall-panel__eyebrow">
+      <svg
+        width="13"
+        height="13"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M7.13 2.5a1 1 0 0 1 1.74 0l5.66 9.9A1 1 0 0 1 13.66 14H2.34a1 1 0 0 1-.87-1.5l5.66-10Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M8 6v3.2M8 11.4h.01"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span>實測避坑提醒</span>
+    </div>
+
+    <div class="pitfall-list">
+      {validPitfalls.map((item) => {
+        const level = item.level === 'critical' ? 'critical' : 'warning';
+        const tagText = item.tag?.trim() || (level === 'critical' ? '重要避坑' : '現場提醒');
+        const metaParts = [item.date?.trim(), item.source?.trim()].filter(Boolean);
+        const metaText = metaParts.join(' ');
+        return (
+          <div class={`pitfall-callout pitfall-callout--${level}`} role="note">
+            <div class="pitfall-callout__body">
+              <span class={`pitfall-tag pitfall-tag--${level}`}>{tagText}</span>
+              <p class="pitfall-text">
+                <InlineTokens text={item.text.trim()} highlight={false} />
+              </p>
+            </div>
+            {metaText && (
+              <div class="pitfall-meta">{metaText}</div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </section>
+)}
+
+<style>
+  .pitfall-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .pitfall-panel__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .pitfall-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .pitfall-callout {
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--amber-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--amber-bg);
+    padding: 0.65rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .pitfall-callout--critical {
+    border-color: #fecaca;
+    border-left-color: var(--red-border);
+    background-color: var(--red-bg);
+  }
+
+  .pitfall-callout__body {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .pitfall-tag {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.48rem;
+    border-radius: 5px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: nowrap;
+    margin-top: 0.05rem;
+  }
+
+  .pitfall-tag--warning {
+    background-color: #fef3c7;
+    color: var(--amber-text);
+    border: 1px solid #fcd34d;
+  }
+
+  .pitfall-tag--critical {
+    background-color: #fee2e2;
+    color: var(--red-text);
+    border: 1px solid #fca5a5;
+  }
+
+  .pitfall-text {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+  }
+
+  .pitfall-meta {
+    align-self: flex-end;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    .pitfall-callout {
+      padding: 0.6rem 0.75rem;
+    }
+
+    .pitfall-callout__body {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+  }
+</style>

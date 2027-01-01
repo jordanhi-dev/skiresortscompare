@@ -81,6 +81,21 @@ export interface BusPackage {
   is_pr: boolean;
 }
 
+export type PitfallLevel = 'critical' | 'warning';
+
+export interface PitfallItem {
+  /** 警示等級：critical（重大避坑・淡紅）或 warning（注意提醒・淡黃，預設） */
+  level?: PitfallLevel;
+  /** 簡短分類標籤（例：預約落差、行李、現場） */
+  tag: string;
+  /** 客觀陳述的一至兩句話，避免主觀情緒用語 */
+  text: string;
+  /** 資訊來源（選填，例：實測、網友回報） */
+  source?: string;
+  /** 確認年月（選填，格式 YYYY-MM，例：2027-01） */
+  date?: string;
+}
+
 export interface GotchaItem {
   severity: GotchaSeverity;
   applies_to?: string;
@@ -123,11 +138,15 @@ export interface ResortData {
   name: LocalizedText;
   tagline?: LocalizedText;
   highlights?: string[];
+  /** 客觀、功能導向的實測體驗膠囊標籤（選填，建議 3–5 個，例：當天來回順暢、接駁準時、雪板好放） */
+  review_tags?: string[];
   access_type: AccessType[];
   departure_hubs: string[];
   last_verified: string | null;
   official_url: string;
   budget_summary?: BudgetOption[];
+  /** 實測／現場避坑警告（選填，醒目顯示於交通方案比較上方） */
+  pitfalls?: PitfallItem[];
   bus_packages: BusPackage[];
   gotchas: GotchaItem[];
   ticket_deals: TicketDeal[];

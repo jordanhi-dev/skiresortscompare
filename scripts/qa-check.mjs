@@ -254,6 +254,44 @@ for (const file of jsonFiles) {
     }
   });
 
+  // Optional field-tested pitfalls
+  if (data.pitfalls !== undefined) {
+    if (!Array.isArray(data.pitfalls)) {
+      addError(file, 'pitfalls must be an array');
+    } else {
+      data.pitfalls.forEach((p, idx) => {
+        const scope = `${file} pitfalls[${idx}]`;
+        if (p.level !== undefined && p.level !== 'critical' && p.level !== 'warning') {
+          addError(`${scope}.level`, `Invalid level "${p.level}" (expected "critical" or "warning")`);
+        }
+        if (!p.tag || typeof p.tag !== 'string' || !p.tag.trim()) {
+          addError(`${scope}.tag`, 'Pitfall tag must be a non-empty string');
+        }
+        if (!p.text || typeof p.text !== 'string' || !p.text.trim()) {
+          addError(`${scope}.text`, 'Pitfall text must be a non-empty string');
+        } else {
+          checkFormattingRules(p.text, `${scope}.text`);
+        }
+        if (p.date && !/^\d{4}-\d{2}$/.test(p.date)) {
+          addError(`${scope}.date`, `Invalid pitfall date "${p.date}" (expected YYYY-MM)`);
+        }
+      });
+    }
+  }
+
+  // Optional objective review tags
+  if (data.review_tags !== undefined) {
+    if (!Array.isArray(data.review_tags)) {
+      addError(file, 'review_tags must be an array of strings');
+    } else {
+      data.review_tags.forEach((tag, idx) => {
+        if (typeof tag !== 'string' || !tag.trim()) {
+          addError(`${file} review_tags[${idx}]`, 'Each review_tags entry must be a non-empty string');
+        }
+      });
+    }
+  }
+
   // Gotchas
   (data.gotchas ?? []).forEach((g, idx) => {
     const scope = `${file} gotchas[${idx}] (${g.tag})`;

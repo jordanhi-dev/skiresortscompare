@@ -4,6 +4,8 @@ import VerificationBadge from '../../components/VerificationBadge.astro';
 import BusComparisonTable from '../../components/BusComparisonTable.astro';
 import TicketDealsTable from '../../components/TicketDealsTable.astro';
 import ShuttleTrapCard from '../../components/ShuttleTrapCard.astro';
+import PitfallCallout from '../../components/PitfallCallout.astro';
+import ReviewTagsBar from '../../components/ReviewTagsBar.astro';
 import NotifyForm from '../../components/NotifyForm.astro';
 import InlineTokens from '../../components/InlineTokens.astro';
 import {
@@ -115,11 +117,15 @@ const cityBreadcrumbMap = Object.fromEntries(
         lastVerified={resort.last_verified}
       />
     </div>
+
+    <ReviewTagsBar tags={resort.review_tags} />
   </header>
 
   <div class="detail-layout">
-    <!-- Left Main Workspace: Transport 2-Tab -> Ticket Deals -> Shared Alerts -->
+    <!-- Left Main Workspace: Pitfalls -> Transport 2-Tab -> Ticket Deals -> Shared Alerts -->
     <div class="detail-main">
+      <PitfallCallout pitfalls={resort.pitfalls} />
+
       <section class="panel-section" aria-labelledby="bus-heading">
         <div class="section-header section-header--tight">
           <h2 id="bus-heading">交通方案比較</h2>
