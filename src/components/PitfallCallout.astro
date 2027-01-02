@@ -2,82 +2,51 @@
 import type { PitfallItem } from '../types/resort';
 import InlineTokens from './InlineTokens.astro';
 
-interface Props {
-  pitfalls?: PitfallItem[];
+export interface IndexedPitfall {
+  id: string;
+  item: PitfallItem;
 }
 
-const { pitfalls = [] } = Astro.props;
-const validPitfalls = pitfalls.filter((item) => item && item.text?.trim());
+interface Props {
+  items?: IndexedPitfall[];
+}
+
+const { items = [] } = Astro.props;
+const validItems = items.filter((entry) => entry && entry.item?.text?.trim());
 ---
 
-{validPitfalls.length > 0 && (
-  <section class="pitfall-panel" aria-label="行前避坑提醒">
-    <div class="pitfall-panel__eyebrow">
-      <svg
-        width="13"
-        height="13"
-        viewBox="0 0 16 16"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M7.13 2.5a1 1 0 0 1 1.74 0l5.66 9.9A1 1 0 0 1 13.66 14H2.34a1 1 0 0 1-.87-1.5l5.66-10Z"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linejoin="round"
-        />
-        <path
-          d="M8 6v3.2M8 11.4h.01"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-        />
-      </svg>
-      <span>行前避坑提醒</span>
-    </div>
-
-    <div class="pitfall-list">
-      {validPitfalls.map((item) => {
-        const level = item.level === 'critical' ? 'critical' : 'warning';
-        const tagText = item.tag?.trim() || (level === 'critical' ? '重要避坑' : '現場提醒');
-        const metaParts = [item.date?.trim(), item.source?.trim()].filter(Boolean);
-        const metaText = metaParts.join(' ');
-        return (
-          <div class={`pitfall-callout pitfall-callout--${level}`} role="note">
-            <div class="pitfall-callout__body">
+{validItems.length > 0 && (
+  <div class="pitfall-list" role="list" aria-label="實測與行前避坑細節">
+    {validItems.map(({ id, item }) => {
+      const level = item.level === 'critical' ? 'critical' : 'warning';
+      const tagText = item.tag?.trim() || (level === 'critical' ? '重要避坑' : '行前提醒');
+      const scopeText = item.applies_to?.trim() || '雪場共通';
+      const metaParts = [item.date?.trim(), item.source?.trim()].filter(Boolean);
+      const metaText = metaParts.join(' ');
+      return (
+        <div
+          id={id}
+          class={`pitfall-callout pitfall-callout--${level}`}
+          role="listitem"
+          data-pitfall-item
+        >
+          <div class="pitfall-callout__head">
+            <div class="pitfall-callout__badges">
               <span class={`pitfall-tag pitfall-tag--${level}`}>{tagText}</span>
-              <p class="pitfall-text">
-                <InlineTokens text={item.text.trim()} highlight={false} />
-              </p>
+              <span class="pitfall-scope">{scopeText}</span>
             </div>
-            {metaText && (
-              <div class="pitfall-meta">{metaText}</div>
-            )}
+            {metaText && <span class="pitfall-meta">{metaText}</span>}
           </div>
-        );
-      })}
-    </div>
-  </section>
+          <p class="pitfall-text">
+            <InlineTokens text={item.text.trim()} highlight={false} />
+          </p>
+        </div>
+      );
+    })}
+  </div>
 )}
 
 <style>
-  .pitfall-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    min-width: 0;
-  }
-
-  .pitfall-panel__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.32rem;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--text-muted);
-    letter-spacing: 0.02em;
-  }
-
   .pitfall-list {
     display: flex;
     flex-direction: column;
@@ -90,12 +59,14 @@ const validPitfalls = pitfalls.filter((item) => item && item.text?.trim());
     border-left: 4px solid var(--amber-border);
     border-radius: var(--radius-sm);
     background-color: var(--amber-bg);
-    padding: 0.65rem 0.85rem;
+    padding: 0.62rem 0.85rem;
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.34rem;
     min-width: 0;
     overflow: hidden;
+    scroll-margin-top: 5rem;
+    transition: box-shadow 0.22s ease, border-color 0.22s ease;
   }
 
   .pitfall-callout--critical {
@@ -104,10 +75,32 @@ const validPitfalls = pitfalls.filter((item) => item && item.text?.trim());
     background-color: var(--red-bg);
   }
 
-  .pitfall-callout__body {
+  .pitfall-callout:target,
+  .pitfall-callout.is-highlighted {
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35), var(--shadow-sm);
+    border-color: var(--amber-border);
+  }
+
+  .pitfall-callout--critical:target,
+  .pitfall-callout--critical.is-highlighted {
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.32), var(--shadow-sm);
+    border-color: var(--red-border);
+  }
+
+  .pitfall-callout__head {
     display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.5rem;
+    min-width: 0;
+  }
+
+  .pitfall-callout__badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
     min-width: 0;
   }
 
@@ -119,9 +112,8 @@ const validPitfalls = pitfalls.filter((item) => item && item.text?.trim());
     border-radius: 5px;
     font-size: 0.73rem;
     font-weight: 800;
-    line-height: 1.4;
+    line-height: 1.38;
     white-space: nowrap;
-    margin-top: 0.05rem;
   }
 
   .pitfall-tag--warning {
@@ -136,19 +128,21 @@ const validPitfalls = pitfalls.filter((item) => item && item.text?.trim());
     border: 1px solid #fca5a5;
   }
 
-  .pitfall-text {
-    margin: 0;
-    flex: 1;
-    min-width: 0;
-    font-size: 0.86rem;
-    font-weight: 600;
-    line-height: 1.55;
-    color: var(--text-primary);
-    overflow-wrap: break-word;
+  .pitfall-scope {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.08rem 0.45rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: var(--text-secondary);
+    font-size: 0.71rem;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
   }
 
   .pitfall-meta {
-    align-self: flex-end;
     font-size: 0.72rem;
     font-weight: 600;
     color: var(--text-muted);
@@ -157,14 +151,12 @@ const validPitfalls = pitfalls.filter((item) => item && item.text?.trim());
     white-space: nowrap;
   }
 
-  @media (max-width: 480px) {
-    .pitfall-callout {
-      padding: 0.6rem 0.75rem;
-    }
-
-    .pitfall-callout__body {
-      flex-direction: column;
-      gap: 0.3rem;
-    }
+  .pitfall-text {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.56;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
   }
 </style>

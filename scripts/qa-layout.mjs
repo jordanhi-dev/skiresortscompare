@@ -337,6 +337,7 @@ const AUDIT_EXPRESSION = `(function(viewportWidth) {
     '.origin-chip',
     '.timing-chip',
     '.pitfall-tag',
+    '.pitfall-pill',
     '.review-tag',
   ];
   for (const sel of singleLineSelectors) {

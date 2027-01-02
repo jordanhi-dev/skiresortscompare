@@ -252,6 +252,18 @@ for (const file of jsonFiles) {
         'url and timetable_url are identical — check if there is a dedicated booking system URL or a #timetable anchor'
       );
     }
+
+    if (pkg.review_tags !== undefined) {
+      if (!Array.isArray(pkg.review_tags)) {
+        addError(`${scope}.review_tags`, 'bus_packages[].review_tags must be an array of strings');
+      } else {
+        pkg.review_tags.forEach((tag, rIdx) => {
+          if (typeof tag !== 'string' || !tag.trim()) {
+            addError(`${scope}.review_tags[${rIdx}]`, 'Each review_tags entry must be a non-empty string');
+          }
+        });
+      }
+    }
   });
 
   // Optional field-tested pitfalls

@@ -92,7 +92,7 @@
     },
     "pitfalls": {
       "type": "array",
-      "description": "實測／現場避坑警告（選填，醒目呈現於雪場內頁交通方案比較上方）",
+      "description": "實測／行前避坑清單（選填）：膠囊依 applies_to 分流顯示於頁首或對應交通方案時刻表下方，完整說明統整於頁底注意事項區",
       "items": {
         "type": "object",
         "required": ["tag", "text"],
@@ -103,17 +103,21 @@
             "default": "warning",
             "description": "警示等級：critical（重大避坑・淡紅）或 warning（注意提醒・淡黃，預設）"
           },
+          "applies_to": {
+            "type": "string",
+            "description": "歸屬方案（選填）：留空代表雪場共通（顯示於頁首膠囊）；填入與 bus_packages[].scope_label 相符字串則顯示於該方案時刻表下方"
+          },
           "tag": {
             "type": "string",
-            "description": "簡短分類標籤（例：預約落差、行李、現場）"
+            "description": "簡短膠囊標籤（建議 4–10 字，例：須戶外收板、預約系統常額滿、回程空等 1.5h）"
           },
           "text": {
             "type": "string",
-            "description": "客觀陳述的一至兩句話，避免主觀情緒用語"
+            "description": "客觀陳述的一至兩句完整說明（顯示於頁底注意事項區）"
           },
           "source": {
             "type": "string",
-            "description": "資訊來源（選填，例：實測、網友回報）"
+            "description": "資訊來源（選填，例：實測、網友回報、時刻表核對、官方規範）"
           },
           "date": {
             "type": "string",
@@ -154,7 +158,7 @@
           },
           "scope_label": {
             "type": "string",
-            "description": "對應 gotchas[].applies_to 的方案標籤（選填；相符的注意事項將收納於本方案卡片內的可展開區塊）"
+            "description": "對應 gotchas[].applies_to 與 pitfalls[].applies_to 的方案標籤（選填）"
           },
           "departure_point": { "type": "string" },
           "price_range_jpy": { "type": ["string", "null"] },
@@ -167,6 +171,11 @@
             ]
           },
           "availability_note": { "type": "string" },
+          "review_tags": {
+            "type": "array",
+            "description": "該交通方案專屬的實測體驗膠囊標籤（選填，顯示於時刻表下方，例：實車偏空、接駁準時）",
+            "items": { "type": "string" }
+          },
           "schedule_groups": {
             "type": "array",
             "description": "結構化時刻表分組（多組時前端自動顯示假日／平日切換按鈕；單組顯示運行日標籤）",

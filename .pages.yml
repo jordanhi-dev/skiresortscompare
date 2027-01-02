@@ -189,7 +189,7 @@ content:
             required: true
 
       - name: pitfalls
-        label: 避坑提醒（選填，醒目顯示於交通方案比較上方）
+        label: 避坑提醒（選填：膠囊依歸屬顯示於頁首或時刻表下方，完整說明統整於頁底注意事項）
         type: object
         list: true
         fields:
@@ -203,16 +203,19 @@ content:
                   label: 注意提醒（warning・淡黃）
                 - value: critical
                   label: 重大避坑（critical・淡紅）
+          - name: applies_to
+            label: 歸屬方案（留空＝雪場共通放頁首；填寫與交通方案「對應注意事項的方案名稱」相同字串＝放該方案時刻表下方）
+            type: string
           - name: tag
-            label: 分類標籤（簡短 2–4 字，例：預約落差、行李、現場）
+            label: 膠囊短標籤（建議 4–10 字，例：須戶外收板、預約系統常額滿、回程空等 1.5h）
             type: string
             required: true
           - name: text
-            label: 客觀說明（1–2 句話，避免主觀情緒用語）
+            label: 完整客觀說明（1–2 句話，顯示於頁底注意事項區）
             type: text
             required: true
           - name: source
-            label: 來源（選填，例：實測、網友回報）
+            label: 來源（選填，例：實測、網友回報、時刻表核對、官方規範）
             type: string
           - name: date
             label: 確認年月（選填，格式 YYYY-MM，例：2027-01）
@@ -244,8 +247,12 @@ content:
             label: 方案特點標籤（例：最省錢・每日可搭、免轉乘直達）
             type: string
           - name: scope_label
-            label: 對應注意事項的方案名稱（與 gotchas 的適用方案完全一致時，會自動收入本卡片展開）
+            label: 對應注意事項與避坑膠囊的方案名稱（與 gotchas／pitfalls 的歸屬方案一致時自動歸位）
             type: string
+          - name: review_tags
+            label: 該交通方案實測體驗膠囊（選填，顯示於時刻表下方，例：實車偏空、接駁準時）
+            type: string
+            list: true
           - name: departure_point
             label: 出發／上車地點
             type: string

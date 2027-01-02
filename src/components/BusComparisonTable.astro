@@ -1,5 +1,5 @@
 ---
-import type { BusPackage, GotchaItem, RentalOption, TransportMode } from '../types/resort';
+import type { BusPackage, GotchaItem, PitfallItem, RentalOption, TransportMode } from '../types/resort';
 import { splitPipeSegments, splitRouteChunks } from '../lib/format';
 import {
   getCompactProviderTitle,
@@ -11,6 +11,7 @@ import {
 } from '../lib/resorts';
 import FormattedList from './FormattedList.astro';
 import InlineTokens from './InlineTokens.astro';
+import ReviewTagsBar from './ReviewTagsBar.astro';
 import ScheduleCard from './ScheduleCard.astro';
 import ShuttleTrapCard from './ShuttleTrapCard.astro';
 import TransferTitle from './TransferTitle.astro';
@@ -18,9 +19,10 @@ import TransferTitle from './TransferTitle.astro';
 interface Props {
   packages: BusPackage[];
   gotchas?: GotchaItem[];
+  pitfalls?: Array<{ id: string; item: PitfallItem }>;
 }
 
-const { packages, gotchas = [] } = Astro.props;
+const { packages, gotchas = [], pitfalls = [] } = Astro.props;
 
 function renderIncludePill(val: boolean | null | undefined, label: string) {
   if (val === true) return { cls: 'inc-pill inc-pill--yes', text: `✓ 含${label}` };
@@ -231,6 +233,11 @@ const defaultMode: TransportMode =
                     const attachedGotchas = pkg.scope_label
                       ? gotchas.filter((g) => g.applies_to === pkg.scope_label)
                       : [];
+                    const planPitfalls = pkg.scope_label
+                      ? pitfalls
+                          .filter((p) => p.item.applies_to?.trim() === pkg.scope_label)
+                          .map((p) => ({ id: p.id, level: p.item.level, tag: p.item.tag }))
+                      : [];
                     const displayTitle = getCompactProviderTitle(pkg.provider);
                     const displayBadge = getCompactBadge(pkg.badge, origin, timing);
                     const viaStopTag = getViaStopTag(pkg, origin);
@@ -436,6 +443,12 @@ const defaultMode: TransportMode =
                               )}
                             </div>
                           )}
+
+                          <ReviewTagsBar
+                            tags={pkg.review_tags}
+                            pitfalls={planPitfalls}
+                            compact={true}
+                          />
 
                           {pkg.availability_note?.trim() && (
                             <div class="plan-detail__notes">

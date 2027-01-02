@@ -74,6 +74,8 @@ export interface BusPackage {
   /** 時刻表底部細灰備註（例：車程、停開日、時刻表版本） */
   schedule_note?: string;
   schedule_summary?: string;
+  /** 該交通方案專屬的實測體驗膠囊標籤（選填，顯示於時刻表下方，例：實車偏空、接駁準時） */
+  review_tags?: string[];
   url: string;
   info_url?: string;
   timetable_url?: string;
@@ -86,11 +88,13 @@ export type PitfallLevel = 'critical' | 'warning';
 export interface PitfallItem {
   /** 警示等級：critical（重大避坑・淡紅）或 warning（注意提醒・淡黃，預設） */
   level?: PitfallLevel;
-  /** 簡短分類標籤（例：預約落差、行李、現場） */
+  /** 歸屬方案（選填）：留空代表雪場共通（顯示於頁首膠囊列）；與 bus_packages[].scope_label 相符則顯示於該方案時刻表下方膠囊列 */
+  applies_to?: string;
+  /** 簡短膠囊文字（建議 4–10 字，直接顯示為膠囊標籤，例：須戶外收板、預約系統常額滿、回程空等 1.5h） */
   tag: string;
-  /** 客觀陳述的一至兩句話，避免主觀情緒用語 */
+  /** 客觀陳述的一至兩句完整說明（統整顯示於頁面最下方注意事項區塊） */
   text: string;
-  /** 資訊來源（選填，例：實測、網友回報） */
+  /** 資訊來源（選填，例：實測、網友回報、時刻表核對、官方規範） */
   source?: string;
   /** 確認年月（選填，格式 YYYY-MM，例：2027-01） */
   date?: string;
