@@ -144,6 +144,24 @@ content:
               label: JR 小樽站
             - value: otaru_chikko_station
               label: JR 小樽築港站
+            - value: jozankei_onsen
+              label: 定山溪溫泉
+            - value: asahikawa_city
+              label: 旭川市區
+            - value: asahikawa_station
+              label: JR 旭川站
+            - value: asahikawa_airport
+              label: 旭川機場
+            - value: furano_city
+              label: 富良野市區
+            - value: obihiro_station
+              label: JR 帶廣站
+            - value: hakodate_station
+              label: JR 函館站
+            - value: shin_hakodate_hokuto_station
+              label: 新函館北斗站
+            - value: onuma_koen_station
+              label: JR 大沼公園站
             - value: hiroshima_station
               label: 廣島站
             - value: hiroshima_bus_center

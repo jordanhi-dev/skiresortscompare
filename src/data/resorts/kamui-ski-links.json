@@ -1,0 +1,140 @@
+{
+  "slug": "kamui-ski-links",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・旭川市",
+    "ja": "北海道・旭川市"
+  },
+  "name": {
+    "zh-TW": "神居滑雪場（カムイスキーリンクス）",
+    "ja": "カムイスキーリンクス"
+  },
+  "tagline": {
+    "zh-TW": "旭川首選超值粉雪大場，1 日券僅 ¥5,300 且享旭川・札幌・富良野直達巴士。"
+  },
+  "highlights": [
+    "1 日券僅 ¥5,300",
+    "旭川直達 1 日 8 往返",
+    "札幌＆富良野亦有專車"
+  ],
+  "access_type": [
+    "route_bus",
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "asahikawa_city",
+    "asahikawa_station",
+    "sapporo_city",
+    "sapporo_station",
+    "furano_city"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.kamui-skilinks.com/access/",
+  "budget_summary": [
+    {
+      "label": "旭川出發最省",
+      "mode": "public_transit",
+      "total_jpy": "¥7,300",
+      "breakdown": "道北巴士 455 號來回 ¥2,000 ＋ 1 日券 ¥5,300"
+    },
+    {
+      "label": "札幌出發最省",
+      "mode": "tour_bus",
+      "total_jpy": "¥9,300",
+      "breakdown": "札幌直達專車來回 ¥4,000 ＋ 1 日券 ¥5,300"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "道北巴士 旭川發快速直達巴士",
+      "provider_sub": "道北バス 455 番 快速サンタ・リンクス線",
+      "mode": "public_transit",
+      "badge": "免預約・1 日 8 往返",
+      "scope_label": "道北巴士455號線",
+      "departure_point": "OMO7 旭川・JR 旭川站（22 號）→ 神居滑雪場",
+      "price_range_jpy": "¥1,000（單程）／¥2,000（來回）",
+      "price_detail": "大人（國中以上）單程 ¥1,000／來回 ¥2,000｜兒童單程 ¥500（免預約，途經聖塔禮物公園）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：班次超密且免預約，停靠 OMO7、Art Hotel、旭川站前主要飯店，車程約 40 分直達雪場；運行期間：2026/12/19–2027/3/31（僅雪場營業日行駛）",
+      "schedule_summary": "去程：OMO7 旭川 07:20–10:50／旭川站前 22 號月台 07:30–11:00（每 30 分 1 班共 8 班，車程約 40 分）；回程：雪場發 13:20–16:50（共 8 班）",
+      "url": "https://www.kamui-skilinks.com/access/",
+      "is_pr": false
+    },
+    {
+      "provider": "神居官方 札幌發直達預約巴士",
+      "provider_sub": "カムイ公式 札幌便（要予約）",
+      "mode": "tour_bus",
+      "badge": "札幌直達・2 小時",
+      "scope_label": "神居札幌直達巴士",
+      "departure_point": "Hotel Mystays 札幌アスペン → 神居滑雪場",
+      "price_range_jpy": "¥2,000（單程）／¥4,000（來回）",
+      "price_detail": "大人（國中以上）單程 ¥2,000／來回 ¥4,000｜兒童單程 ¥1,500（須線上事前刷卡付款）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：不轉 JR 直接從札幌站北口附近直達神居，來回加 1 日券總價不到 ¥10,000；運行期間：2027/1/2–3/7（最晚當日 06:00 前線上刷卡預約）",
+      "schedule_summary": "去程：08:00 Hotel Mystays 札幌アスペン發 → 10:00 抵神居；回程：16:00 神居發 → 18:00 返抵札幌（車程約 2 小時）",
+      "url": "https://www.kamui-skilinks.com/access/",
+      "is_pr": false
+    },
+    {
+      "provider": "神居官方 富良野發直達巴士",
+      "provider_sub": "カムイ公式 富良野便（要予約）",
+      "mode": "tour_bus",
+      "badge": "富良野串滑首選",
+      "scope_label": "神居富良野直達巴士",
+      "departure_point": "新富良野王子・富良野市區飯店 → 神居滑雪場",
+      "price_range_jpy": "¥1,500（單程）／¥3,000（來回）",
+      "price_detail": "大人單程 ¥1,500／來回 ¥3,000｜兒童單程 ¥1,000（最晚當日 04:00 前線上刷卡預約）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：住富良野也能當天來回刷神居粉雪，且最晚出發當日 04:00 前可線上預訂；運行期間：2026/12/26–2027/3/7",
+      "schedule_summary": "去程：07:15 富良野ナチュラクス／07:30 新富良野王子 → 09:00 抵神居；回程：16:00 神居發 → 17:30 新富良野王子／17:40 市區",
+      "url": "https://www.kamui-skilinks.com/access/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "IC 卡押金與退出聯票",
+      "title": "IC 卡押金 ¥500，且 2026–27 起不再適用北海道季票互惠網",
+      "detail": "領取 IC 雪票須另付押金 ¥500（歸還退還，未就學兒雖免費仍須押金領卡）；官方公告本季起退出「北海道スキーシーズンネット」合作優惠；此外 15:00 打烊無夜滑，請留意末班回程時間。",
+      "source_url": "https://www.kamui-skilinks.com/ticket/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "4 小時券 ¥4,600（自首次刷閘起連續計時）",
+      "platform": "神居滑雪場官網（現場窗口）",
+      "min_price_jpy": "¥4,600/4時",
+      "deal_tag": "常時",
+      "condition": "敬老（65 歲以上）¥4,100、小學生 ¥1,600；初次領取 IC 卡另付押金 ¥500（歸還退還）",
+      "url": "https://www.kamui-skilinks.com/ticket/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】窗口 1 日券 ¥5,300（09:00–15:00）",
+      "platform": "神居滑雪場官網（現場窗口）",
+      "min_price_jpy": "¥5,300/日",
+      "deal_tag": "原價",
+      "condition": "營業期間：2026/12/12–2027/3/31；敬老 ¥4,500、小學生 ¥1,800；另有 20 小時跨日券 ¥20,000（IC 卡押金另付 ¥500）",
+      "url": "https://www.kamui-skilinks.com/ticket/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "神居滑雪場 官方交通頁（旭川・札幌・富良野・機場）",
+      "url": "https://www.kamui-skilinks.com/access/",
+      "check_type": "diff"
+    },
+    {
+      "label": "神居滑雪場 官方票價頁",
+      "url": "https://www.kamui-skilinks.com/ticket/",
+      "check_type": "diff"
+    }
+  ]
+}

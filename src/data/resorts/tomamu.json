@@ -1,0 +1,154 @@
+{
+  "slug": "tomamu",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "北海道・占冠村",
+    "ja": "北海道・占冠村"
+  },
+  "name": {
+    "zh-TW": "星野渡假村 Tomamu（星野リゾート トマム）",
+    "ja": "星野リゾート トマム"
+  },
+  "tagline": {
+    "zh-TW": "札幌日歸套票含 1 日券僅 ¥9,800，帶廣站週末假日更有免費直達接駁車。"
+  },
+  "highlights": [
+    "札幌套票 ¥9,800 含券",
+    "帶廣站免費接駁巴士",
+    "29 條雪道最長 4.2km"
+  ],
+  "access_type": [
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "sapporo_station",
+    "obihiro_station",
+    "asahikawa_city",
+    "furano_city"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.snowtomamu.jp/bus_26w/",
+  "budget_summary": [
+    {
+      "label": "帶廣出發最省",
+      "mode": "tour_bus",
+      "total_jpy": "¥9,200",
+      "breakdown": "帶廣站免費接駁來回 ¥0 ＋ WEB 1 日券 ¥9,200"
+    },
+    {
+      "label": "札幌出發最省",
+      "mode": "tour_bus",
+      "total_jpy": "¥9,800",
+      "breakdown": "北海道渡假村專車來回＋1 日纜車券套票 ¥9,800（比單買省 ¥6,400）"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "北海道渡假村專車・Tomamu線",
+      "provider_sub": "トマム発着バスライナー（日帰りパック）",
+      "mode": "tour_bus",
+      "badge": "含 1 日券・比單買省 ¥6,400",
+      "scope_label": "渡假村專車Tomamu線",
+      "departure_point": "札幌市區（New Otani Inn）→ 星野 Tomamu",
+      "price_range_jpy": "¥9,800（含 1 日券）／¥7,000（純單程）",
+      "price_detail": "札幌 ⇔ Tomamu 往返巴士＋1 日纜車券大人 ¥9,800（小學生 ¥8,200）｜亦可單向去札幌回新千歲機場同價 ¥9,800",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：單買旺季 WEB 1 日券即需 ¥9,200，本套票等於札幌來回車資僅多 ¥600；運行期間：2026/12/2–2027/3/30 每日 1 往復（9 日前保證出車）",
+      "schedule_summary": "去程（7701 便）：07:50 札幌 New Otani Inn 發 → 10:50 抵渡假村中心；回程（7710 便）：16:10 渡假村中心發 → 19:55 返札幌（經新千歲機場）",
+      "url": "https://www.snowtomamu.jp/bus_26w/",
+      "is_pr": false
+    },
+    {
+      "provider": "星野官方 帶廣發免費接駁巴士",
+      "provider_sub": "帯広駅 ⇔ トマム 無料送迎バス（要予約）",
+      "mode": "tour_bus",
+      "badge": "¥0 免費・70 分直達",
+      "scope_label": "帶廣站免費接駁巴士",
+      "departure_point": "JR 帶廣站 → 星野 Tomamu 渡假村中心",
+      "price_range_jpy": "¥0（來回免費・要予約）",
+      "price_detail": "大人・兒童皆免費（須事前線上預約，最晚前日 18:00；9 日前無人預約之班次不發車）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：直行高速僅約 70 分鐘且去回完全免費，時段可完整滑滿 7 小時；運行期間：2026/12/18–2027/4/4 限週五六日及假日（12/25–1/11 每日運行）",
+      "schedule_summary": "去程（1307 便）：08:25 帶廣站發 → 09:35 抵渡假村中心；回程（1310 便）：17:00 渡假村中心發 → 18:10 返帶廣站",
+      "url": "https://www.snowtomamu.jp/winter/topics/obihiro/",
+      "info_url": "https://www.snowtomamu.jp/bus_26w/",
+      "is_pr": false
+    },
+    {
+      "provider": "北海道粉雪帶專車・旭川富良野線",
+      "provider_sub": "北海道パウダーベルトライナー",
+      "mode": "tour_bus",
+      "badge": "串聯旭川・富良野",
+      "scope_label": "粉雪帶專車Tomamu線",
+      "departure_point": "旭川 OMO7・富良野各飯店 → 星野 Tomamu",
+      "price_range_jpy": "¥6,000（旭川單程）／¥5,500（富良野單程）",
+      "price_detail": "旭川 OMO7 ⇔ Tomamu 單程 ¥6,000（兒童 ¥5,000）｜富良野 ⇔ Tomamu 單程 ¥5,500（兒童 ¥4,500）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：不折返札幌直接串聯北海道粉雪帶三大據點；運行期間：2026/12/2–2027/3/30 每日 1 往復（全席預約制）",
+      "schedule_summary": "去程：14:10 旭川 OMO7／16:20 富良野 → 17:45 抵 Tomamu；回程：08:10 Tomamu 發 → 09:35 富良野／11:50 旭川",
+      "url": "https://www.access-n.jp/winter2026/skibus/detail/furano_tomamu.html",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "渡假村專車Tomamu線",
+      "tag": "9 日前未滿無人則停開",
+      "title": "全線專車須注意「9 日前預約條件」，且回程 7710 便經新千歲機場恐須換車",
+      "detail": "北海道アクセスネットワーク規定若乘車前 9 日無人預約即不發車，8 日內僅限已決定出車且有空席時可線上加訂；此外帶廣免費巴士僅限週五六日及假日運行（12/25–1/11 除外）。",
+      "source_url": "https://www.snowtomamu.jp/bus_26w/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "札幌往返巴士＋1 日券套票 ¥9,800（幾乎免費送來回巴士）",
+      "platform": "星野 Tomamu 官方巴士專頁",
+      "min_price_jpy": "¥9,800/套票",
+      "deal_tag": "限定",
+      "condition": "適用期間：2026/12/2–2027/3/30 每日 1 往復；另可選去札幌回新千歲機場（小學生 ¥8,200）",
+      "url": "https://www.snowtomamu.jp/bus_26w/",
+      "is_pr": false
+    },
+    {
+      "title": "官網 WEB 預購 1 日券 ¥9,200（4 小時券 ¥7,200）",
+      "platform": "星野 Tomamu 官網",
+      "min_price_jpy": "¥7,200/4時",
+      "deal_tag": "常時",
+      "condition": "比現場窗口省 ¥300，當日線上買即可；初滑（12/1–20）與春季（3/29–4/5）1 日券 ¥5,000（免 IC 卡押金、6 歲以下免費）",
+      "url": "https://www.snowtomamu.jp/winter/ski/ticket/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】窗口 1 日券 ¥9,500（4 小時券 ¥7,500）",
+      "platform": "星野 Tomamu 官網（現場窗口）",
+      "min_price_jpy": "¥9,500/日",
+      "deal_tag": "原價",
+      "condition": "敬老（60 歲以上）¥9,000、兒童（7–11 歲）¥7,500、After 15（15:00–18:00）¥5,500（免 IC 卡押金）",
+      "url": "https://www.snowtomamu.jp/winter/ski/ticket/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "星野 Tomamu 2026-27 冬季巴士總覽頁",
+      "url": "https://www.snowtomamu.jp/bus_26w/",
+      "check_type": "diff"
+    },
+    {
+      "label": "星野 Tomamu 纜車票價頁",
+      "url": "https://www.snowtomamu.jp/winter/ski/ticket/",
+      "check_type": "diff"
+    },
+    {
+      "label": "帶廣站⇔Tomamu 免費接駁專頁",
+      "url": "https://www.snowtomamu.jp/winter/topics/obihiro/",
+      "check_type": "diff"
+    }
+  ]
+}

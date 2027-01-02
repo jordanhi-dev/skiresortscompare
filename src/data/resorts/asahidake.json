@@ -1,0 +1,106 @@
+{
+  "slug": "asahidake",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・東川町",
+    "ja": "北海道・東川町"
+  },
+  "name": {
+    "zh-TW": "大雪山旭岳（大雪山旭岳ロープウェイ）",
+    "ja": "大雪山旭岳ロープウェイ"
+  },
+  "tagline": {
+    "zh-TW": "北海道最高峰野雪聖地，搭 101 人空中纜車直上 1,600m，旭川站直達巴士約 108 分。"
+  },
+  "highlights": [
+    "北海道最高峰野雪",
+    "冬季纜車往復 ¥3,000",
+    "旭川站每日 4 班直達"
+  ],
+  "access_type": [
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "asahikawa_city",
+    "asahikawa_station",
+    "asahikawa_airport"
+  ],
+  "last_verified": null,
+  "official_url": "https://asahidake.hokkaido.jp/ja/",
+  "budget_summary": [
+    {
+      "label": "旭川出發最省",
+      "mode": "public_transit",
+      "total_jpy": "¥7,600",
+      "breakdown": "いで湯號 66 號來回 ¥4,600 ＋ 纜車往復券 ¥3,000"
+    },
+    {
+      "label": "旭川機場出發",
+      "mode": "public_transit",
+      "total_jpy": "¥6,300",
+      "breakdown": "いで湯號 66 號機場來回 ¥3,300 ＋ 纜車往復券 ¥3,000"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "旭川電氣軌道 いで湯號巴士",
+      "provider_sub": "旭川電気軌道 66 番 旭岳線（いで湯号）",
+      "mode": "public_transit",
+      "badge": "免預約・直達山麓",
+      "scope_label": "旭川電氣軌道66號線",
+      "departure_point": "JR 旭川站 ⑨ 月台・旭川機場 → 大雪山旭岳",
+      "price_range_jpy": "¥2,300（單程）／¥4,600（旭川來回）",
+      "price_detail": "旭川站 ⇔ 旭岳單程 ¥2,300／來回 ¥4,600（無來回折扣）｜旭川機場 ⇔ 旭岳單程 ¥1,650（兒童半價）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約直達旭岳纜車山麓站，2025/10 起增至每日 4 往復；注意：僅支援 Asaca／DoCARD，不支援全國交通 IC 卡，且行李限每人 1 件",
+      "schedule_summary": "去程：旭川站 ⑨ 月台 07:15、09:15、12:15、14:15 → 約 1 小時 48 分抵旭岳（09:03–16:03）；回程：旭岳發 09:55、11:55、14:55、16:55 → 約 1 小時 38 分返旭川站",
+      "url": "https://www.asahikawa-denkikidou.jp/asahidaek_line/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "全方案共通",
+      "tag": "非一般壓雪場・天候停駛",
+      "capsule": "無 1 日券・強風易停駛",
+      "title": "無一般吊椅與 1 日券，壓雪道開放前禁止攜板，且天候惡劣極易停駛",
+      "detail": "旭岳僅有單一空中纜車（上行末班 15:20），壓雪雪道以外皆屬高風險高山野雪區，建議具備雪崩裝備與嚮導；遇到強風大雪易整日停駛，出發前務必先查官網即時運行表。",
+      "source_url": "https://asahidake.hokkaido.jp/ja/",
+      "source": "官方規範"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "旭川電氣軌道66號線",
+      "tag": "IC 卡限制與無來回折",
+      "title": "不支援 Suica／ICOCA 等全國 IC 卡，且 1 日僅 4 班無回程折扣",
+      "detail": "いで湯號僅收現金、事先購票券或當地 Asaca／DoCARD，切勿只帶全國交通卡；去回皆須單買無來回優惠，末班回程為 16:55 旭岳發。",
+      "source_url": "https://www.asahikawa-denkikidou.jp/asahidaek_line/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "【原價基準】冬季纜車往復券 ¥3,000（無 1 日券制）",
+      "platform": "大雪山旭岳纜車官網（現場窗口）",
+      "min_price_jpy": "¥3,000/往復",
+      "deal_tag": "原價",
+      "condition": "冬季期間：2026/12/11–2027/5/9（09:00–15:40，上行末班 15:20）；兒童 ¥1,750，未就學兒 1 名免費（隨成人同行）",
+      "url": "https://asahidake.hokkaido.jp/ja/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "大雪山旭岳纜車官方網站",
+      "url": "https://asahidake.hokkaido.jp/ja/",
+      "check_type": "diff"
+    },
+    {
+      "label": "旭川電氣軌道 66 號いで湯號時刻與運賃頁",
+      "url": "https://www.asahikawa-denkikidou.jp/asahidaek_line/",
+      "check_type": "diff"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "slug": "niseko-united",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "北海道・俱知安町",
+    "ja": "北海道・倶知安町"
+  },
+  "name": {
+    "zh-TW": "二世古全山（ニセコユナイテッド）",
+    "ja": "ニセコユナイテッド"
+  },
+  "tagline": {
+    "zh-TW": "享譽全球的粉雪四大聯通雪場，札幌日歸巴士套票含全山 1 日券 ¥14,800 起。"
+  },
+  "highlights": [
+    "四大雪場全山聯通",
+    "札幌套票 ¥14,800 含券",
+    "小樽亦有直達巴士"
+  ],
+  "access_type": [
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "sapporo_station",
+    "otaru_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.niseko.ne.jp/ja/getting-to-niseko/",
+  "budget_summary": [
+    {
+      "label": "最省方案（全山 1 日券）",
+      "mode": "tour_bus",
+      "total_jpy": "¥14,800",
+      "breakdown": "北海道渡假村專車來回＋全山 1 日券套票 ¥14,800（比單買省 ¥4,700）"
+    },
+    {
+      "label": "中央巴士（安努普利）",
+      "mode": "tour_bus",
+      "total_jpy": "¥13,000",
+      "breakdown": "中央巴士來回＋安努普利單區 1 日券套票 ¥13,000"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "北海道渡假村專車・二世古線",
+      "provider_sub": "北海道リゾートライナー 全山リフト券パック",
+      "mode": "tour_bus",
+      "badge": "全山 1 日券・早發晚回",
+      "scope_label": "北海道渡假村專車二世古線",
+      "departure_point": "札幌市區指定 6 處飯店 → ヒラフ・ニセコビレッジ・アンヌプリ",
+      "price_range_jpy": "¥14,800（含全山 1 日券）／¥12,000（純來回）",
+      "price_detail": "札幌往返＋二世古全山 1 日券套票大人 ¥14,800（小學生 ¥14,000）｜純車資單程 ¥6,000（兒童 ¥5,000）／來回 ¥12,000",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：旺季單買全山 1 日券就需 ¥13,500，套票 ¥14,800 等於札幌來回車資僅多 ¥1,300；運行期間：2026/12/2–2027/3/31 每日運行（全席預約制，單程約 3–3.5 小時）",
+      "schedule_summary": "去程參考（501 便）：07:25–08:25 札幌市區飯店發 → 11:10 抵ヒラフ第一停車場／11:35 抵ヒルトンニセコビレッジ；回程參考（504 便）：16:15 ヒルトン／16:35 ヒラフ發 → 19:05–19:45 返抵札幌（現地停留約 5 小時）",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/niseko_all_mt_lift_ss.html",
+      "info_url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_rusutsu_niseko.html",
+      "is_pr": false
+    },
+    {
+      "provider": "中央巴士 札幌發二世古專車",
+      "provider_sub": "北海道中央バス ニセコスキーバス",
+      "mode": "tour_bus",
+      "badge": "單區套票 ¥13,000 起",
+      "scope_label": "中央巴士二世古線",
+      "departure_point": "札幌站前・札幌市區主要飯店 → 二世古各區",
+      "price_range_jpy": "¥13,000–¥17,000（含券）／¥10,000（純來回）",
+      "price_detail": "純車資單程 ¥6,000／來回 ¥10,000｜套票（含往返＋1 日券）：安努普利 ¥13,000、ニセコビレッジ ¥15,000、全山共通 ¥17,000（可分日使用）",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：套票不限當日來回，去回日期與雪票使用日可彈性分開（適合順便在二世古住 1–2 晚）；運行期間：2026/12/12–2027/3/22（前日 18:00 前預約）",
+      "schedule_summary": "車程約 3 小時 06 分（ヒラフ）～3 小時 41 分（アンヌプリ）；前日 18:00 前可於発車オ～ライネット預約，於窗口或車內現金購票",
+      "url": "https://teikan.chuo-bus.co.jp/ski_bus/niseko/",
+      "is_pr": false
+    },
+    {
+      "provider": "二世古專車 小樽發直達巴士",
+      "provider_sub": "ニセコライナー（小樽 ⇔ ニセコ）",
+      "mode": "tour_bus",
+      "badge": "小樽住宿轉接",
+      "scope_label": "二世古小樽專車",
+      "departure_point": "小樽市區指定飯店 → 喜樂樂轉接 → 二世古グラン・ヒラフ",
+      "price_range_jpy": "¥3,500（單程）／¥7,000（來回）",
+      "price_detail": "大人（13 歲以上）單程 ¥3,500／來回 ¥7,000｜兒童（3–12 歲）單程 ¥2,500（不含雪票）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：住小樽可銜接前往二世古，無須折返札幌市區；運行期間：2026/12/21–2027/2/26（運休日：1/1、2/5–10）；注意：本路線為小樽–喜樂樂與喜樂樂–二世古之聯接便",
+      "schedule_summary": "運行期間：2026/12/21–2027/2/26（1/1 及 2/5–2/10 運休）；採事前預約制（最晚前日 18:00），詳細班次請見北海道アクセスネットワーク官網",
+      "url": "https://www.access-n.jp/winter2026/skibus/detail/Otaru_Kiroro.html",
+      "timetable_url": "https://otaru.gr.jp/citizen/access-ski2026",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "全方案共通",
+      "tag": "日歸車程長・停留約 5 時",
+      "capsule": "單程 3 小時・停留約 5 小時",
+      "title": "從札幌日歸二世古單程需 3–3.5 小時，實際滑行時間約 4–4.5 小時",
+      "detail": "雖有早發晚回日歸專車（約 11:10 抵ヒラフ、16:35 回程發車），扣除換票與著裝實際滑行時間有限；但因套票價 ¥14,800 幾乎等於旺季單買全山雪票（¥13,500），仍具高性價比。若想完整滑滿兩天，建議改搭中央巴士套票並留宿一晚。",
+      "source_url": "https://www.access-n.jp/winter2026/lift/detail/niseko_all_mt_lift_ss.html",
+      "source": "官方規範"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "中央巴士二世古線",
+      "tag": "外語頁不能買套票",
+      "title": "中央巴士套票須於日文版預約或致電，且車內僅收現金",
+      "detail": "官網明載英語／中文翻譯預約頁無法購買スキーバスパック套票；欲購套票須先用日文版発車オ～ライネット預約一般來回席位，當天再於札幌站北口窗口或車內以現金補買套票。",
+      "source_url": "https://teikan.chuo-bus.co.jp/ski_bus/niseko/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "札幌往返巴士＋ニセコ全山 1 日券套票 ¥14,800（比單買省 ¥4,700）",
+      "platform": "北海道渡假村專車",
+      "min_price_jpy": "¥14,800/套票",
+      "deal_tag": "限定",
+      "condition": "適用期間：2026/12/2–2027/3/31 每日運行；可滑 HANAZONO・グランヒラフ・ニセコビレッジ・アンヌプリ四區，旺季單買全山 1 日券 ¥13,500",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/niseko_all_mt_lift_ss.html",
+      "is_pr": false
+    },
+    {
+      "title": "安努普利單區 1 日券 ¥7,800（5 小時券 ¥6,700）",
+      "platform": "ニセコアンヌプリ官網",
+      "min_price_jpy": "¥6,700/5時",
+      "deal_tag": "常時",
+      "condition": "旺季（12/24–2/28）僅滑アンヌプリ區較全山券省 ¥5,700；搭配中央巴士安努普利套票含來回車資共 ¥13,000",
+      "url": "https://annupuri.info/lift-tickets/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】旺季全山共通 1 日券 ¥13,500（通常期 ¥12,600）",
+      "platform": "ニセコユナイテッド官網",
+      "min_price_jpy": "¥13,500/日",
+      "deal_tag": "原價",
+      "condition": "旺季 2026/12/24–2027/2/28 大人 ¥13,500；通常期（12/12–23、3/1–22）¥12,600；春季（3/23–4/4）¥8,800；季末（4/5–5/5）¥6,300",
+      "url": "https://www.niseko.ne.jp/ja/lift/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "Niseko United 全山共通雪票頁",
+      "url": "https://www.niseko.ne.jp/ja/lift/",
+      "check_type": "diff"
+    },
+    {
+      "label": "北海道アクセスネットワーク 二世古札幌全山套票",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/niseko_all_mt_lift_ss.html",
+      "check_type": "diff"
+    },
+    {
+      "label": "中央巴士 札幌⇔二世古 2026-27 預約頁",
+      "url": "https://teikan.chuo-bus.co.jp/ski_bus/niseko/",
+      "check_type": "diff"
+    }
+  ]
+}

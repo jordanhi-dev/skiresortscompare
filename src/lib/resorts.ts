@@ -23,8 +23,17 @@ const SLUG_ORDER = [
   'takino-snow-world',
   'otaru-onze',
   'asarigawa-onsen',
+  'otaru-tenguyama',
   'kiroro',
   'rusutsu',
+  'niseko-united',
+  'tomamu',
+  'furano',
+  'kamui-ski-links',
+  'santa-present-park',
+  'asahidake',
+  'kurodake',
+  'hakodate-nanae',
   'osorakan',
   'megahira',
   'mizuho-highland',
@@ -143,11 +152,26 @@ export function resolveDepartureOrigin(pkg: BusPackage): DepartureOriginInfo {
   if (/仙台/.test(hay)) {
     return { id: 'sendai', label: '仙台出發', short: '仙台', tone: 'teal' };
   }
-  if (/札幌|手稻|手稲|圓山|円山|真駒內|真駒内|新千歲|新千歳|旭川/.test(hay)) {
+  if (/定山溪|定山渓/.test(hay)) {
+    return { id: 'jozankei', label: '定山溪出發', short: '定山溪', tone: 'teal' };
+  }
+  if (/札幌|手稻|手稲|圓山|円山|真駒內|真駒内|新千歲|新千歳/.test(hay)) {
     return { id: 'sapporo', label: '札幌出發', short: '札幌', tone: 'sky' };
   }
   if (/小樽|錢函|銭函/.test(hay)) {
     return { id: 'otaru', label: '小樽出發', short: '小樽', tone: 'teal' };
+  }
+  if (/旭川/.test(hay)) {
+    return { id: 'asahikawa', label: '旭川出發', short: '旭川', tone: 'indigo' };
+  }
+  if (/富良野/.test(hay)) {
+    return { id: 'furano', label: '富良野出發', short: '富良野', tone: 'teal' };
+  }
+  if (/帶廣|帯広/.test(hay)) {
+    return { id: 'obihiro', label: '帶廣出發', short: '帶廣', tone: 'amber' };
+  }
+  if (/函館|新函館北斗|大沼/.test(hay)) {
+    return { id: 'hakodate', label: '函館出發', short: '函館', tone: 'sky' };
   }
   if (/岡山|倉敷/.test(hay)) {
     return { id: 'okayama', label: '岡山出發', short: '岡山', tone: 'amber' };
@@ -167,7 +191,7 @@ export function resolveTripTiming(pkg: BusPackage): { label: string; kind: 'nigh
 export function getCompactProviderTitle(provider: string): string {
   return provider
     .replace(
-      /・(?:女鹿平|恐羅漢|賽歐托|瑞穗高原|九重|手稻|盤溪|藻岩山|札幌國際|藤野|瀧野|札幌|留壽都)線$/,
+      /・(?:女鹿平|恐羅漢|賽歐托|瑞穗高原|九重|手稻|盤溪|藻岩山|札幌國際|藤野|瀧野|札幌|留壽都|二世古|富良野|神居|天狗山|旭岳|黑岳|七飯|渡假村)線$/,
       ''
     )
     .trim();
@@ -282,6 +306,15 @@ export const DEPARTURE_HUB_LABELS: Record<string, string> = {
   zenibako_station: 'JR 錢函站',
   otaru_station: 'JR 小樽站',
   otaru_chikko_station: 'JR 小樽築港站',
+  jozankei_onsen: '定山溪溫泉',
+  asahikawa_city: '旭川市區',
+  asahikawa_station: 'JR 旭川站',
+  asahikawa_airport: '旭川機場',
+  furano_city: '富良野市區',
+  obihiro_station: 'JR 帶廣站',
+  hakodate_station: 'JR 函館站',
+  shin_hakodate_hokuto_station: '新函館北斗站',
+  onuma_koen_station: 'JR 大沼公園站',
   hiroshima_station: '廣島站',
   hiroshima_bus_center: '廣島巴士中心',
   fukuoka_hakata: '福岡博多',
@@ -408,8 +441,17 @@ export const RESORT_MAP_POINTS: Record<string, MapPoint> = {
   'takino-snow-world': { x: 399, y: 123 },
   'otaru-onze': { x: 387, y: 110 },
   'asarigawa-onsen': { x: 383, y: 112 },
+  'otaru-tenguyama': { x: 380, y: 109 },
   kiroro: { x: 381, y: 117 },
   rusutsu: { x: 382, y: 127 },
+  'niseko-united': { x: 373, y: 124 },
+  tomamu: { x: 430, y: 118 },
+  furano: { x: 423, y: 101 },
+  'kamui-ski-links': { x: 416, y: 82 },
+  'santa-present-park': { x: 422, y: 84 },
+  asahidake: { x: 434, y: 89 },
+  kurodake: { x: 441, y: 81 },
+  'hakodate-nanae': { x: 371, y: 152 },
   osorakan: { x: 133, y: 383 },
   megahira: { x: 134, y: 387 },
   'utopia-saioto': { x: 137, y: 379 },
@@ -438,10 +480,46 @@ export const DEPARTURE_CITIES: DepartureCityConfig[] = [
   {
     id: 'sapporo',
     name: '札幌出發',
-    badge: '北海道・市區飯店直達＆地鐵接駁',
-    subtitle: '住札幌站、大通或薄野周邊，20–50 分鐘即可搭市區滑雪接駁、Big Runs 號或地鐵／JR 轉公車日歸滑雪。',
+    badge: '北海道・市區飯店直達＆近郊粉雪',
+    subtitle: '住札幌站、大通或薄野周邊，20–50 分鐘可達市區與近郊雪場，另可搭直達專車日歸留壽都、二世古、富良野、神居與星野 Tomamu。',
     hubs: ['sapporo_city', 'sapporo_station', 'maruyama_park_station', 'makomanai_station'],
     packagePattern: /札幌|手稻|手稲|圓山|円山|真駒內|真駒内/,
+    theme: 'hokkaido',
+  },
+  {
+    id: 'otaru',
+    name: '小樽出發',
+    badge: '北海道・港都住宿串滑 6 大雪場',
+    subtitle: '住小樽站或築港周邊，搭公車或直達專車可輕鬆前往天狗山、朝里川溫泉、ONZE、喜樂樂、札幌國際與二世古。',
+    hubs: ['otaru_station', 'otaru_chikko_station', 'zenibako_station'],
+    packagePattern: /小樽|錢函|銭函/,
+    theme: 'hokkaido',
+  },
+  {
+    id: 'asahikawa',
+    name: '旭川出發',
+    badge: '北海道粉雪帶・道北樞紐',
+    subtitle: '住旭川站前或 OMO7 周邊，直達神居、聖塔禮物公園、大雪山旭岳、黑岳、富良野與星野 Tomamu。',
+    hubs: ['asahikawa_city', 'asahikawa_station', 'asahikawa_airport'],
+    packagePattern: /旭川/,
+    theme: 'hokkaido',
+  },
+  {
+    id: 'obihiro',
+    name: '帶廣出發',
+    badge: '十勝・免費接駁直達 Tomamu',
+    subtitle: '住帶廣站周邊，週末假日與跨年旺季可搭星野渡假村免費接駁巴士直達 Tomamu 當天來回。',
+    hubs: ['obihiro_station'],
+    packagePattern: /帶廣|帯広/,
+    theme: 'hokkaido',
+  },
+  {
+    id: 'hakodate',
+    name: '函館出發',
+    badge: '道南・JR 轉免費接駁直達七飯',
+    subtitle: '住函館站周邊，搭 JR 至大沼公園站或新函館北斗站，轉乘官方免費接駁巴士即可前往函館七飯雪樂園。',
+    hubs: ['hakodate_station', 'shin_hakodate_hokuto_station', 'onuma_koen_station'],
+    packagePattern: /函館|新函館北斗|大沼/,
     theme: 'hokkaido',
   },
   {
@@ -499,7 +577,35 @@ export const CITY_MAP_CONFIG: Record<string, CityMapConfig> = {
     pinX: 396,
     pinY: 115,
     labelX: 292,
-    labelY: 96,
+    labelY: 91,
+  },
+  otaru: {
+    shortName: '小樽',
+    pinX: 384,
+    pinY: 111,
+    labelX: 292,
+    labelY: 134,
+  },
+  asahikawa: {
+    shortName: '旭川',
+    pinX: 424,
+    pinY: 82,
+    labelX: 300,
+    labelY: 48,
+  },
+  obihiro: {
+    shortName: '帶廣',
+    pinX: 444,
+    pinY: 123,
+    labelX: 468,
+    labelY: 162,
+  },
+  hakodate: {
+    shortName: '函館',
+    pinX: 372,
+    pinY: 156,
+    labelX: 292,
+    labelY: 177,
   },
   hiroshima: {
     shortName: '廣島',

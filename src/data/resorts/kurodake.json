@@ -1,0 +1,91 @@
+{
+  "slug": "kurodake",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・上川町",
+    "ja": "北海道・上川町"
+  },
+  "name": {
+    "zh-TW": "大雪山黑岳（大雪山層雲峡・黒岳スキー場）",
+    "ja": "大雪山層雲峡・黒岳スキー場"
+  },
+  "tagline": {
+    "zh-TW": "層雲峽溫泉旁的秘境粉雪場，滑完直接泡溫泉且 1 日券含纜車往返只要 ¥5,200。"
+  },
+  "highlights": [
+    "1 日券含纜車 ¥5,200",
+    "12 月至 5 月超長雪季",
+    "層雲峽溫泉街步行 5 分"
+  ],
+  "access_type": [
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "asahikawa_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.rinyu.co.jp/kurodake/",
+  "budget_summary": [
+    {
+      "label": "旭川出發最省",
+      "mode": "public_transit",
+      "total_jpy": "¥9,480",
+      "breakdown": "道北巴士層雲峽線來回 ¥4,280 ＋ 1 日券（含纜車）¥5,200"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "道北巴士 旭川發層雲峽路線車",
+      "provider_sub": "道北バス 層雲峡・上川線",
+      "mode": "public_transit",
+      "badge": "免預約・終點走 5 分",
+      "scope_label": "道北巴士層雲峽線",
+      "departure_point": "JR 旭川站 → 層雲峽（徒步 5 分至纜車站）",
+      "price_range_jpy": "¥2,140（單程）／¥4,280（來回）",
+      "price_detail": "旭川站 ⇔ 層雲峽單程 ¥2,140（兒童 ¥1,070）／來回 ¥4,280（支援手機行動電子票）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：終點層雲峽溫泉總站步行 5 分鐘即達黑岳纜車山麓站，可安排滑完雪直接住宿溫泉街；車程約 1 小時 50 分",
+      "schedule_summary": "每日運行（免預約，車程約 1 小時 50 分）；建議於道北巴士官方行動購票平台先查當季發車時刻與電子單程券",
+      "url": "https://dohokubus.tourbooking-japan.com/A/ja-JP/product-detail/1497",
+      "info_url": "https://www.rinyu.co.jp/kurodake/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "全方案共通",
+      "tag": "強風極寒停駛與單向吊椅",
+      "capsule": "強風易停駛・無下山吊椅",
+      "title": "嚴冬氣溫低至 -20°C 以下且強風易全天停駛，冬季吊椅不載無雪具者下山",
+      "detail": "黑岳高海拔極度容易受強風與大雪影響而全線運休（例如 2027/1/2–1/3 即終日運休），出發前務必先看官網即時狀態；此外冬季吊椅僅限攜帶雪具者搭乘且禁止空手搭乘下行，營業至 15:20（12:20 纜車固定休息一班）。",
+      "source_url": "https://www.rinyu.co.jp/kurodake/",
+      "source": "官方規範"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "【原價基準】滑雪 1 日券 ¥5,200（含纜車往返＋吊椅 1 日）",
+      "platform": "大雪山層雲峽黑岳官網（現場窗口）",
+      "min_price_jpy": "¥5,200/日",
+      "deal_tag": "原價",
+      "condition": "營業期間：2026/12/1–2027/5/5（09:00–15:20）；小學生 ¥2,600、單次吊椅券 ¥800；注意 12:20 纜車暫停一班（員工午休）",
+      "url": "https://www.rinyu.co.jp/kurodake/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "黑岳纜車＆滑雪場 官方網站",
+      "url": "https://www.rinyu.co.jp/kurodake/",
+      "check_type": "diff"
+    },
+    {
+      "label": "道北巴士 旭川站–層雲峽電子票頁",
+      "url": "https://dohokubus.tourbooking-japan.com/A/ja-JP/product-detail/1497",
+      "check_type": "diff"
+    }
+  ]
+}

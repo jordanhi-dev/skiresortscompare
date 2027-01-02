@@ -1,0 +1,154 @@
+{
+  "slug": "furano",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・富良野市",
+    "ja": "北海道・富良野市"
+  },
+  "name": {
+    "zh-TW": "富良野滑雪場（富良野スキー場）",
+    "ja": "富良野スキー場"
+  },
+  "tagline": {
+    "zh-TW": "北海道粉雪帶核心名場、小學生以下雪票免費，旭川站搭免預約巴士直達。"
+  },
+  "highlights": [
+    "小學生以下免費",
+    "西武會員 1 日券 ¥7,500",
+    "旭川機場直達 80 分"
+  ],
+  "access_type": [
+    "route_bus",
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "asahikawa_city",
+    "asahikawa_station",
+    "asahikawa_airport",
+    "furano_city",
+    "sapporo_city",
+    "sapporo_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
+  "budget_summary": [
+    {
+      "label": "旭川出發最省（會員價）",
+      "mode": "public_transit",
+      "total_jpy": "¥9,600",
+      "breakdown": "ラベンダー號來回 ¥2,100 ＋ 免費西武會員 1 日券 ¥7,500"
+    },
+    {
+      "label": "札幌出發（高速巴士）",
+      "mode": "public_transit",
+      "total_jpy": "¥13,120",
+      "breakdown": "高速ふらの號來回 ¥5,100 ＋ 富良野轉乘來回 ¥520 ＋ 會員券 ¥7,500"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "富良野巴士 旭川發直達路線車",
+      "provider_sub": "ふらのバス ラベンダー号（予約不要）",
+      "mode": "public_transit",
+      "badge": "免預約・1 日 7 往復",
+      "scope_label": "富良野巴士薰衣草號",
+      "departure_point": "JR 旭川站・旭川機場 → 新富良野王子飯店",
+      "price_range_jpy": "¥1,050（旭川站單程）／¥2,100（來回）",
+      "price_detail": "旭川站 ⇔ 新富良野王子單程 ¥1,050（來回 ¥2,100）｜旭川機場出發單程 ¥940｜富良野站出發單程 ¥260（兒童半價）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約直停新富良野王子飯店（富良野區），從旭川機場僅約 80 分鐘；日歸提醒：旭川站首班 09:55 發 → 11:55 抵、末班 15:55 回，實際可滑約 4 小時",
+      "schedule_summary": "旭川站發 09:55–19:20（1 日 7 班，車程約 2 小時；經旭川機場約 1 小時 20 分）；新富良野王子回程末班 15:55 發 → 17:55 返旭川站",
+      "url": "https://www.furanobus.jp/rosen/",
+      "is_pr": false
+    },
+    {
+      "provider": "中央巴士 札幌發高速富良野號",
+      "provider_sub": "北海道中央バス 高速ふらの号",
+      "mode": "public_transit",
+      "badge": "札幌直達・來回優惠",
+      "scope_label": "中央巴士高速富良野號",
+      "departure_point": "JR 札幌站前 → 富良野站（再轉巴士或計程車）",
+      "price_range_jpy": "¥2,700（單程）／¥5,100（來回）",
+      "price_detail": "札幌站 ⇔ 富良野站單程 ¥2,700／來回 ¥5,100｜抵富良野站後轉搭ラベンダー號（約 17 分，¥260）或計程車（約 12 分）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約且價格親民（來回 ¥5,100），支援交通 IC 卡；日歸提醒：單程約 2 小時 55 分加上站前轉乘，較推薦搭配富良野住宿 1 晚",
+      "schedule_summary": "1 日 7 往復（車程約 2 小時 55 分）；冬季時刻可能依降雪調整，出發前請核對中央巴士冬期時刻表",
+      "url": "https://www.chuo-bus.co.jp/highway/index.cgi?ope=det&n=9&o=1",
+      "is_pr": false
+    },
+    {
+      "provider": "北海道粉雪帶專車・富良野線",
+      "provider_sub": "北海道パウダーベルトライナー",
+      "mode": "tour_bus",
+      "badge": "直通旭川・Tomamu",
+      "scope_label": "粉雪帶專車富良野線",
+      "departure_point": "旭川 OMO7・富良野各飯店 ⇔ 星野 Tomamu",
+      "price_range_jpy": "¥5,500（單程・富良野⇔Tomamu）",
+      "price_detail": "富良野 ⇔ Tomamu 單程 ¥5,500（兒童 ¥4,500）｜旭川 OMO7 ⇔ Tomamu 單程 ¥6,000（全席預約制）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：串聯旭川、富良野與星野 Tomamu 三大粉雪據點，直停新富良野王子與ナトゥールヴァルト兩大雪場區飯店；運行期間：2026/12/2–2027/3/30",
+      "schedule_summary": "每日 1 往復（去程 14:10 旭川→16:20 富良野→17:45 Tomamu；回程 08:10 Tomamu→09:35 富良野→11:50 旭川）",
+      "url": "https://www.access-n.jp/winter2026/skibus/detail/furano_tomamu.html",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "免費會員省 ¥1,500",
+      "title": "免費註冊 Seibu Prince Global Rewards 會員，1 日券現省 ¥1,500",
+      "detail": "2026–27 通常期（12/5–3/22）現場成人 1 日券 ¥9,000，只要免費加入 Seibu Prince Global Rewards 即可享 ¥7,500（會員本人＋同行最多 4 位適用），初滑／春季更只需 ¥6,000，小學生以下全年免費。",
+      "source_url": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "富良野巴士薰衣草號",
+      "tag": "日歸僅滑約 4 小時",
+      "title": "從旭川搭ラベンダー號日歸富良野，11:55 才到且末班回程 15:55",
+      "detail": "薰衣草號首班抵雪場已是近中午 11:55，而回程末班 15:55 自新富良野王子發車，扣除換裝實際滑行約 3.5–4 小時；建議改搭早上 JR（07:00 班次）或直接安排住富良野一晚。",
+      "source_url": "https://www.furanobus.jp/rosen/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "Seibu Prince 免費會員 1 日券 ¥7,500（省 ¥1,500）",
+      "platform": "富良野滑雪場（免費註冊會員）",
+      "min_price_jpy": "¥7,500/日",
+      "deal_tag": "常時",
+      "condition": "適用期間：通常期 2026/12/5–2027/3/22（最多同行 4 人同享）；初滑（11/28–12/4）與春季（3/23–5/5）¥6,000；小學生以下免費",
+      "url": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】通常期窗口 1 日券 ¥9,000（4 小時券 ¥8,200）",
+      "platform": "富良野滑雪場官網（現場窗口）",
+      "min_price_jpy": "¥9,000/日",
+      "deal_tag": "原價",
+      "condition": "通常期 2026/12/5–2027/3/22（敬老 60 歲以上 ¥8,500）；初滑與春季 1 日券 ¥7,500；小學生以下免費（須至窗口領免費券）",
+      "url": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "富良野滑雪場 2026-27 官方營業與會員票價頁",
+      "url": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
+      "check_type": "diff"
+    },
+    {
+      "label": "富良野巴士 ラベンダー號 路線與時刻頁",
+      "url": "https://www.furanobus.jp/rosen/",
+      "check_type": "diff"
+    },
+    {
+      "label": "中央巴士 高速富良野號 時刻表頁",
+      "url": "https://www.chuo-bus.co.jp/highway/index.cgi?ope=det&n=9&o=1",
+      "check_type": "diff"
+    }
+  ]
+}

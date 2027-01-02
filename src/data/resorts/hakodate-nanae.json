@@ -1,0 +1,100 @@
+{
+  "slug": "hakodate-nanae",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・七飯町",
+    "ja": "北海道・七飯町"
+  },
+  "name": {
+    "zh-TW": "函館七飯雪樂園（函館七飯スノーパーク）",
+    "ja": "函館七飯スノーパーク"
+  },
+  "tagline": {
+    "zh-TW": "日本最長級 3,319m 空中纜車眺望駒ヶ岳，JR 轉乘官方免費接駁巴士直達。"
+  },
+  "highlights": [
+    "3,319m 超長纜車",
+    "JR 轉免費接駁巴士",
+    "函館日歸輕鬆往返"
+  ],
+  "access_type": [
+    "train_plus_shuttle",
+    "shuttle_from_station"
+  ],
+  "departure_hubs": [
+    "hakodate_station",
+    "shin_hakodate_hokuto_station",
+    "onuma_koen_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://hakodate-nanae.jp/access/",
+  "budget_summary": [
+    {
+      "label": "函館出發最省",
+      "mode": "public_transit",
+      "total_jpy": "¥7,160",
+      "breakdown": "JR 函館–大沼公園來回 ¥1,360 ＋ 免費接駁 ¥0 ＋ 1 日券 ¥5,800"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "JR 函館線＋官方免費接駁",
+      "provider_sub": "新函館北斗駅・大沼公園駅 無料シャトルバス",
+      "mode": "public_transit",
+      "badge": "免預約・接駁免費",
+      "scope_label": "函館七飯官方免費接駁",
+      "departure_point": "JR 函館站 → 大沼公園站／新函館北斗站 → 雪場",
+      "price_range_jpy": "¥0（接駁免費）／JR 函館來回 ¥1,360",
+      "price_detail": "接駁巴士免費免預約｜前段 JR 函館本線（普通車）：函館–大沼公園單程 ¥680（約 39 分）／來回 ¥1,360",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：接駁車免預約且完全免費，每日運行直達雪場門口；轉乘提醒：僅早班 09:10 自新函館北斗站北口發車，其餘去程班次皆從 JR 大沼公園站出發",
+      "schedule_summary": "去程：新函館北斗 09:10 → 大沼公園 09:30 → 雪場 09:45；大沼公園另有 10:40、12:05 班次；回程：雪場發 13:45、15:10、16:20（13:45 及 16:20 停新函館北斗）",
+      "url": "https://hakodate-nanae.jp/access/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "函館七飯官方免費接駁",
+      "tag": "新函館北斗僅 1 班去程",
+      "title": "新函館北斗站去程接駁僅 09:10 一班，錯過須改至大沼公園站上車",
+      "detail": "10:40 與 12:05 去程班次僅從 JR 大沼公園站發車；回程 15:10 班次亦僅開至大沼公園站，欲直接搭新幹線返東京者請搭 13:45 或 16:20 班次。",
+      "source_url": "https://hakodate-nanae.jp/access/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "5 小時券 ¥5,300（另有含午餐折扣套票可洽 Asoview）",
+      "platform": "函館七飯雪樂園官網（現場窗口）",
+      "min_price_jpy": "¥5,300/5時",
+      "deal_tag": "常時",
+      "condition": "自購票起 5 小時有效（敬老／國中 ¥4,200、小學生以下免費）；夜滑（五六日 17:00–21:00）¥3,500",
+      "url": "https://hakodate-nanae.jp/hayawari/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】窗口纜車・吊椅 1 日券 ¥5,800（09:00–17:00）",
+      "platform": "JR 東日本官方電子票頁",
+      "min_price_jpy": "¥5,800/日",
+      "deal_tag": "原價",
+      "condition": "營業期間：2026/12/12–2027/3/31；敬老／國中生 ¥4,600、小學生以下免費",
+      "url": "https://event.jreast.co.jp/activity/detail/a221/a221-262701",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "函館七飯雪樂園 官方交通與免費接駁頁",
+      "url": "https://hakodate-nanae.jp/access/",
+      "check_type": "diff"
+    },
+    {
+      "label": "函館七飯雪樂園 官方購票專頁",
+      "url": "https://hakodate-nanae.jp/hayawari/",
+      "check_type": "diff"
+    }
+  ]
+}

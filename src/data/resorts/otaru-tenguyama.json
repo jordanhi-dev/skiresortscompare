@@ -1,0 +1,105 @@
+{
+  "slug": "otaru-tenguyama",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・小樽市",
+    "ja": "北海道・小樽市"
+  },
+  "name": {
+    "zh-TW": "小樽天狗山滑雪場（小樽天狗山スキー場）",
+    "ja": "小樽天狗山スキー場"
+  },
+  "tagline": {
+    "zh-TW": "俯瞰小樽港與石狩灣絕景，距小樽站公車僅 20 分且 1 日券只需 ¥3,500。"
+  },
+  "highlights": [
+    "小樽站公車 20 分",
+    "1 日券僅 ¥3,500",
+    "海景與未壓雪急坡"
+  ],
+  "access_type": [
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "otaru_station",
+    "sapporo_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://tenguyama.ckk.chuo-bus.co.jp/winter/",
+  "budget_summary": [
+    {
+      "label": "小樽出發最省",
+      "mode": "public_transit",
+      "total_jpy": "¥3,980",
+      "breakdown": "中央巴士 9 號來回 ¥480 ＋ 雙人纜車 1 日券 ¥3,500"
+    },
+    {
+      "label": "札幌出發（含高速巴士）",
+      "mode": "public_transit",
+      "total_jpy": "¥5,340",
+      "breakdown": "高速小樽號來回 ¥1,360 ＋ 市內巴士來回 ¥480 ＋ 1 日券 ¥3,500"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "中央巴士 小樽發路線巴士",
+      "provider_sub": "北海道中央バス ⑨ 天狗山ロープウエイ線",
+      "mode": "public_transit",
+      "badge": "免預約・20 分直達",
+      "scope_label": "中央巴士9號天狗山線",
+      "departure_point": "JR 小樽站前 ④ 月台 → 天狗山山麓站",
+      "price_range_jpy": "¥240（單程）／¥480（來回）",
+      "price_detail": "小樽站前 ⇔ 天狗山單程 ¥240／來回 ¥480（支援交通 IC 卡）｜自札幌可搭高速おたる號（來回 ¥1,360）或 JR 至小樽站轉乘",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：班次密集免預約，小樽站前搭車約 20 分直達山麓站；行李與乘車提醒：可從札幌搭高速小樽號或 JR 抵達後無縫銜接，適合安排半日滑雪＋下午逛小樽運河",
+      "schedule_summary": "每日運行（免預約）：小樽站前總站 ④ 號月台搭【9】天狗山ロープウエイ線約 20 分直達；詳細冬季時刻表請見官網公告",
+      "url": "https://tenguyama.ckk.chuo-bus.co.jp/%E3%80%90%E5%86%AC%E6%9C%9F%E3%83%80%E3%82%A4%E3%83%A4%E3%80%91%E5%B0%8F%E6%A8%BD%E5%A4%A9%E7%8B%97%E5%B1%B1%E3%81%B8%E3%81%AF%E8%B7%AF%E7%B7%9A%E3%83%90%E3%82%B9%E3%81%8C%E4%BE%BF%E5%88%A9%EF%BC%81/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "全方案共通",
+      "tag": "不可搭觀光纜車滑行",
+      "capsule": "滑雪限搭雙人吊椅",
+      "title": "滑雪者僅能搭乘雙人吊椅（ペアリフト），不可使用觀光纜車上山滑行",
+      "detail": "天狗山的觀光纜車（ロープウェイ）不供滑雪客攜板搭乘，1 日券 ¥3,500 與 1 回券 ¥500 皆僅限雙人吊椅使用；此外 2026–27 冬季無夜滑且 3/1–3/22 僅週末假日營業，出發前請留意營業日。",
+      "source_url": "https://tenguyama.ckk.chuo-bus.co.jp/winter/",
+      "source": "官方規範"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "中上級坡度偏多",
+      "title": "雪道多為中上級急坡（最高 40°），初學者僅山麓區域可練習",
+      "detail": "天狗山曾為比賽場地，舊コース 38°、新コース 40° 皆屬高難度坡道，且今冬家庭吊椅（ファミリーリフト）停駛，完全零基礎者較不建議安排整日練習。",
+      "source_url": "https://tenguyama.ckk.chuo-bus.co.jp/winter/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "【原價基準】雙人吊椅 1 日券 ¥3,500（單次券 ¥500）",
+      "platform": "小樽天狗山官網（現場窗口）",
+      "min_price_jpy": "¥3,500/日",
+      "deal_tag": "原價",
+      "condition": "營業期間：12/19–12/31（09:00–15:00）、1/1–2/28（09:00–16:00）、3/1–3/22 僅週末假日（無夜滑）；兒童 1 日券 ¥3,000",
+      "url": "https://tenguyama.ckk.chuo-bus.co.jp/winter/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "小樽天狗山 冬季滑雪官方頁",
+      "url": "https://tenguyama.ckk.chuo-bus.co.jp/winter/",
+      "check_type": "diff"
+    },
+    {
+      "label": "北海道中央巴士 天狗山線時刻表",
+      "url": "https://www.chuo-bus.co.jp/city_route/course/otaru/",
+      "check_type": "diff"
+    }
+  ]
+}

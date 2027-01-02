@@ -1,0 +1,105 @@
+{
+  "slug": "santa-present-park",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・旭川市",
+    "ja": "北海道・旭川市"
+  },
+  "name": {
+    "zh-TW": "聖塔禮物公園（旭川サンタプレゼントパーク）",
+    "ja": "旭川サンタプレゼントパーク"
+  },
+  "tagline": {
+    "zh-TW": "距 JR 旭川站僅 18 分鐘的夜景雪場，日間券 ¥4,200、夜滑營業至 21:00。"
+  },
+  "highlights": [
+    "旭川站直達約 18 分",
+    "夜滑營業至 21:00",
+    "日間券僅 ¥4,200"
+  ],
+  "access_type": [
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "asahikawa_city",
+    "asahikawa_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.asahikawasantapresentpark.com/",
+  "budget_summary": [
+    {
+      "label": "旭川出發（2 時券＋巴士）",
+      "mode": "public_transit",
+      "total_jpy": "¥5,000",
+      "breakdown": "道北巴士 455 號來回上限 ¥2,000 ＋ 2 小時券 ¥3,000"
+    },
+    {
+      "label": "旭川出發（日間券）",
+      "mode": "public_transit",
+      "total_jpy": "¥6,200",
+      "breakdown": "道北巴士 455 號來回上限 ¥2,000 ＋ 日間券 ¥4,200"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "道北巴士 旭川發快速直達巴士",
+      "provider_sub": "道北バス 455 番 快速サンタ・リンクス線",
+      "mode": "public_transit",
+      "badge": "免預約・18 分直達",
+      "scope_label": "道北巴士455號線",
+      "departure_point": "OMO7 旭川・JR 旭川站（22 號）→ 聖塔禮物公園",
+      "price_range_jpy": "¥1,000 以內（單程）／¥2,000 上限（來回）",
+      "price_detail": "與神居同路線（全線大人上限單程 ¥1,000、兒童 ¥500），聖塔禮物公園為途中停靠站（車程僅約 18 分）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約且離旭川市中心最近，適合抵達日或離開日安排 2 小時輕鬆滑行，或與神居滑雪場串聯；運行期間：2026/12/19–2027/3/31",
+      "schedule_summary": "去程：旭川站前 22 號月台 07:30–11:00 每 30 分 1 班（07:48–11:18 抵雪場）；回程：13:42–17:12（共 8 班，不含夜滑 21:00 班次）",
+      "url": "https://www.kamui-skilinks.com/access/",
+      "info_url": "https://www.asahikawasantapresentpark.com/cont1/8.html",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "道北巴士455號線",
+      "tag": "夜滑無回程快速車",
+      "title": "雪場夜滑開至 21:00，但快速巴士 455 號末班回程僅至 17:12",
+      "detail": "雖有高 CP 值夜滑券（16:00–21:00 僅 ¥1,800），但道北巴士 455 號回程末班 17:12 自雪場發車，若滑至打烊須自行叫計程車返回旭川市區（約 15 分鐘）。",
+      "source_url": "https://www.asahikawasantapresentpark.com/cont1/8.html"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "彈性短時券：2 小時 ¥3,000／5 小時 ¥3,600（夜滑 ¥1,800）",
+      "platform": "聖塔禮物公園官網（現場窗口）",
+      "min_price_jpy": "¥1,800/夜滑",
+      "deal_tag": "常時",
+      "condition": "夜滑時段 16:00–21:00（大人 ¥1,800、兒童／65 歲以上 ¥1,100）；另有親子日間套票 ¥6,000",
+      "url": "https://www.asahikawasantapresentpark.com/cont1/8.html",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】日間券 ¥4,200（09:00–16:00）",
+      "platform": "聖塔禮物公園官網（現場窗口）",
+      "min_price_jpy": "¥4,200/日",
+      "deal_tag": "原價",
+      "condition": "兒童及 65 歲以上日間券 ¥3,300；雪地魔毯區須另購專用券 ¥1,500（10:00–15:00）",
+      "url": "https://www.asahikawasantapresentpark.com/cont1/8.html",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "聖塔禮物公園 2026-27 票價頁",
+      "url": "https://www.asahikawasantapresentpark.com/cont1/8.html",
+      "check_type": "diff"
+    },
+    {
+      "label": "道北巴士 455 號快速線時刻表（神居官網）",
+      "url": "https://www.kamui-skilinks.com/access/",
+      "check_type": "diff"
+    }
+  ]
+}
