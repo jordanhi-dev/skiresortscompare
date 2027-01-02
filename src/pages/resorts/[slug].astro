@@ -4,7 +4,6 @@ import VerificationBadge from '../../components/VerificationBadge.astro';
 import BusComparisonTable from '../../components/BusComparisonTable.astro';
 import TicketDealsTable from '../../components/TicketDealsTable.astro';
 import ShuttleTrapCard from '../../components/ShuttleTrapCard.astro';
-import PitfallCallout from '../../components/PitfallCallout.astro';
 import ReviewTagsBar from '../../components/ReviewTagsBar.astro';
 import NotifyForm from '../../components/NotifyForm.astro';
 import InlineTokens from '../../components/InlineTokens.astro';
@@ -55,28 +54,30 @@ const otherRegionResorts = allResorts.filter(
   (r) => r.slug !== resort.slug && getRegionGroup(r) !== currentRegionGroup
 );
 
-// Separate per-plan gotchas (embedded inside bus cards) from shared/unassigned gotchas
+// Separate per-plan gotchas (embedded inside bus cards) from shared/resort-level gotchas
 const attachedScopes = new Set(
   resort.bus_packages
     .map((p) => p.scope_label?.trim())
     .filter((s): s is string => Boolean(s))
 );
-const sharedGotchas = resort.gotchas.filter(
-  (g) => !g.applies_to || !attachedScopes.has(g.applies_to)
+const indexedGotchas = resort.gotchas.map((item, idx) => ({
+  id: `gotcha-${idx}`,
+  item,
+}));
+const sharedGotchas = indexedGotchas.filter(
+  ({ item }) => !item.applies_to || !attachedScopes.has(item.applies_to)
 );
-const hasAttachedGotchas = sharedGotchas.length < resort.gotchas.length;
+const hasAttachedGotchas = sharedGotchas.length < indexedGotchas.length;
 
-// Index all valid pitfalls so top/timetable capsules link cleanly to consolidated bottom details
-const indexedPitfalls = (resort.pitfalls ?? [])
-  .filter((item) => item && item.text?.trim())
-  .map((item, idx) => ({ id: `pitfall-${idx}`, item }));
+// Resort-level warning capsules (from shared gotchas that define a short capsule label)
+const resortCapsules = sharedGotchas
+  .filter(({ item }) => Boolean(item.capsule?.trim()))
+  .map(({ id, item }) => ({
+    id,
+    severity: item.severity,
+    tag: item.capsule!.trim(),
+  }));
 
-// Resort-level pitfall capsules sit in the header; plan-scoped ones sit below each plan's timetable
-const resortPitfallPills = indexedPitfalls
-  .filter(({ item }) => !item.applies_to?.trim() || !attachedScopes.has(item.applies_to.trim()))
-  .map(({ id, item }) => ({ id, level: item.level, tag: item.tag }));
-
-const bottomAlertCount = indexedPitfalls.length + sharedGotchas.length;
 const cityBreadcrumbMap = Object.fromEntries(
   DEPARTURE_CITIES.map((c) => [c.id, c.name])
 );
@@ -130,11 +131,11 @@ const cityBreadcrumbMap = Object.fromEntries(
       />
     </div>
 
-    <ReviewTagsBar tags={resort.review_tags} pitfalls={resortPitfallPills} />
+    <ReviewTagsBar tags={resort.review_tags} pitfalls={resortCapsules} />
   </header>
 
   <div class="detail-layout">
-    <!-- Left Main Workspace: Transport 2-Tab -> Ticket Deals -> Consolidated Alerts & Pitfalls -->
+    <!-- Left Main Workspace: Transport 2-Tab -> Ticket Deals -> Shared Alerts -->
     <div class="detail-main">
       <section class="panel-section" aria-labelledby="bus-heading">
         <div class="section-header section-header--tight">
@@ -144,7 +145,6 @@ const cityBreadcrumbMap = Object.fromEntries(
         <BusComparisonTable
           packages={resort.bus_packages}
           gotchas={resort.gotchas}
-          pitfalls={indexedPitfalls}
         />
       </section>
 
@@ -156,22 +156,17 @@ const cityBreadcrumbMap = Object.fromEntries(
         <TicketDealsTable deals={resort.ticket_deals} />
       </section>
 
-      {bottomAlertCount > 0 && (
+      {sharedGotchas.length > 0 && (
         <section class="panel-section" aria-labelledby="gotchas-heading">
           <div class="section-header">
             <h2 id="gotchas-heading">
-              {indexedPitfalls.length > 0
-                ? '行前注意事項與避坑提醒'
-                : hasAttachedGotchas
-                  ? '全方案共通提醒'
-                  : '接駁與行前注意事項'}
+              {hasAttachedGotchas ? '行前注意事項' : '接駁與行前注意事項'}
             </h2>
-            <span class="section-meta">{bottomAlertCount} 則</span>
+            <span class="section-meta">{sharedGotchas.length} 則</span>
           </div>
           <div class="alert-list">
-            <PitfallCallout items={indexedPitfalls} />
-            {sharedGotchas.map((item) => (
-              <ShuttleTrapCard gotcha={item} />
+            {sharedGotchas.map(({ id, item }) => (
+              <ShuttleTrapCard id={id} gotcha={item} />
             ))}
           </div>
         </section>
@@ -476,7 +471,7 @@ const cityBreadcrumbMap = Object.fromEntries(
     });
   }
 
-  // Smooth jump & highlight when clicking a pitfall capsule in header or timetable
+  // Smooth jump, auto-expand, and highlight when clicking a warning capsule in header or timetable
   document.querySelectorAll<HTMLAnchorElement>('[data-pitfall-jump]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const targetId = link.dataset.pitfallJump;
@@ -484,8 +479,11 @@ const cityBreadcrumbMap = Object.fromEntries(
       const targetEl = document.getElementById(targetId);
       if (!targetEl) return;
       e.preventDefault();
+      if (targetEl instanceof HTMLDetailsElement) {
+        targetEl.open = true;
+      }
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.querySelectorAll('[data-pitfall-item].is-highlighted').forEach((el) => {
+      document.querySelectorAll('[data-gotcha-card].is-highlighted').forEach((el) => {
         el.classList.remove('is-highlighted');
       });
       targetEl.classList.add('is-highlighted');

@@ -43,15 +43,6 @@
       "breakdown": "廣交來回（含 1 日券） ¥11,500–¥13,300"
     }
   ],
-  "pitfalls": [
-    {
-      "level": "warning",
-      "applies_to": "漁火號高速巴士＋免費接駁",
-      "tag": "雪板行李限 1m",
-      "text": "搭大眾交通漁火號高速巴士（いさりび号）受行李尺寸規範限制（長寬高總和 1m、10kg 內），攜帶大型雪板袋建議優先改搭廣交觀光滑雪專車，或出發前先洽運行公司確認。",
-      "source": "官方規範"
-    }
-  ],
   "bus_packages": [
     {
       "provider": "廣交觀光滑雪專車・瑞穗高原線",
@@ -169,9 +160,11 @@
       "severity": "medium",
       "applies_to": "漁火號高速巴士＋免費接駁",
       "tag": "座位與行李限制",
+      "capsule": "雪板行李限 1m",
       "title": "漁火號（いさりび号）全席自由席不可站立，大型雪具袋受尺寸規範限制",
       "detail": "採現場排隊上車、不可事前劃位，高速道路行駛不可站立（滿座須改搭下一班）；官方規定每人手提行李限長寬高總和 1m、重量 10kg 內，若攜帶大型雪板袋建議優先改搭廣交觀光滑雪專車（Snow Liner）或先洽運行公司確認；另瑞穗 IC 區間無來回優惠票（往復割引券，須單程 ¥2,190 × 2）",
-      "source_url": "https://www.chugoku-jrbus.co.jp/highway/detail/pdf/isaribi_schedule.pdf"
+      "source_url": "https://www.chugoku-jrbus.co.jp/highway/detail/pdf/isaribi_schedule.pdf",
+      "source": "官方規範"
     },
     {
       "severity": "medium",

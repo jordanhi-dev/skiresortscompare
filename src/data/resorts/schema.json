@@ -90,43 +90,6 @@
         }
       }
     },
-    "pitfalls": {
-      "type": "array",
-      "description": "實測／行前避坑清單（選填）：膠囊依 applies_to 分流顯示於頁首或對應交通方案時刻表下方，完整說明統整於頁底注意事項區",
-      "items": {
-        "type": "object",
-        "required": ["tag", "text"],
-        "properties": {
-          "level": {
-            "type": "string",
-            "enum": ["critical", "warning"],
-            "default": "warning",
-            "description": "警示等級：critical（重大避坑・淡紅）或 warning（注意提醒・淡黃，預設）"
-          },
-          "applies_to": {
-            "type": "string",
-            "description": "歸屬方案（選填）：留空代表雪場共通（顯示於頁首膠囊）；填入與 bus_packages[].scope_label 相符字串則顯示於該方案時刻表下方"
-          },
-          "tag": {
-            "type": "string",
-            "description": "簡短膠囊標籤（建議 4–10 字，例：須戶外收板、預約系統常額滿、回程空等 1.5h）"
-          },
-          "text": {
-            "type": "string",
-            "description": "客觀陳述的一至兩句完整說明（顯示於頁底注意事項區）"
-          },
-          "source": {
-            "type": "string",
-            "description": "資訊來源（選填，例：實測、網友回報、時刻表核對、官方規範）"
-          },
-          "date": {
-            "type": "string",
-            "pattern": "^\\d{4}-\\d{2}$",
-            "description": "確認年月（選填，格式 YYYY-MM，例：2027-01）"
-          }
-        }
-      }
-    },
     "bus_packages": {
       "type": "array",
       "items": {
@@ -261,12 +224,25 @@
           "severity": { "type": "string", "enum": ["high", "medium", "low"] },
           "applies_to": {
             "type": "string",
-            "description": "此注意事項適用的交通方案或情境（選填，例：廣電路線巴士＋接駁、広交 Snow Liner、全方案共通）"
+            "description": "此注意事項適用的交通方案或情境（選填，例：廣電路線巴士＋免費接駁、廣交觀光滑雪專車、全方案共通）"
           },
           "tag": { "type": "string" },
+          "capsule": {
+            "type": "string",
+            "description": "選填：簡短避坑膠囊標籤（4–10 字，例：主棟不帶雪板入內、回程空等 1.5h＋車程 2h）；填寫後自動於頁首或該方案時刻表下方顯示可點擊展開的避坑膠囊"
+          },
           "title": { "type": "string" },
           "detail": { "type": "string" },
-          "source_url": { "type": "string" }
+          "source_url": { "type": "string" },
+          "source": {
+            "type": "string",
+            "description": "選填：實測或參考來源標記（例：實測、網友回報、時刻表核對、官方規範）"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "選填：實測或確認年月（格式 YYYY-MM，例：2027-01）"
+          }
         }
       }
     },

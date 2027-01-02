@@ -137,8 +137,7 @@
 - **首頁日本地圖互動檢視**：`src/components/JapanSkiMap.astro`
 - **首頁卡片排版**：`src/components/ResortCard.astro`
 - **雪場內頁區塊標題**：`src/pages/resorts/[slug].astro`
-- **實測避坑提醒框**：`src/components/PitfallCallout.astro`
-- **實測體驗膠囊標籤**：`src/components/ReviewTagsBar.astro`
+- **實測＆避坑膠囊標籤**：`src/components/ReviewTagsBar.astro`
 - **比較表欄位**：`src/components/BusComparisonTable.astro`
 - **雪票比價表**：`src/components/TicketDealsTable.astro`
 - **注意事項警示條**：`src/components/ShuttleTrapCard.astro`

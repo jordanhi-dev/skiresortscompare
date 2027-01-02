@@ -1,15 +1,15 @@
 ---
-import type { PitfallLevel } from '../types/resort';
+import type { GotchaSeverity } from '../types/resort';
 
-export interface PitfallCapsule {
+export interface GotchaCapsule {
   id: string;
-  level?: PitfallLevel;
+  severity?: GotchaSeverity;
   tag: string;
 }
 
 interface Props {
   tags?: string[];
-  pitfalls?: PitfallCapsule[];
+  pitfalls?: GotchaCapsule[];
   compact?: boolean;
   label?: string;
 }
@@ -42,14 +42,14 @@ const computedLabel =
         </li>
       ))}
       {validPitfalls.map((p) => {
-        const level = p.level === 'critical' ? 'critical' : 'warning';
+        const level = p.severity === 'high' ? 'critical' : 'warning';
         return (
           <li>
             <a
               href={`#${p.id}`}
               class={`pitfall-pill pitfall-pill--${level}`}
               data-pitfall-jump={p.id}
-              title="點此查看下方詳細說明"
+              title="點此展開詳細說明"
             >
               <svg
                 class="pitfall-pill__icon"

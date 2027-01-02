@@ -237,7 +237,7 @@ const AUDIT_EXPRESSION = `(function(viewportWidth) {
   }
 
   // 2. Container right-edge protrusion (elements poking out of cards/tables)
-  const containerSelectors = ['.side-card', '.budget-item', '.plan-table', '.deals-table', '.sched-card', '.city-card', '.resort-card', '.pitfall-callout'];
+  const containerSelectors = ['.side-card', '.budget-item', '.plan-table', '.deals-table', '.sched-card', '.city-card', '.resort-card'];
   for (const sel of containerSelectors) {
     for (const box of document.querySelectorAll(sel)) {
       if (!isVisible(box)) continue;
@@ -336,7 +336,6 @@ const AUDIT_EXPRESSION = `(function(viewportWidth) {
     '.deal-detail-btn',
     '.origin-chip',
     '.timing-chip',
-    '.pitfall-tag',
     '.pitfall-pill',
     '.review-tag',
   ];

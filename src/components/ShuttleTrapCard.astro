@@ -6,9 +6,10 @@ import InlineTokens from './InlineTokens.astro';
 interface Props {
   gotcha: GotchaItem;
   compact?: boolean;
+  id?: string;
 }
 
-const { gotcha, compact = false } = Astro.props;
+const { gotcha, compact = false, id } = Astro.props;
 
 const severityMeta = {
   high: { icon: '⚠️', fallbackTag: '重要提醒' },
@@ -18,9 +19,15 @@ const severityMeta = {
 
 const meta = severityMeta[gotcha.severity];
 const badgeText = gotcha.tag?.trim() || meta.fallbackTag;
+const sourceMetaText = [gotcha.date?.trim(), gotcha.source?.trim()].filter(Boolean).join(' ');
+const hasFooter = Boolean(gotcha.source_url) || Boolean(sourceMetaText);
 ---
 
-<details class={`alert-strip alert-strip--${gotcha.severity} ${compact ? 'alert-strip--compact' : ''}`}>
+<details
+  id={id}
+  data-gotcha-card
+  class={`alert-strip alert-strip--${gotcha.severity} ${compact ? 'alert-strip--compact' : ''}`}
+>
   <summary class="alert-strip__summary">
     <span class={`alert-badge alert-badge--${gotcha.severity}`}>
       <span aria-hidden="true">{meta.icon}</span>
@@ -49,16 +56,23 @@ const badgeText = gotcha.tag?.trim() || meta.fallbackTag;
 
   <div class="alert-strip__body">
     <FormattedList text={gotcha.detail} alwaysList={false} compact={true} />
-    {gotcha.source_url && (
-      <div class="alert-strip__source">
-        <a
-          href={gotcha.source_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="alert-source-link"
-        >
-          查看官方說明 ↗
-        </a>
+    {hasFooter && (
+      <div class="alert-strip__footer">
+        {gotcha.source_url ? (
+          <a
+            href={gotcha.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="alert-source-link"
+          >
+            查看官方說明 ↗
+          </a>
+        ) : (
+          <span></span>
+        )}
+        {sourceMetaText && (
+          <span class="alert-source-meta">{sourceMetaText}</span>
+        )}
       </div>
     )}
   </div>
@@ -71,7 +85,8 @@ const badgeText = gotcha.tag?.trim() || meta.fallbackTag;
     border-left-width: 3px;
     border-radius: var(--radius-sm);
     overflow: hidden;
-    transition: border-color 0.14s ease, background-color 0.14s ease;
+    scroll-margin-top: 5rem;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.22s ease;
   }
 
   .alert-strip--high {
@@ -85,6 +100,18 @@ const badgeText = gotcha.tag?.trim() || meta.fallbackTag;
 
   .alert-strip--low {
     border-left-color: var(--accent);
+  }
+
+  .alert-strip:target,
+  .alert-strip.is-highlighted {
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35), var(--shadow-sm);
+    border-color: var(--amber-border);
+  }
+
+  .alert-strip--high:target,
+  .alert-strip--high.is-highlighted {
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.32), var(--shadow-sm);
+    border-color: var(--red-border);
   }
 
   .alert-strip__summary {
@@ -177,9 +204,12 @@ const badgeText = gotcha.tag?.trim() || meta.fallbackTag;
     gap: 0.5rem;
   }
 
-  .alert-strip__source {
+  .alert-strip__footer {
     display: flex;
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
   }
 
   .alert-source-link {
@@ -194,5 +224,13 @@ const badgeText = gotcha.tag?.trim() || meta.fallbackTag;
   .alert-source-link:hover {
     color: var(--accent);
     text-decoration-color: var(--accent);
+  }
+
+  .alert-source-meta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 </style>

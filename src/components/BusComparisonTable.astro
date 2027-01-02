@@ -1,5 +1,5 @@
 ---
-import type { BusPackage, GotchaItem, PitfallItem, RentalOption, TransportMode } from '../types/resort';
+import type { BusPackage, GotchaItem, RentalOption, TransportMode } from '../types/resort';
 import { splitPipeSegments, splitRouteChunks } from '../lib/format';
 import {
   getCompactProviderTitle,
@@ -19,10 +19,10 @@ import TransferTitle from './TransferTitle.astro';
 interface Props {
   packages: BusPackage[];
   gotchas?: GotchaItem[];
-  pitfalls?: Array<{ id: string; item: PitfallItem }>;
 }
 
-const { packages, gotchas = [], pitfalls = [] } = Astro.props;
+const { packages, gotchas = [] } = Astro.props;
+const indexedGotchas = gotchas.map((item, idx) => ({ id: `gotcha-${idx}`, item }));
 
 function renderIncludePill(val: boolean | null | undefined, label: string) {
   if (val === true) return { cls: 'inc-pill inc-pill--yes', text: `✓ 含${label}` };
@@ -231,13 +231,15 @@ const defaultMode: TransportMode =
                       Boolean(pkg.schedule_groups && pkg.schedule_groups.length > 0) ||
                       Boolean(pkg.schedule_summary?.trim());
                     const attachedGotchas = pkg.scope_label
-                      ? gotchas.filter((g) => g.applies_to === pkg.scope_label)
+                      ? indexedGotchas.filter(({ item }) => item.applies_to === pkg.scope_label)
                       : [];
-                    const planPitfalls = pkg.scope_label
-                      ? pitfalls
-                          .filter((p) => p.item.applies_to?.trim() === pkg.scope_label)
-                          .map((p) => ({ id: p.id, level: p.item.level, tag: p.item.tag }))
-                      : [];
+                    const planPitfalls = attachedGotchas
+                      .filter(({ item }) => Boolean(item.capsule?.trim()))
+                      .map(({ id, item }) => ({
+                        id,
+                        severity: item.severity,
+                        tag: item.capsule!.trim(),
+                      }));
                     const displayTitle = getCompactProviderTitle(pkg.provider);
                     const displayBadge = getCompactBadge(pkg.badge, origin, timing);
                     const viaStopTag = getViaStopTag(pkg, origin);
@@ -458,8 +460,8 @@ const defaultMode: TransportMode =
 
                           {attachedGotchas.length > 0 && (
                             <div class="plan-alerts">
-                              {attachedGotchas.map((item) => (
-                                <ShuttleTrapCard gotcha={item} compact={true} />
+                              {attachedGotchas.map(({ id, item }) => (
+                                <ShuttleTrapCard id={id} gotcha={item} compact={true} />
                               ))}
                             </div>
                           )}

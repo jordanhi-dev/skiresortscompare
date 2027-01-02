@@ -83,30 +83,19 @@ export interface BusPackage {
   is_pr: boolean;
 }
 
-export type PitfallLevel = 'critical' | 'warning';
-
-export interface PitfallItem {
-  /** 警示等級：critical（重大避坑・淡紅）或 warning（注意提醒・淡黃，預設） */
-  level?: PitfallLevel;
-  /** 歸屬方案（選填）：留空代表雪場共通（顯示於頁首膠囊列）；與 bus_packages[].scope_label 相符則顯示於該方案時刻表下方膠囊列 */
-  applies_to?: string;
-  /** 簡短膠囊文字（建議 4–10 字，直接顯示為膠囊標籤，例：須戶外收板、預約系統常額滿、回程空等 1.5h） */
-  tag: string;
-  /** 客觀陳述的一至兩句完整說明（統整顯示於頁面最下方注意事項區塊） */
-  text: string;
-  /** 資訊來源（選填，例：實測、網友回報、時刻表核對、官方規範） */
-  source?: string;
-  /** 確認年月（選填，格式 YYYY-MM，例：2027-01） */
-  date?: string;
-}
-
 export interface GotchaItem {
   severity: GotchaSeverity;
   applies_to?: string;
   tag: string;
+  /** 選填：簡短避坑膠囊文字（建議 4–10 字，例：主棟不帶雪板入內、回程空等 1.5h＋車程 2h）；有填寫時自動於頁首或對應方案時刻表下方生成可點擊跳轉膠囊 */
+  capsule?: string;
   title: string;
   detail: string;
   source_url: string;
+  /** 選填：非官方網頁來源標記（例：實測、網友回報、時刻表核對、官方規範） */
+  source?: string;
+  /** 選填：實測或確認年月（格式 YYYY-MM，例：2027-01） */
+  date?: string;
 }
 
 export interface TicketDeal {
@@ -142,15 +131,13 @@ export interface ResortData {
   name: LocalizedText;
   tagline?: LocalizedText;
   highlights?: string[];
-  /** 客觀、功能導向的實測體驗膠囊標籤（選填，建議 3–5 個，例：當天來回順暢、接駁準時、雪板好放） */
+  /** 客觀、功能導向的雪場實測體驗膠囊標籤（選填，例：天然粉雪、車資親民） */
   review_tags?: string[];
   access_type: AccessType[];
   departure_hubs: string[];
   last_verified: string | null;
   official_url: string;
   budget_summary?: BudgetOption[];
-  /** 實測／現場避坑警告（選填，醒目顯示於交通方案比較上方） */
-  pitfalls?: PitfallItem[];
   bus_packages: BusPackage[];
   gotchas: GotchaItem[];
   ticket_deals: TicketDeal[];
