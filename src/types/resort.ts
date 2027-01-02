@@ -22,8 +22,8 @@ export interface TimetableLink {
 
 export type TransportMode = 'tour_bus' | 'public_transit';
 
-/** 租借方案狀態：true=基本價已含、'optional'=可加購含租借全套／選項、'discount'=參團享雪場租借折扣、false=完全不含、null=待核對 */
-export type RentalOption = boolean | 'optional' | 'discount' | null;
+/** 租借方案狀態：true/'true'=基本價已含、'optional'=可加購含租借全套／選項、'discount'=參團享雪場租借折扣、false/'false'=完全不含、null=待核對 */
+export type RentalOption = boolean | 'true' | 'false' | 'optional' | 'discount' | null;
 
 export interface ScheduleRow {
   /** 'out' = 去程徽章, 'back' = 回程徽章, '' = 接續上一段轉乘（左側縮排對齊） */

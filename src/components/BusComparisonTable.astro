@@ -31,10 +31,10 @@ function renderIncludePill(val: boolean | null | undefined, label: string) {
 }
 
 function renderRentalPill(val: RentalOption | undefined) {
-  if (val === true) return { cls: 'inc-pill inc-pill--yes', text: '✓ 含租借' };
+  if (val === true || val === 'true') return { cls: 'inc-pill inc-pill--yes', text: '✓ 含租借' };
   if (val === 'optional') return { cls: 'inc-pill inc-pill--opt', text: '可加購租借' };
   if (val === 'discount') return { cls: 'inc-pill inc-pill--opt', text: '享租借折扣' };
-  if (val === false) return { cls: 'inc-pill inc-pill--no', text: '不含租借' };
+  if (val === false || val === 'false') return { cls: 'inc-pill inc-pill--no', text: '不含租借' };
   return { cls: 'inc-pill inc-pill--tbd', text: '租借待核對' };
 }
 

@@ -204,6 +204,8 @@ for (const file of jsonFiles) {
     if (
       pkg.includes_rental !== true &&
       pkg.includes_rental !== false &&
+      pkg.includes_rental !== 'true' &&
+      pkg.includes_rental !== 'false' &&
       pkg.includes_rental !== null &&
       pkg.includes_rental !== 'optional' &&
       pkg.includes_rental !== 'discount'
