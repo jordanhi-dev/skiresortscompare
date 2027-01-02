@@ -138,6 +138,12 @@ content:
               label: 圓山公園站
             - value: makomanai_station
               label: 真駒內站
+            - value: zenibako_station
+              label: JR 錢函站
+            - value: otaru_station
+              label: JR 小樽站
+            - value: otaru_chikko_station
+              label: JR 小樽築港站
             - value: hiroshima_station
               label: 廣島站
             - value: hiroshima_bus_center

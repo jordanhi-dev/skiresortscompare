@@ -1,0 +1,133 @@
+{
+  "slug": "sapporo-fus",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・札幌市",
+    "ja": "北海道・札幌市"
+  },
+  "name": {
+    "zh-TW": "札幌藤野滑雪場（フッズスノーエリア）",
+    "ja": "フッズスノーエリア"
+  },
+  "tagline": {
+    "zh-TW": "札幌市營高 CP 值滑雪場，1 日券僅 ¥3,300，適合新手練習與預算型日歸。"
+  },
+  "highlights": [
+    "市營超高 CP 值",
+    "1 日券僅 ¥3,300",
+    "真駒內站直達接駁"
+  ],
+  "access_type": [
+    "shuttle_from_station",
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "makomanai_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.fujino-yagai-sports.jp/winter",
+  "budget_summary": [
+    {
+      "label": "最省方案",
+      "mode": "public_transit",
+      "total_jpy": "¥4,800–¥5,300",
+      "breakdown": "真駒內接駁來回 ¥2,000 ＋ 6 時／1 日券 ¥2,800–¥3,300"
+    },
+    {
+      "label": "市區飯店直達",
+      "mode": "tour_bus",
+      "total_jpy": "¥6,800–¥7,300",
+      "breakdown": "市區滑雪接駁來回 ¥4,000 ＋ 6 時／1 日券 ¥2,800–¥3,300"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "札幌市區滑雪接駁・藤野線",
+      "provider_sub": "サッポロスキーシャトル",
+      "mode": "tour_bus",
+      "badge": "當日 7 點前可訂",
+      "scope_label": "札幌市區滑雪接駁",
+      "departure_point": "札幌市中心指定飯店 → 藤野滑雪場",
+      "price_range_jpy": "¥2,000（單程）／¥4,000（來回）",
+      "price_detail": "純車資單程 ¥2,000／來回 ¥4,000｜官網另售含雪票或含租借套組",
+      "includes_lift_pass": false,
+      "includes_rental": "optional",
+      "availability_note": "最大優點：札幌市 2026–27 官方實證直達專車，市區飯店直達免轉地鐵，空席最晚出發當日 07:00 前可訂；運行期間：2026/12/19–2027/2/28；行李規定：支援免費載運雪板（長限 2.3m 內）",
+      "schedule_summary": "運行期間：2026/12/19–2027/2/28 每日運行；停靠札幌市中心主要飯店直達雪場，確切班次依官方預約日曆為準",
+      "url": "https://snowsapporo.com/shuttlebus/",
+      "info_url": "https://www.fujino-yagai-sports.jp/winter/access/shuttle-bus",
+      "is_pr": false
+    },
+    {
+      "provider": "定鐵巴士 真駒內發直達巴士",
+      "provider_sub": "じょうてつ フッズシャトルバス",
+      "mode": "public_transit",
+      "badge": "免預約・假日與寒假運行",
+      "scope_label": "定鐵真駒內付費接駁",
+      "departure_point": "APA 飯店札幌・地鐵真駒內站 → 藤野滑雪場",
+      "price_range_jpy": "¥1,000（單程）／¥2,000（來回）",
+      "price_detail": "大人（高中生以上）單程 ¥1,000／來回 ¥2,000｜國中小單程 ¥300（支援現金與無現金支付）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約直達雪場，非 APA 房客亦可搭乘，支援現金與無現金支付；運行期間：2026/12/26–2027/1/11 每日運行，1/16–3/22 僅週末假日運行；定員限制：限乘 60–65 名（滿座可能無法上車），無夜滑班次",
+      "schedule_summary": "運行期間：12/26–1/11 每日運行、1/16–3/22 僅週末假日（共 40 日）；停靠站：僅停 APA 飯店、真駒內站、石山綠小、石山 2 條 8 丁目、雪場 5 站；跨年異動：12/31–1/1 第 2 班回程由 16:15 提早至 15:15",
+      "url": "",
+      "timetable_url": "https://www.fujino-yagai-sports.jp/winter/access/shuttle-bus",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "定鐵真駒內付費接駁",
+      "tag": "運行日與滿座限制",
+      "capsule": "1/16 起僅週末運行",
+      "title": "定鐵真駒內接駁車 1/16 起僅週末假日運行，且客滿即停載、無夜滑班次",
+      "detail": "僅 12/26–1/11 每日行駛，1/16–3/22 改為週末假日限定；定員約 60–65 人且不可預約，客滿時須改搭一般路線公車；12/31–1/1 回程第 2 班提早至 15:15，雪板原則須裝袋且禁穿雪靴上車。",
+      "source_url": "https://www.fujino-yagai-sports.jp/winter/access/shuttle-bus",
+      "source": "官方規範"
+    },
+    {
+      "severity": "low",
+      "applies_to": "全方案共通",
+      "tag": "WEB 購票優惠",
+      "title": "時間券（3／4／6 小時券）於官網 WEB 購買較窗口各省 ¥100",
+      "detail": "2026–27 雪季大人 3／4／6 小時券 WEB 價分別為 ¥1,900／¥2,300／¥2,800（窗口原價各多 ¥100）；另有 1 回券 ¥280、12 回券 ¥2,800 與 1 日券 ¥3,300。",
+      "source_url": "https://www.fujino-yagai-sports.jp/winter/fee"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "官網 WEB 時間券：3 時 ¥1,900／4 時 ¥2,300／6 時 ¥2,800",
+      "platform": "藤野滑雪場官網（WEB 限定）",
+      "min_price_jpy": "¥1,900/3時",
+      "deal_tag": "常時",
+      "condition": "優惠幅度：比現場窗口各省 ¥100（限線上 WEB 購買，窗口無販售 WEB 價）",
+      "url": "https://www.fujino-yagai-sports.jp/winter/fee",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】窗口 1 日券 ¥3,300（6 小時券 ¥2,900）",
+      "platform": "藤野滑雪場官網（現場窗口）",
+      "min_price_jpy": "¥3,300/日",
+      "deal_tag": "原價",
+      "condition": "其他票種：1 回券 ¥280、12 回券 ¥2,800、3 小時券 ¥2,000、4 小時券 ¥2,400（60 歲以上另有敬老優惠）",
+      "url": "https://www.fujino-yagai-sports.jp/winter/fee",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "藤野滑雪場官方接駁巴士專頁",
+      "url": "https://www.fujino-yagai-sports.jp/winter/access/shuttle-bus",
+      "check_type": "diff"
+    },
+    {
+      "label": "藤野滑雪場官方纜車與租借票價頁",
+      "url": "https://www.fujino-yagai-sports.jp/winter/fee",
+      "check_type": "diff"
+    }
+  ]
+}

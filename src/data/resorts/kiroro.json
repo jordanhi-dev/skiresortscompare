@@ -1,0 +1,113 @@
+{
+  "slug": "kiroro",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "北海道・赤井川村",
+    "ja": "北海道・赤井川村"
+  },
+  "name": {
+    "zh-TW": "喜樂樂滑雪場（キロロスノーワールド）",
+    "ja": "キロロスノーワールド"
+  },
+  "tagline": {
+    "zh-TW": "北海道頂級深粉雪勝地，可從札幌搭日歸專車或從小樽轉乘直達巴士輕鬆前往。"
+  },
+  "highlights": [
+    "北海道頂級深粉雪",
+    "札幌＆小樽雙據點直達",
+    "箱型纜車直上朝里山頂"
+  ],
+  "access_type": [
+    "bus_package",
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "sapporo_station",
+    "otaru_station",
+    "otaru_chikko_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.kiroro.co.jp/ja/",
+  "budget_summary": [
+    {
+      "label": "札幌純車資",
+      "mode": "tour_bus",
+      "total_jpy": "¥5,600 起＋雪票",
+      "breakdown": "札幌直達巴士來回 ¥5,600 起 ＋ 纜車券（依官網公告）"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "喜樂樂粉雪快線・札幌線",
+      "provider_sub": "キロロパウダーエクスプレス",
+      "mode": "tour_bus",
+      "badge": "札幌市區直達・含 6 時券可選",
+      "scope_label": "喜樂樂粉雪快線",
+      "departure_point": "札幌市區指定飯店・札幌站 → 喜樂樂滑雪場",
+      "price_range_jpy": "¥2,800（單程參考）／含 6 時券套組依官網",
+      "price_detail": "札幌 ⇔ 喜樂樂純車資參考單程 ¥2,800（兒童 ¥1,900）｜官網另售「往返巴士＋6 小時纜車券」日歸套票",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：札幌市區飯店與札幌站直達雪場，於纜車開門前抵達，可選純車資或含 6 小時纜車券套組；運行期間：2026/12/19–2027/2/28 每日運行（全席預約制）",
+      "schedule_summary": "運行期間：2026/12/19–2027/2/28 每日運行（另有札幌ライナー路線至 4 月上旬）；去程配合纜車開門前抵山麓中心，確切時刻與集合飯店請見喜樂樂冬季交通官網",
+      "url": "https://www.kiroro.co.jp/ja/access-winter/",
+      "is_pr": false
+    },
+    {
+      "provider": "喜樂樂專車 小樽發直達巴士",
+      "provider_sub": "キロロライナー（小樽 ⇔ キロロ）",
+      "mode": "public_transit",
+      "badge": "小樽站・築港直達",
+      "scope_label": "喜樂樂小樽專車",
+      "departure_point": "JR 小樽站・小樽築港（Grand Park 小樽前） → 喜樂樂滑雪場",
+      "price_range_jpy": null,
+      "price_detail": "小樽市區 ⇔ 喜樂樂直達巴士（當季票價、預約規則與免費接駁適用條件依官網與小樽觀光協會公告為準）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：住小樽或從札幌搭 JR 快速 Airport 至小樽築港／小樽站轉乘皆順路，車程比從札幌直搭更短；預約提醒：部分班次採事前預約制，出發前請核對時刻表",
+      "schedule_summary": "運行區間：小樽市區／小樽築港 ⇔ 喜樂樂渡假村（車程約 40–50 分）；詳細 2026–27 冬季時刻表請見喜樂樂官網與小樽觀光協會總覽",
+      "url": "https://www.kiroro.co.jp/ja/access-winter/",
+      "timetable_url": "https://otaru.gr.jp/citizen/access-ski2026",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "IC 卡押金與強風停駛",
+      "title": "領取 IC 雪票須另付押金 ¥500，暴雪強風日山頂纜車易暫停",
+      "detail": "無論現場購票或兌換套票，領取 IC 纜車卡須另付押金 ¥500（歸還退還）；喜樂樂降雪量大且海拔較高，遇強風時箱型纜車（キロロゴンドラ）與朝里第 2 纜車可能停駛，出發前建議先看官網即時運行表。",
+      "source_url": "https://www.kiroro.co.jp/ja/lift_price/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "官網線上預購纜車券（享線上折扣，部分票種除外）",
+      "platform": "喜樂樂官網線上商店",
+      "deal_tag": "常時",
+      "condition": "當季 1 日券／6 小時券／4 小時券最新票價請見官網料金頁；初次領取 IC 卡另付押金 ¥500（季票不適用線上折扣）",
+      "url": "https://www.kiroro.co.jp/ja/lift_price/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "喜樂樂官方冬季交通頁（札幌・小樽・機場巴士）",
+      "url": "https://www.kiroro.co.jp/ja/access-winter/",
+      "check_type": "diff"
+    },
+    {
+      "label": "喜樂樂官方纜車票價頁",
+      "url": "https://www.kiroro.co.jp/ja/lift_price/",
+      "check_type": "diff"
+    },
+    {
+      "label": "小樽觀光協會 2026-27 雪場巴士總覽",
+      "url": "https://otaru.gr.jp/citizen/access-ski2026",
+      "check_type": "diff"
+    }
+  ]
+}

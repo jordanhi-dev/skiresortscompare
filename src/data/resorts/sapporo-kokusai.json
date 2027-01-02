@@ -1,0 +1,177 @@
+{
+  "slug": "sapporo-kokusai",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "北海道・札幌市",
+    "ja": "北海道・札幌市"
+  },
+  "name": {
+    "zh-TW": "札幌國際滑雪場（札幌国際スキー場）",
+    "ja": "札幌国際スキー場"
+  },
+  "tagline": {
+    "zh-TW": "札幌近郊雪量最豐沛的粉雪大場，搭直達滑雪巴士約 90 分鐘即可暢滑長雪道。"
+  },
+  "highlights": [
+    "札幌近郊超豐沛粉雪",
+    "巴士套票 ¥9,800 含券",
+    "11 月下旬至 5 月超長雪季"
+  ],
+  "access_type": [
+    "bus_package",
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "sapporo_station",
+    "makomanai_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://www.sapporo-kokusai.jp/",
+  "budget_summary": [
+    {
+      "label": "最省方案",
+      "mode": "tour_bus",
+      "total_jpy": "¥9,800",
+      "breakdown": "中央／定鐵巴士來回＋1 日券套票 ¥9,800"
+    },
+    {
+      "label": "市區飯店直達",
+      "mode": "tour_bus",
+      "total_jpy": "¥14,200–¥14,500",
+      "breakdown": "市區滑雪接駁來回 ¥8,000 ＋ 1 日券 ¥6,200–¥6,500"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "中央定鐵巴士 札幌發直達巴士",
+      "provider_sub": "北海道中央バス・じょうてつ 札幌国際線",
+      "mode": "tour_bus",
+      "badge": "最省錢・含 1 日券",
+      "scope_label": "中央定鐵巴士札幌國際線",
+      "departure_point": "札幌站・京王廣場・東急 REI・真駒內站・定山溪 → 札幌國際",
+      "price_range_jpy": "¥9,800（含 1 日券）／¥4,400（市區純車資來回）",
+      "price_detail": "大人巴士套票 ¥9,800（含來回車資＋1 日纜車券，60 歲以上 ¥9,000／國高中 ¥7,500／小學 ¥4,500）｜純車資單程：市區 ¥2,200、真駒內 ¥1,900（無來回折扣）",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：全季每日運行、含 1 日券套票 ¥9,800 比單買省約 ¥1,100；預約與付款：全席預約定員制，可於中央巴士官網預約，車資與套票限巴士車內現金支付；車程參考：札幌站約 1 小時 37 分、真駒內站約 1 小時、定山溪約 30 分",
+      "schedule_summary": "運行期間：2026/11/20 起每日運行（預約定員制）；跨年異動：12/31、1/1 札幌國際回程發車調整為 15:00–16:15；詳細各站時刻請見中央巴士官方時刻表",
+      "url": "https://teikan.chuo-bus.co.jp/ski_bus/sapporo-kokusai/",
+      "info_url": "https://www.jotetsu.co.jp/bus/ski_bus/kokusai_ski.html",
+      "is_pr": false
+    },
+    {
+      "provider": "北海道渡假村專車・札幌國際線",
+      "provider_sub": "北海道リゾートライナー",
+      "mode": "tour_bus",
+      "badge": "市區多飯店接駁",
+      "scope_label": "北海道渡假村專車",
+      "departure_point": "札幌市區指定飯店 → 札幌國際",
+      "price_range_jpy": null,
+      "price_detail": "當季票價與含雪票套組依官網預約頁公告為準",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：停靠札幌市區多間主要飯店，適合攜帶雪具直達；運行期間：2026/12/2–2027/3/31 每日運行（全席預約制，未預約站點不停靠）；行李與集合：須提前 10 分集合，雪板須裝袋，每人限託運雪具＋行李 1 件",
+      "schedule_summary": "運行期間：2026/12/2–2027/3/31 每日運行；集合時間：發車前 10 分鐘；確切停靠飯店與班次請見北海道アクセスネットワーク官網",
+      "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_kokusaiski.html",
+      "is_pr": false
+    },
+    {
+      "provider": "札幌市區滑雪接駁・札幌國際線",
+      "provider_sub": "サッポロスキーシャトル",
+      "mode": "tour_bus",
+      "badge": "當日 7 點前可訂",
+      "scope_label": "札幌市區滑雪接駁",
+      "departure_point": "札幌市中心指定飯店 → 札幌國際",
+      "price_range_jpy": "¥4,000（單程）／¥8,000（來回）",
+      "price_detail": "純車資單程 ¥4,000／來回 ¥8,000｜官網另售含雪票或含租借套組",
+      "includes_lift_pass": false,
+      "includes_rental": "optional",
+      "availability_note": "最大優點：札幌市 2026–27 官方實證直達專車，空席最晚出發當日 07:00 前仍可線上預約；運行期間：2026/12/19–2027/2/28；行李規定：支援免費載運雪板（長限 2.3m 內）",
+      "schedule_summary": "運行期間：2026/12/19–2027/2/28 每日運行；停靠札幌市中心主要飯店直達雪場，確切班次依官方預約日曆為準",
+      "url": "https://snowsapporo.com/shuttlebus/",
+      "info_url": "https://www.sapporo-kokusai.jp/access/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "中央定鐵巴士札幌國際線",
+      "tag": "車內現金付款",
+      "capsule": "車內限現金付款",
+      "title": "中央／定鐵巴士札幌國際線車資與套票限於車內現金支付，且須從預約站上車",
+      "detail": "本路線採全席預約定員制，車資（單程）與 ¥9,800 巴士套票僅於巴士車內以現金販售（無車站窗口預售）；務必從預約時指定的站牌上車，跨年 12/31–1/1 回程末班提早至 16:15。",
+      "source_url": "https://teikan.chuo-bus.co.jp/ski_bus/sapporo-kokusai/",
+      "source": "官方規範"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "北海道渡假村專車",
+      "tag": "取消手續費",
+      "title": "出發前 7 日內取消或更改班次即收 30%–50% 手續費，且禁止穿雪靴上車",
+      "detail": "北海道アクセスネットワーク（Resort Liner）規定出發前 7–2 日取消收 30%、前日 40%、當日 50%，7 日內改期須先退票重訂；雪板須裝入專用板袋且不可穿雪靴上車。",
+      "source_url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_kokusaiski.html"
+    },
+    {
+      "severity": "low",
+      "applies_to": "全方案共通",
+      "tag": "IC 卡押金與溫泉パック停售",
+      "title": "現場兌換 IC 雪票須另備現金押金 ¥500，溫泉入浴套票已停售",
+      "detail": "無論現場購票或兌換巴士套票，領取 IC 纜車卡皆須另付現金押金 ¥500（歸還退還）；官方已公告「溫泉入浴パック」自 2025–26 雪季後結束販售。",
+      "source_url": "https://www.sapporo-kokusai.jp/price/tourpack.php"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "官網 WEB 預售 1 日券 ¥6,200（省 ¥300）",
+      "platform": "札幌國際官網 WEB 商店",
+      "min_price_jpy": "¥6,200/日",
+      "deal_tag": "常時",
+      "condition": "適用期間：通常期間 2026/11/20–2027/3/31 較窗口省 ¥300；現場押金：初次領取 IC 卡須另付現金押金 ¥500",
+      "url": "https://www.sapporo-kokusai.jp/webshop/",
+      "is_pr": false
+    },
+    {
+      "title": "中央／定鐵巴士來回＋1 日券套票 ¥9,800（換算雪票約 ¥5,400）",
+      "platform": "北海道中央バス・じょうてつ",
+      "min_price_jpy": "¥5,400/日 換算",
+      "deal_tag": "限定",
+      "condition": "價差換算：較札幌市區純車資來回 ¥4,400 加購雪票僅 ¥5,400（省 ¥1,100）；購買方式：須先預約並於巴士車內現金支付，現場另付 IC 卡押金 ¥500",
+      "url": "https://teikan.chuo-bus.co.jp/ski_bus/sapporo-kokusai/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】窗口 1 日券：通常期間 ¥6,500",
+      "platform": "札幌國際官網（現場窗口）",
+      "min_price_jpy": "¥6,500/日",
+      "deal_tag": "原價",
+      "condition": "適用期間：2026/11/20–2027/3/31（4/1 起為春季優惠價）；IC 卡押金：另付現金 ¥500（歸還退還）",
+      "url": "https://www.sapporo-kokusai.jp/price/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "中央巴士 札幌國際線 2026-27 預約與時刻頁",
+      "url": "https://teikan.chuo-bus.co.jp/ski_bus/sapporo-kokusai/",
+      "check_type": "diff"
+    },
+    {
+      "label": "札幌國際官方纜車票價頁",
+      "url": "https://www.sapporo-kokusai.jp/price/",
+      "check_type": "diff"
+    },
+    {
+      "label": "札幌國際官方 WEB 商店",
+      "url": "https://www.sapporo-kokusai.jp/webshop/",
+      "check_type": "diff"
+    },
+    {
+      "label": "北海道アクセスネットワーク 札幌國際線",
+      "url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_kokusaiski.html",
+      "check_type": "diff"
+    }
+  ]
+}

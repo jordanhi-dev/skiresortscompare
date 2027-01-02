@@ -16,8 +16,15 @@ const resortModules = import.meta.glob<ResortData>(
 // Keep Hokkaido, Hiroshima/Shimane, Kyushu, Fukushima, and Nagano groups in a predictable order
 const SLUG_ORDER = [
   'sapporo-teine',
+  'sapporo-kokusai',
   'sapporo-bankei',
   'sapporo-moiwayama',
+  'sapporo-fus',
+  'takino-snow-world',
+  'otaru-onze',
+  'asarigawa-onsen',
+  'kiroro',
+  'rusutsu',
   'osorakan',
   'megahira',
   'mizuho-highland',
@@ -139,6 +146,9 @@ export function resolveDepartureOrigin(pkg: BusPackage): DepartureOriginInfo {
   if (/札幌|手稻|手稲|圓山|円山|真駒內|真駒内|新千歲|新千歳|旭川/.test(hay)) {
     return { id: 'sapporo', label: '札幌出發', short: '札幌', tone: 'sky' };
   }
+  if (/小樽|錢函|銭函/.test(hay)) {
+    return { id: 'otaru', label: '小樽出發', short: '小樽', tone: 'teal' };
+  }
   if (/岡山|倉敷/.test(hay)) {
     return { id: 'okayama', label: '岡山出發', short: '岡山', tone: 'amber' };
   }
@@ -156,7 +166,10 @@ export function resolveTripTiming(pkg: BusPackage): { label: string; kind: 'nigh
 /** 精簡比價列業者名稱：省略尾端重複的「・雪場線」 */
 export function getCompactProviderTitle(provider: string): string {
   return provider
-    .replace(/・(?:女鹿平|恐羅漢|賽歐托|瑞穗高原|九重|手稻|盤溪|藻岩山)線$/, '')
+    .replace(
+      /・(?:女鹿平|恐羅漢|賽歐托|瑞穗高原|九重|手稻|盤溪|藻岩山|札幌國際|藤野|瀧野|札幌|留壽都)線$/,
+      ''
+    )
     .trim();
 }
 
@@ -266,6 +279,9 @@ export const DEPARTURE_HUB_LABELS: Record<string, string> = {
   sapporo_station: '札幌站',
   maruyama_park_station: '圓山公園站',
   makomanai_station: '真駒內站',
+  zenibako_station: 'JR 錢函站',
+  otaru_station: 'JR 小樽站',
+  otaru_chikko_station: 'JR 小樽築港站',
   hiroshima_station: '廣島站',
   hiroshima_bus_center: '廣島巴士中心',
   fukuoka_hakata: '福岡博多',
@@ -385,8 +401,15 @@ export interface MapPoint {
 
 export const RESORT_MAP_POINTS: Record<string, MapPoint> = {
   'sapporo-teine': { x: 391, y: 111 },
+  'sapporo-kokusai': { x: 389, y: 120 },
   'sapporo-bankei': { x: 395, y: 115 },
   'sapporo-moiwayama': { x: 397, y: 118 },
+  'sapporo-fus': { x: 395, y: 121 },
+  'takino-snow-world': { x: 399, y: 123 },
+  'otaru-onze': { x: 387, y: 110 },
+  'asarigawa-onsen': { x: 383, y: 112 },
+  kiroro: { x: 381, y: 117 },
+  rusutsu: { x: 382, y: 127 },
   osorakan: { x: 133, y: 383 },
   megahira: { x: 134, y: 387 },
   'utopia-saioto': { x: 137, y: 379 },

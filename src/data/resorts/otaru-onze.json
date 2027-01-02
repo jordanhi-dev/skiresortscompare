@@ -1,0 +1,111 @@
+{
+  "slug": "otaru-onze",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・小樽市",
+    "ja": "北海道・小樽市"
+  },
+  "name": {
+    "zh-TW": "小樽 ONZE 滑雪場（スノークルーズオーンズ）",
+    "ja": "スノークルーズオーンズ"
+  },
+  "tagline": {
+    "zh-TW": "俯瞰石狩灣海景的人氣夜滑雪場，JR 錢函站免費接駁直達且營業至 23:00。"
+  },
+  "highlights": [
+    "俯瞰石狩灣海景",
+    "夜滑營業至 23:00",
+    "JR 錢函站免費接駁"
+  ],
+  "access_type": [
+    "train_plus_shuttle",
+    "shuttle_from_station"
+  ],
+  "departure_hubs": [
+    "sapporo_station",
+    "zenibako_station",
+    "otaru_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://onze.jp/",
+  "budget_summary": [
+    {
+      "label": "最省方案",
+      "mode": "public_transit",
+      "total_jpy": "¥5,580–¥6,680",
+      "breakdown": "JR 札幌–錢函來回 ¥1,080 ＋ 免費接駁 ¥0 ＋ 4 時／1 日券 ¥4,500–¥5,600"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "JR 函館線＋免費接駁",
+      "provider_sub": "JR 銭函駅 無料シャトルバス",
+      "mode": "public_transit",
+      "badge": "免預約・夜滑可搭",
+      "scope_label": "JR錢函站免費接駁",
+      "departure_point": "JR 札幌站・JR 小樽站 → JR 錢函站 → 小樽 ONZE",
+      "price_range_jpy": "¥0（接駁免費）／JR 札幌來回 ¥1,080",
+      "price_detail": "JR 錢函站往返雪場接駁免費｜前段 JR 函館本線（普通車）：札幌–錢函單程 ¥540（約 25 分）／小樽–錢函單程 ¥340（約 16 分）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：JR 錢函站免費接駁直達雪場，免預約且晚間營運至 20:30 後方便銜接夜滑；運行期間：2026/12/18–2027/3/28 每日運行；轉乘提醒：快速「Airport」列車不停靠錢函站，請改搭普通車或區間快速",
+      "schedule_summary": "去程：JR 錢函站前始發 09:00，約每小時定時發車；晚間最晚銜接班次至 20:30；確切每日時刻表請見小樽觀光協會或雪場官網公告",
+      "url": "",
+      "timetable_url": "https://otaru.gr.jp/citizen/access-ski2026",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "JR錢函站免費接駁",
+      "tag": "車種與舊免費巴士停駛",
+      "capsule": "快速列車不停錢函站",
+      "title": "JR 快速「Airport」不停錢函站，且早年札幌／麻生／宮之澤免費接駁已取消",
+      "detail": "從札幌站或小樽站前往 JR 錢函站須搭乘普通車（或停靠錢函的區間快速），不可搭快速 Airport；網路舊文常提及的札幌／麻生／宮之澤免費專車已停駛，目前免費接駁僅剩「JR 錢函站 ⇔ 雪場」路線。",
+      "source_url": "https://otaru.gr.jp/citizen/access-ski2026",
+      "source": "官方規範"
+    },
+    {
+      "severity": "low",
+      "applies_to": "全方案共通",
+      "tag": "夜滑與末班車",
+      "title": "雪場夜滑營業至 23:00，但免費接駁末班較早（20:30 前後）",
+      "detail": "若計畫滑完 20:30 後的 After Nine 票（¥3,000）至 23:00 打烊，須留意回程接駁末班時間，錯過須自行叫計程車返回錢函站。",
+      "source_url": "https://onze.jp/ticket/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "4 小時／6 小時含餐套票：¥5,300／¥5,800（加 ¥800 含餐券）",
+      "platform": "小樽 ONZE 官網（現場窗口）",
+      "min_price_jpy": "¥5,300/4時含餐",
+      "deal_tag": "常時",
+      "condition": "適用期間：2026/12 中旬–2027/3/7 常規雪季（日夜通用）；另有 20:30 起 After Nine 券 ¥3,000",
+      "url": "https://onze.jp/ticket/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】1 日券 ¥5,600（4 小時券 ¥4,500／6 小時券 ¥5,000）",
+      "platform": "小樽 ONZE 官網（現場窗口）",
+      "min_price_jpy": "¥4,500/4時",
+      "deal_tag": "原價",
+      "condition": "適用期間：2026/12 中旬–2027/3/7 常規雪季（3/8–3/28 為春季優惠價）；4／6 小時券皆含夜滑時段",
+      "url": "https://onze.jp/ticket/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "小樽 ONZE 官方票價頁",
+      "url": "https://onze.jp/ticket/",
+      "check_type": "diff"
+    },
+    {
+      "label": "小樽觀光協會 2026-27 雪場巴士總覽",
+      "url": "https://otaru.gr.jp/citizen/access-ski2026",
+      "check_type": "diff"
+    }
+  ]
+}

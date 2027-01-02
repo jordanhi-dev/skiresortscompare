@@ -1,0 +1,129 @@
+{
+  "slug": "rusutsu",
+  "status": "ai_draft",
+  "category": "bus_package",
+  "region": {
+    "zh-TW": "北海道・留壽都村",
+    "ja": "北海道・留寿都村"
+  },
+  "name": {
+    "zh-TW": "留壽都渡假村（ルスツリゾート）",
+    "ja": "ルスツリゾート"
+  },
+  "tagline": {
+    "zh-TW": "北海道單體規模最大、坐擁三座山頭 37 條滑道的粉雪旗艦渡假村，札幌直達約 105 分。"
+  },
+  "highlights": [
+    "三座山頭 37 條滑道",
+    "札幌直達約 105 分",
+    "25 小時跨日計時券"
+  ],
+  "access_type": [
+    "bus_package",
+    "route_bus"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "sapporo_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://rusutsu.com/winter-lift-tickets/",
+  "budget_summary": [
+    {
+      "label": "札幌純車資",
+      "mode": "public_transit",
+      "total_jpy": "¥6,000＋雪票",
+      "breakdown": "留壽都快線線上來回 ¥6,000 ＋ 線上 5 時／1 日券（依官網）"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "留壽都快線 札幌發直達巴士",
+      "provider_sub": "ルスツエクスプレス（有料・要予約）",
+      "mode": "public_transit",
+      "badge": "官方直達・105 分",
+      "scope_label": "留壽都快線札幌專車",
+      "departure_point": "札幌市區指定上車處 → 留壽都渡假村",
+      "price_range_jpy": "¥3,000（單程）／¥6,000（來回）",
+      "price_detail": "線上預購單程 ¥3,000／來回 ¥6,000（大人小孩均一價，每席計費）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：留壽都官方營運直達專車，車程約 105 分鐘免轉車；預約截止：須於乘車前一日 15:00 前線上預約（無兒童半價）",
+      "schedule_summary": "車程約 105 分鐘；須於乘車前一日 15:00 前完成線上預約，詳細班次與札幌集合地點請見留壽都官方交通頁",
+      "url": "https://bigruns.com/basu_group/%E5%86%AC%E5%AD%A3%E9%81%8B%E8%A1%8C-%E6%9C%89%E6%96%99%E3%83%90%E3%82%B9-%E3%83%AB%E3%82%B9%E3%83%84%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AC%E3%82%B9",
+      "info_url": "https://rusutsu.com/access-shuttle-bus-sapporo/",
+      "is_pr": false
+    },
+    {
+      "provider": "北海道渡假村專車・留壽都線",
+      "provider_sub": "北海道リゾートライナー リフト券パック",
+      "mode": "tour_bus",
+      "badge": "含 1 日券・多飯店接駁",
+      "scope_label": "北海道渡假村專車留壽都線",
+      "departure_point": "札幌市區指定飯店 → 留壽都渡假村",
+      "price_range_jpy": null,
+      "price_detail": "含往返巴士＋留壽都 1 日纜車券（當季套票價依北海道アクセスネットワーク官網公告為準）",
+      "includes_lift_pass": true,
+      "includes_rental": false,
+      "availability_note": "最大優點：札幌市區多間主要飯店直接上車，一次打包往返巴士與留壽都 1 日纜車券；運行期間：2026/12/2–2027/3/31 每日運行（全席預約制）",
+      "schedule_summary": "運行期間：2026/12/2–2027/3/31 每日運行；集合時間為發車前 10 分鐘，詳細停靠飯店與時刻表請見官網方案頁",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/rusutsu_lift_ss.html",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "留壽都快線札幌專車",
+      "tag": "已改為付費巴士",
+      "capsule": "札幌專車已改付費 ¥3,000",
+      "title": "札幌往返留壽都專車已改為付費預約制（單程 ¥3,000），非早年免費「ルスツ号」",
+      "detail": "許多舊部落格仍寫札幌往返留壽都免費，但現已改為「ルスツエクスプレス」付費預約制（線上單程 ¥3,000／來回 ¥6,000，無兒童優惠）；最晚須於乘車前一日 15:00 前預約。",
+      "source_url": "https://rusutsu.com/access-shuttle-bus-sapporo/",
+      "source": "官方規範"
+    },
+    {
+      "severity": "medium",
+      "applies_to": "全方案共通",
+      "tag": "線上購票限定票種",
+      "title": "官網線上僅販售 1 日券、5 小時券與 25 小時券，其餘票種限現場窗口",
+      "detail": "留壽都 2026–27 雪季線上預購開放「1 日券」「5 小時券」「25 小時券（可跨日扣時）」「加值 5 小時」，提前線上買較現場窗口省錢且可自助掃碼取卡。",
+      "source_url": "https://rusutsu.com/winter-lift-tickets/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "官網線上預購：1 日券／5 小時券／25 小時券（較現場省錢）",
+      "platform": "留壽都官網線上商店",
+      "deal_tag": "常時",
+      "condition": "線上限定票種：1 日券、5 小時券、25 小時跨日計時券與 5 小時加值；當季各日票價請見官網料金頁",
+      "url": "https://rusutsu.com/winter-lift-tickets/",
+      "is_pr": false
+    },
+    {
+      "title": "札幌往返巴士＋留壽都 1 日券日歸套票",
+      "platform": "北海道アクセスネットワーク（Resort Liner）",
+      "deal_tag": "限定",
+      "condition": "適用期間：2026/12/2–2027/3/31 每日運行；一次含札幌市區飯店往返車資與 1 日纜車券",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/rusutsu_lift_ss.html",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "留壽都官方 札幌專車交通頁",
+      "url": "https://rusutsu.com/access-shuttle-bus-sapporo/",
+      "check_type": "diff"
+    },
+    {
+      "label": "留壽都官方纜車票價頁",
+      "url": "https://rusutsu.com/winter-lift-tickets/",
+      "check_type": "diff"
+    },
+    {
+      "label": "北海道アクセスネットワーク 留壽都札幌日歸套票",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/rusutsu_lift_ss.html",
+      "check_type": "diff"
+    }
+  ]
+}

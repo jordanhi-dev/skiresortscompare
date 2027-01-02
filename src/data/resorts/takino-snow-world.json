@@ -1,0 +1,118 @@
+{
+  "slug": "takino-snow-world",
+  "status": "ai_draft",
+  "category": "shuttle_tips",
+  "region": {
+    "zh-TW": "北海道・札幌市",
+    "ja": "北海道・札幌市"
+  },
+  "name": {
+    "zh-TW": "瀧野雪世界（滝野スノーワールド）",
+    "ja": "滝野スノーワールド"
+  },
+  "tagline": {
+    "zh-TW": "國營公園冬季免費入園，平緩新手雪道搭配 200m 雪胎滑道，親子與初學首選。"
+  },
+  "highlights": [
+    "冬季免費入園",
+    "單次纜車 ¥230",
+    "親子雪胎與新手道"
+  ],
+  "access_type": [
+    "route_bus",
+    "bus_package"
+  ],
+  "departure_hubs": [
+    "sapporo_city",
+    "makomanai_station"
+  ],
+  "last_verified": null,
+  "official_url": "https://takinopark.com/",
+  "budget_summary": [
+    {
+      "label": "市區飯店直達",
+      "mode": "tour_bus",
+      "total_jpy": "¥4,000 起",
+      "breakdown": "市區滑雪接駁來回 ¥4,000 ＋ 入園免費（纜車另計 ¥230／次）"
+    }
+  ],
+  "bus_packages": [
+    {
+      "provider": "札幌市區滑雪接駁・瀧野線",
+      "provider_sub": "サッポロスキーシャトル",
+      "mode": "tour_bus",
+      "badge": "當日 7 點前可訂",
+      "scope_label": "札幌市區滑雪接駁",
+      "departure_point": "札幌市中心指定飯店 → 瀧野雪世界",
+      "price_range_jpy": "¥2,000（單程）／¥4,000（來回）",
+      "price_detail": "純車資單程 ¥2,000／來回 ¥4,000｜官網另售含雪具租借套組",
+      "includes_lift_pass": false,
+      "includes_rental": "optional",
+      "availability_note": "最大優點：札幌市 2026–27 官方實證直達專車，市區飯店直達免轉地鐵與路線公車，空席最晚當日 07:00 前可訂；運行期間：2026/12/26–2027/2/28；行李規定：支援免費載運雪板（長限 2.3m 內）",
+      "schedule_summary": "運行期間：2026/12/26–2027/2/28 每日運行；停靠札幌市中心主要飯店直達園區，確切班次依官方預約日曆為準",
+      "url": "https://snowsapporo.com/shuttlebus/",
+      "info_url": "https://takinopark.com/access/",
+      "is_pr": false
+    },
+    {
+      "provider": "中央巴士 真駒內發路線巴士",
+      "provider_sub": "北海道中央バス 真106 滝野線",
+      "mode": "public_transit",
+      "badge": "免預約・每小時有車",
+      "scope_label": "中央巴士真106線",
+      "departure_point": "地鐵真駒內站 ② 月台 → 鈴蘭公園東口",
+      "price_range_jpy": null,
+      "price_detail": "依北海道中央巴士當季公告區間運賃為準（車程約 30 分鐘）",
+      "includes_lift_pass": false,
+      "includes_rental": false,
+      "availability_note": "最大優點：免預約且每日約每小時 1 班（2026/12/23–2027/3/31 冬季營業無休）；乘車提醒：從地鐵南北線真駒內站 2 號月台搭【真106】滝野線至「すずらん公園東口」下車",
+      "schedule_summary": "運行期間：2026/12/23 起冬季時刻表每日運行（12/31–1/3 部分班次減班或運休）；真駒內站發車約 30 分抵鈴蘭公園東口，詳細時刻請見公園官方交通頁",
+      "url": "",
+      "timetable_url": "https://takinopark.com/access/",
+      "is_pr": false
+    }
+  ],
+  "gotchas": [
+    {
+      "severity": "medium",
+      "applies_to": "中央巴士真106線",
+      "tag": "跨年減班與下車站",
+      "capsule": "12/31–1/3 部分班次停開",
+      "title": "跨年期間（12/31–1/3）部分班次運休，且勿搭過頭至園外「厚別の滝」",
+      "detail": "冬季中央巴士【真106】於 1/1 與 12/31–1/3 有標註運休之班次，出發前務必核對冬季時刻表；滑雪與雪胎區應於「すずらん公園東口」下車，若誤搭至園外「厚別の滝」須步行約 30 分鐘。",
+      "source_url": "https://takinopark.com/access/",
+      "source": "官方規範"
+    },
+    {
+      "severity": "low",
+      "applies_to": "全方案共通",
+      "tag": "無 1 日券計費",
+      "title": "本園區冬季免費入園，滑雪纜車採單次券或 11 回數券計費",
+      "detail": "營業時間為 09:00–16:00（無夜滑）；纜車無傳統 1 日券，大人單次 ¥230、11 回數券 ¥2,340（國中小單次 ¥170、11 回 ¥1,730），現場支援無現金支付。",
+      "source_url": "https://takinopark.com/slope/lift/"
+    }
+  ],
+  "ticket_deals": [
+    {
+      "title": "【原價基準】滑雪纜車 11 回數券 ¥2,340（單次券 ¥230）",
+      "platform": "瀧野雪世界官網（現場窗口）",
+      "min_price_jpy": "¥230/次",
+      "deal_tag": "原價",
+      "condition": "入園免費：冬季入園免門票；回數券：大人 11 回 ¥2,340（國中小 ¥1,730），另有面向道外觀光客的「觀光まる得セット券」可於窗口洽詢",
+      "url": "https://takinopark.com/slope/lift/",
+      "is_pr": false
+    }
+  ],
+  "patrol_urls": [
+    {
+      "label": "瀧野雪世界官方交通與冬季巴士時刻頁",
+      "url": "https://takinopark.com/access/",
+      "check_type": "diff"
+    },
+    {
+      "label": "瀧野雪世界官方纜車票價頁",
+      "url": "https://takinopark.com/slope/lift/",
+      "check_type": "diff"
+    }
+  ]
+}
