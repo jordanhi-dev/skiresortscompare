@@ -15,6 +15,7 @@
   --accent-border: #bae6fd;
 
   --alpine-gradient: linear-gradient(135deg, #0f2942 0%, #0c4a6e 55%, #0369a1 100%);
+  --cities-gradient: linear-gradient(135deg, #114242 0%, #0f6b64 55%, #0d9488 100%);
 
   --amber-bg: #fffbeb;
   --amber-border: #f59e0b;
@@ -58,6 +59,10 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+body.page-cities {
+  background-color: #f0f7f5;
 }
 
 [hidden] {

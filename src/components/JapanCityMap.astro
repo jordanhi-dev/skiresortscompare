@@ -121,11 +121,11 @@ const routeArcs = cityEntries.flatMap((city) =>
     >
       <defs>
         <linearGradient id="city-sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#f0f7fc" />
-          <stop offset="100%" stop-color="#e3f0fa" />
+          <stop offset="0%" stop-color="#edf7f5" />
+          <stop offset="100%" stop-color="#dcedea" />
         </linearGradient>
         <pattern id="city-map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cde0f0" stroke-width="0.7" opacity="0.55" />
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#c0ded9" stroke-width="0.7" opacity="0.55" />
         </pattern>
         <filter id="city-land-shadow" x="-5%" y="-5%" width="110%" height="110%">
           <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f2942" flood-opacity="0.08" />
@@ -331,7 +331,7 @@ const routeArcs = cityEntries.flatMap((city) =>
 <style>
   .map-stage {
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-light);
+    border: 1px solid #d2e7e4;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     padding: 0.85rem;
@@ -356,7 +356,7 @@ const routeArcs = cityEntries.flatMap((city) =>
   .map-stage__eyebrow {
     font-size: 0.85rem;
     font-weight: 800;
-    color: var(--text-primary);
+    color: #0f5f58;
   }
 
   .map-stage__hint {
@@ -367,8 +367,8 @@ const routeArcs = cityEntries.flatMap((city) =>
   .map-canvas {
     border-radius: var(--radius-sm);
     overflow: hidden;
-    border: 1px solid #d6e6f5;
-    background-color: #ebf4fc;
+    border: 1px solid #c5e0dc;
+    background-color: #e4f3f1;
     max-width: 310px;
     margin: 0 auto;
   }
@@ -388,7 +388,7 @@ const routeArcs = cityEntries.flatMap((city) =>
 
   .island-shape {
     fill: #ffffff;
-    stroke: #94b3ce;
+    stroke: #7cb0a9;
     stroke-width: 1.5;
     stroke-linejoin: round;
     stroke-linecap: round;
@@ -401,7 +401,7 @@ const routeArcs = cityEntries.flatMap((city) =>
   .sea-label {
     font-size: 12px;
     font-weight: 700;
-    fill: #7fa4c4;
+    fill: #6a9f98;
     letter-spacing: 0.25em;
     pointer-events: none;
   }

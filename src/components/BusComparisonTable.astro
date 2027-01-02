@@ -533,6 +533,26 @@ const defaultMode: TransportMode =
       );
     }
 
+    function syncTransportUrl() {
+      const next = new URL(window.location.href);
+      const mode = getActiveMode();
+      if (tabs.length > 1 && mode) {
+        next.searchParams.set('mode', mode);
+      } else {
+        next.searchParams.delete('mode');
+      }
+      const activePanel = panels.find((p) => p.dataset.modePanel === mode);
+      const hasOriginPills = Boolean(activePanel?.querySelector('[data-origin-pill]'));
+      const origin = getActiveOrigin(activePanel);
+      if (origin) {
+        next.searchParams.set('from', origin);
+      } else if (hasOriginPills) {
+        next.searchParams.delete('from');
+      }
+      next.searchParams.delete('plan');
+      window.history.replaceState({}, '', `${next.pathname}${next.search}${next.hash}`);
+    }
+
     function emitState(activePlanIdx: number | null, userTriggered: boolean) {
       const mode = getActiveMode();
       const activePanel = panels.find((p) => p.dataset.modePanel === mode);
@@ -572,6 +592,7 @@ const defaultMode: TransportMode =
       panelEl.querySelectorAll<HTMLButtonElement>('[data-origin-pill]').forEach((pill) => {
         pill.addEventListener('click', () => {
           applyOriginFilter(panelEl, pill.dataset.originPill ?? '');
+          syncTransportUrl();
           emitState(null, true);
         });
       });
@@ -583,6 +604,7 @@ const defaultMode: TransportMode =
         const target = tab.dataset.modeTab;
         if (!target) return;
         activateMode(target);
+        syncTransportUrl();
         emitState(null, true);
       });
     });
@@ -595,6 +617,7 @@ const defaultMode: TransportMode =
 
       if (!targetOrigin) {
         if (visiblePanel) applyOriginFilter(visiblePanel, '');
+        syncTransportUrl();
         emitState(null, true);
         return;
       }
@@ -611,6 +634,7 @@ const defaultMode: TransportMode =
           activateMode(matchingPanel.dataset.modePanel);
         }
         applyOriginFilter(matchingPanel, targetOrigin);
+        syncTransportUrl();
         emitState(null, true);
       } else {
         // Fallback when a single-origin panel doesn't have filter pills: find matching row directly
@@ -623,6 +647,7 @@ const defaultMode: TransportMode =
             `[data-plan-row][data-origin="${CSS.escape(targetOrigin)}"]`
           );
           const idxNum = firstRow ? Number(firstRow.dataset.planIdx) : NaN;
+          syncTransportUrl();
           emitState(Number.isFinite(idxNum) ? idxNum : null, true);
         }
       }

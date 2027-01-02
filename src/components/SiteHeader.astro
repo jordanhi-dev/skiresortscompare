@@ -118,8 +118,12 @@ const isCitiesActive = currentPath.startsWith('/cities');
   }
 
   .nav-tab--active {
-    background-color: var(--text-primary);
+    background-color: #0c4a6e;
     color: #ffffff;
+  }
+
+  .nav-tab--active[data-nav-tab="cities"] {
+    background-color: #0f766e;
   }
 
   .nav-tab--active:hover {

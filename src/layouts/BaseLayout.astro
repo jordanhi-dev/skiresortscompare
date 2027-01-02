@@ -6,11 +6,13 @@ import SiteFooter from '../components/SiteFooter.astro';
 interface Props {
   title: string;
   description?: string;
+  pageClass?: string;
 }
 
 const {
   title,
   description = '日本滑雪自由行攻略：整理直達巴士、車站接駁時刻與雪票優惠比價，不自駕也能輕鬆規劃日本滑雪行程。',
+  pageClass = '',
 } = Astro.props;
 ---
 
@@ -28,7 +30,7 @@ const {
     />
     <title>{title}</title>
   </head>
-  <body>
+  <body class={pageClass || undefined}>
     <SiteHeader />
     <main>
       <slot />
