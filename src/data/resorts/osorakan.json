@@ -1,11 +1,8 @@
 {
   "slug": "osorakan",
   "status": "ai_draft",
+  "last_verified": null,
   "category": "bus_package",
-  "region": {
-    "zh-TW": "廣島・安藝太田町",
-    "ja": "広島・安芸太田町"
-  },
   "name": {
     "zh-TW": "恐羅漢滑雪場（恐羅漢スノーパーク）",
     "ja": "恐羅漢スノーパーク"
@@ -19,9 +16,12 @@
     "來回車資 ¥1,500"
   ],
   "review_tags": [
-    "天然粉雪",
     "車資親民"
   ],
+  "region": {
+    "zh-TW": "廣島・安藝太田町",
+    "ja": "広島・安芸太田町"
+  },
   "access_type": [
     "bus_package",
     "route_bus",
@@ -33,7 +33,6 @@
     "hiroshima_station",
     "kokura_station"
   ],
-  "last_verified": null,
   "official_url": "https://osorakan.co.jp/winter/",
   "budget_summary": [
     {
@@ -55,14 +54,14 @@
       "provider_sub": "バスノー旅・MOBIRY 電子票",
       "badge": "最省錢・每日可搭",
       "scope_label": "廣電路線巴士＋免費接駁",
+      "review_tags": [
+        "實車偏空"
+      ],
       "departure_point": "廣島巴士中心 ⑦ 月台 → 戶河內 IC → 恐羅漢",
       "price_range_jpy": "¥1,500（來回）",
       "price_detail": "電子套票來回 ¥1,500（原價去程高速 75 ¥1,610＋回程路線 74K ¥1,390＝¥3,000，現省半價 ¥1,500）｜戶河內 IC 接駁免費",
       "includes_lift_pass": false,
-      "includes_rental": false,
-      "review_tags": [
-        "實車偏空"
-      ],
+      "includes_rental": "false",
       "availability_note": "最大優點：來回車資僅 ¥1,500，搭配早鳥或樂天折價券雪票最省錢；適用期間：2026/12/19–2027/3/31（含 12/31–1/3 跨年照常運行）；支付方式：推薦先買 MOBIRY 電子套票，未購票亦可現場刷 IC 卡或付現搭同班車；接駁預約：戶河內 IC（戸河内IC）免費接駁須前日 16:00 前預約",
       "schedule_groups": [
         {
@@ -92,7 +91,8 @@
               "time": "18:23 → 20:17",
               "route": "戶河內 IC → 廣島巴士中心"
             }
-          ]
+          ],
+          "trips": []
         },
         {
           "label": "平日",
@@ -121,7 +121,8 @@
               "time": "18:23 → 20:20",
               "route": "戶河內 IC → 廣島巴士中心"
             }
-          ]
+          ],
+          "trips": []
         }
       ],
       "schedule_note": "時刻表版本：依廣電 2025/4/1 改定表，出發前請核對當季班表",
@@ -143,6 +144,7 @@
       "provider_sub": "広交観光 スノーライナー（三段峽交通運行）",
       "badge": "免轉乘直達",
       "scope_label": "廣交觀光滑雪專車",
+      "review_tags": [],
       "departure_point": "廣島站新幹線口・廣島美術館前 → 恐羅漢",
       "price_range_jpy": "¥11,600／¥8,000（純車資）",
       "price_detail": "含雪票 ¥11,600｜純車資 ¥8,000（全營業日均一價）",
@@ -165,13 +167,15 @@
               "time": "16:20 → 18:40",
               "route": "恐羅漢 → 廣島站"
             }
-          ]
+          ],
+          "trips": []
         }
       ],
       "schedule_note": "停靠：廣島美術館前 08:10、古市站下 08:30（非廣島巴士中心）；回程發車前 10 分集合",
       "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55966",
       "info_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html",
       "timetable_url": "https://www.hiroko-group.co.jp/kanko/ski-bus/osorakan/index.html#jikoku",
+      "timetables": [],
       "is_pr": false
     },
     {
@@ -180,6 +184,7 @@
       "mode": "tour_bus",
       "badge": "福岡夜行日歸・1 人可報",
       "scope_label": "奧利安旅遊夜行巴士",
+      "review_tags": [],
       "departure_point": "博多站筑紫口・小倉站 → 恐羅漢",
       "price_range_jpy": "¥14,600–¥19,100（含雪票）",
       "price_detail": "含雪票 ¥14,600–¥19,100（依出發日浮動，現場另付 IC 卡押金 ¥500）｜含雪票＋租借 ¥17,400–¥22,900",
@@ -202,13 +207,15 @@
               "time": "傍晚 → 晚間",
               "route": "恐羅漢 → 博多站"
             }
-          ]
+          ],
+          "trips": []
         }
       ],
       "schedule_note": "停靠：博多站筑紫口東方飯店 1F LAWSON 前（22:10 集合）、小倉站；確切抵離時刻以出發前方案表為準",
       "url": "https://yoyaku.orion-tour.co.jp/orion/tourlistSki/?Plan=5&GelandeCd=274&SortType=1&ca=1",
       "info_url": "https://www.orion-ski.jp/fair/special/kyusyu-higaeri/night_bus_oneday.html",
       "timetable_url": "https://www.orion-ski.jp/contents/setplace/setplace800/night800/fukuoka-n/fukuoka-hakata-tsukushi-night",
+      "timetables": [],
       "is_pr": false
     },
     {
@@ -217,6 +224,7 @@
       "mode": "tour_bus",
       "badge": "福岡夜行・有補助特價日",
       "scope_label": "捷特旅行夜行巴士",
+      "review_tags": [],
       "departure_point": "福岡天神・博多站・小倉・山口大學前 → 恐羅漢",
       "price_range_jpy": "¥16,800–¥17,800（含雪票）／¥12,800（純車資）",
       "price_detail": "含雪票 12・3 月 ¥16,800／1・2 月 ¥17,800（補助團 ¥11,800）｜純車資 ¥12,800｜全套含租借 ¥20,800–¥22,800",
@@ -240,6 +248,7 @@
               "route": "恐羅漢 → 博多站"
             }
           ],
+          "trips": [],
           "note": "停靠：博多站 24:00、小倉 01:10、山口大學前 02:40（12/29 不停山口大學前）；回程山口大學前 18:50、小倉 20:10、天神 21:40"
         },
         {
@@ -258,12 +267,14 @@
               "route": "恐羅漢 → 博多站"
             }
           ],
+          "trips": [],
           "note": "停靠：博多站 24:00、小倉 01:10（不停山口大學前）；回程小倉 18:10、天神 19:40；直達免轉接駁車"
         }
       ],
       "schedule_note": "",
       "url": "https://www.jet-ryokou.com/snow/hiroshima/",
       "timetable_url": "https://www.jet-ryokou.com/snow/busmap/",
+      "timetables": [],
       "is_pr": false
     }
   ],
@@ -380,21 +391,21 @@
       "is_pr": false
     },
     {
-      "title": "往返巴士＋1 日券套票 ¥11,600（換算雪票約 ¥3,600）",
-      "platform": "廣交觀光滑雪專車（広交観光 Snow Liner）",
-      "min_price_jpy": "¥3,600/日 換算",
-      "deal_tag": "限定",
-      "condition": "價差換算：較純車資 ¥8,000 僅加 ¥3,600 即含假日 1 日券（省 ¥2,600）；附加特典：大人雪具租借現場折扣 ¥1,000；運行門檻：1/9 起限週末假日，最少 25 人成團",
-      "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55966",
-      "is_pr": false
-    },
-    {
       "title": "【原價基準】窗口 1 日券（9 小時）：平日 ¥5,500／假日 ¥6,200",
       "platform": "恐羅漢官網（現場窗口）",
       "min_price_jpy": "¥5,500/日",
       "deal_tag": "原價",
       "condition": "假日認定：12/31–1/3 視同假日計費；兒童與其他：兒童（4 歲–高中生）¥2,000，另有 7／5／3 小時券與 2 日券 ¥10,500；IC 卡押金：全票種另付 ¥500（歸還退還）",
       "url": "https://osorakan.co.jp/winter/lift-ticket/",
+      "is_pr": false
+    },
+    {
+      "title": "往返巴士＋1 日券套票 ¥11,600（換算雪票約 ¥3,600）",
+      "platform": "廣交觀光滑雪專車（広交観光 Snow Liner）",
+      "min_price_jpy": "¥3,600/日 換算",
+      "deal_tag": "限定",
+      "condition": "價差換算：較純車資 ¥8,000 僅加 ¥3,600 即含假日 1 日券（省 ¥2,600）；附加特典：大人雪具租借現場折扣 ¥1,000；運行門檻：1/9 起限週末假日，最少 25 人成團",
+      "url": "https://eexpress.jp/st/1003/ja/pc/tour/package/?mcid=55966",
       "is_pr": false
     }
   ],
