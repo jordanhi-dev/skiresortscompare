@@ -2,6 +2,10 @@
 # 將此專案推上 GitHub 後，用 GitHub 帳號登入 https://app.pagescms.org/
 # 即可從任何電腦或手機瀏覽器視覺化審核、編輯雪場資料並自動 commit 觸發 Cloudflare Pages 重新部署。
 
+settings:
+  content:
+    merge: true
+
 content:
   - name: resorts
     label: 雪場交通索引
@@ -225,6 +229,9 @@ content:
           - name: price_range_jpy
             label: 參考價（JPY，未確認請留空）
             type: string
+          - name: price_detail
+            label: 展開詳情票價明細（選填，不同項目以 ｜ 分隔，例：含雪票 S ¥11,500｜純車資 ¥7,500）
+            type: text
           - name: includes_lift_pass
             label: 是否含纜車雪票
             type: boolean
@@ -244,8 +251,73 @@ content:
           - name: availability_note
             label: 卡片精簡特點（2–3 點即可，強調怎麼轉與為什麼選這個方案）
             type: text
+          - name: schedule_groups
+            label: 結構化時刻表分組（多組時前端自動顯示平假日切換鈕）
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: 運行日分組名稱（例：假日・跨年、平日、每日運行）
+                type: string
+                required: true
+              - name: rows
+                label: 分段／單班對齊時刻列（與 trips 擇一填寫）
+                type: object
+                list: true
+                fields:
+                  - name: dir
+                    label: 方向（out=去程、back=回程、留空=轉乘接續）
+                    type: select
+                    options:
+                      values:
+                        - value: out
+                          label: 去程（out）
+                        - value: back
+                          label: 回程（back）
+                        - value: ""
+                          label: 轉乘接續（空字串）
+                  - name: via
+                    label: 班次或車種（例：高速【75】、免費接駁、滑雪專車）
+                    type: string
+                    required: true
+                  - name: time
+                    label: 時間（例：08:18 → 09:21）
+                    type: string
+                    required: true
+                  - name: route
+                    label: 精簡路線（例：廣島巴士中心 → 戶河內 IC）
+                    type: string
+              - name: trips
+                label: 多班次時間膠囊清單（與 rows 擇一填寫）
+                type: object
+                list: true
+                fields:
+                  - name: dir
+                    label: 方向
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - value: out
+                          label: 去程（out）
+                        - value: back
+                          label: 回程（back）
+                  - name: label
+                    label: 起訖說明（例：瑞穗 IC → 廣島巴士中心）
+                    type: string
+                    required: true
+                  - name: times
+                    label: 班次時間清單（每班一項）
+                    type: string
+                    list: true
+              - name: note
+                label: 該分組專屬備註（例：中途停靠站時間，隨分組切換）
+                type: text
+          - name: schedule_note
+            label: 時刻表底部精簡備註（車程、停開日、時刻表版本）
+            type: text
           - name: schedule_summary
-            label: 詳細去回程參考時程（選填，收納於卡片展開區，可用分號與換行排版）
+            label: 純文字備用時刻摘要（未填結構化時刻表時使用）
             type: text
           - name: url
             label: 直接訂購／預約頁面網址（免預約路線請留空）
