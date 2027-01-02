@@ -33,8 +33,8 @@
     {
       "label": "最省方案",
       "mode": "public_transit",
-      "total_jpy": "¥5,580–¥6,680",
-      "breakdown": "JR 札幌–錢函來回 ¥1,080 ＋ 免費接駁 ¥0 ＋ 4 時／1 日券 ¥4,500–¥5,600"
+      "total_jpy": "¥5,440–¥6,540",
+      "breakdown": "JR 札幌–錢函來回 ¥940 ＋ 免費接駁 ¥0 ＋ 4 時／1 日券 ¥4,500–¥5,600"
     }
   ],
   "bus_packages": [
@@ -45,8 +45,8 @@
       "badge": "免預約・夜滑可搭",
       "scope_label": "JR錢函站免費接駁",
       "departure_point": "JR 札幌站・JR 小樽站 → JR 錢函站 → 小樽 ONZE",
-      "price_range_jpy": "¥0（接駁免費）／JR 札幌來回 ¥1,080",
-      "price_detail": "JR 錢函站往返雪場接駁免費｜前段 JR 函館本線（普通車）：札幌–錢函單程 ¥540（約 25 分）／小樽–錢函單程 ¥340（約 16 分）",
+      "price_range_jpy": "¥0（接駁免費）／JR 札幌來回 ¥940",
+      "price_detail": "JR 錢函站往返雪場接駁免費｜前段 JR 函館本線（普通車）：札幌–錢函單程 ¥470（約 22–25 分）／小樽–錢函單程 ¥470（約 16 分）",
       "includes_lift_pass": false,
       "includes_rental": false,
       "availability_note": "最大優點：JR 錢函站免費接駁直達雪場，免預約且晚間營運至 20:30 後方便銜接夜滑；運行期間：2026/12/18–2027/3/28 每日運行；轉乘提醒：快速「Airport」列車不停靠錢函站，請改搭普通車或區間快速",

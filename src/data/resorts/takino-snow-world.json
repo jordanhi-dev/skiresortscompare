@@ -30,10 +30,16 @@
   "official_url": "https://takinopark.com/",
   "budget_summary": [
     {
+      "label": "最省方案",
+      "mode": "public_transit",
+      "total_jpy": "¥1,780 起",
+      "breakdown": "地鐵札幌–真駒內來回 ¥580 ＋ 中央巴士真106 來回 ¥1,200 ＋ 入園免費（纜車單次 ¥230）"
+    },
+    {
       "label": "市區飯店直達",
       "mode": "tour_bus",
       "total_jpy": "¥4,000 起",
-      "breakdown": "市區滑雪接駁來回 ¥4,000 ＋ 入園免費（纜車另計 ¥230／次）"
+      "breakdown": "市區滑雪接駁來回 ¥4,000 ＋ 入園免費（纜車單次 ¥230）"
     }
   ],
   "bus_packages": [
@@ -61,11 +67,11 @@
       "badge": "免預約・每小時有車",
       "scope_label": "中央巴士真106線",
       "departure_point": "地鐵真駒內站 ② 月台 → 鈴蘭公園東口",
-      "price_range_jpy": null,
-      "price_detail": "依北海道中央巴士當季公告區間運賃為準（車程約 30 分鐘）",
+      "price_range_jpy": "¥600（單程）／¥1,200（真駒內來回）",
+      "price_detail": "中央巴士【真106】真駒內站 ⇔ 鈴蘭公園東口單程 ¥600／來回 ¥1,200（支援交通 IC 卡）｜自札幌站搭地鐵南北線至真駒內站另計單程 ¥290（來回 ¥580）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：免預約且每日約每小時 1 班（2026/12/23–2027/3/31 冬季營業無休）；乘車提醒：從地鐵南北線真駒內站 2 號月台搭【真106】滝野線至「すずらん公園東口」下車",
+      "availability_note": "最大優點：免預約且每日約每小時 1 班（2026/12/23–2027/3/31 冬季營業無休）；乘車提醒：從地鐵南北線真駒內站 2 號月台搭【真106】滝野線至「すずらん公園東口」下車（車程約 30 分）",
       "schedule_summary": "運行期間：2026/12/23 起冬季時刻表每日運行（12/31–1/3 部分班次減班或運休）；真駒內站發車約 30 分抵鈴蘭公園東口，詳細時刻請見公園官方交通頁",
       "url": "",
       "timetable_url": "https://takinopark.com/access/",

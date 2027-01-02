@@ -19,8 +19,7 @@
     "箱型纜車直上朝里山頂"
   ],
   "access_type": [
-    "bus_package",
-    "route_bus"
+    "bus_package"
   ],
   "departure_hubs": [
     "sapporo_city",
@@ -32,48 +31,83 @@
   "official_url": "https://www.kiroro.co.jp/ja/",
   "budget_summary": [
     {
-      "label": "札幌純車資",
+      "label": "最省方案（札幌出發）",
       "mode": "tour_bus",
-      "total_jpy": "¥5,600 起＋雪票",
-      "breakdown": "札幌直達巴士來回 ¥5,600 起 ＋ 纜車券（依官網公告）"
+      "total_jpy": "¥9,800",
+      "breakdown": "札幌直達巴士來回＋6 小時纜車券套票 ¥9,800"
+    },
+    {
+      "label": "最省方案（小樽出發）",
+      "mode": "tour_bus",
+      "total_jpy": "¥8,000–¥9,000",
+      "breakdown": "小樽直達巴士來回＋6 小時纜車券套票 ¥8,000–¥9,000"
     }
   ],
   "bus_packages": [
     {
       "provider": "喜樂樂粉雪快線・札幌線",
-      "provider_sub": "キロロパウダーエクスプレス",
+      "provider_sub": "キロロパウダーエクスプレス（J-TRIP）",
       "mode": "tour_bus",
-      "badge": "札幌市區直達・含 6 時券可選",
+      "badge": "含早鳥優先搭乘・6 時券",
       "scope_label": "喜樂樂粉雪快線",
-      "departure_point": "札幌市區指定飯店・札幌站 → 喜樂樂滑雪場",
-      "price_range_jpy": "¥2,800（單程參考）／含 6 時券套組依官網",
-      "price_detail": "札幌 ⇔ 喜樂樂純車資參考單程 ¥2,800（兒童 ¥1,900）｜官網另售「往返巴士＋6 小時纜車券」日歸套票",
+      "departure_point": "札幌薄野（Smile Hotel）・札幌站北口 → 喜樂樂滑雪場",
+      "price_range_jpy": "¥9,800（含 6 時券）／¥5,000（純來回）",
+      "price_detail": "往返巴士＋6 小時纜車券 ¥9,800（車內領券免排窗口）｜純往返車資 ¥5,000｜含雪板雪靴租借 ¥15,100、全套含雪衣 ¥18,100",
       "includes_lift_pass": true,
-      "includes_rental": false,
-      "availability_note": "最大優點：札幌市區飯店與札幌站直達雪場，於纜車開門前抵達，可選純車資或含 6 小時纜車券套組；運行期間：2026/12/19–2027/2/28 每日運行（全席預約制）",
-      "schedule_summary": "運行期間：2026/12/19–2027/2/28 每日運行（另有札幌ライナー路線至 4 月上旬）；去程配合纜車開門前抵山麓中心，確切時刻與集合飯店請見喜樂樂冬季交通官網",
-      "url": "https://www.kiroro.co.jp/ja/access-winter/",
+      "includes_rental": "optional",
+      "availability_note": "最大優點：08:15 抵雪場並免費附贈 First Track 優先搭乘（08:45–08:59 提前搭箱型纜車），雪票於車內直接發放免排窗口；運行期間：2026/12/19–2027/2/28 每日運行（全席預約制）",
+      "schedule_summary": "去程：06:45 Smile Hotel Premium 札幌薄野、07:00 札幌站北口巴士停車場 → 08:15 抵喜樂樂；回程：15:30 雪場發 → 17:00–17:20 返抵札幌市區",
+      "url": "https://www.jtrip.co.jp/cm/sp/kiroro-express/",
+      "info_url": "https://www.kiroro.co.jp/ja/access-winter/",
+      "is_pr": false
+    },
+    {
+      "provider": "喜樂樂札幌專車・渡假村線",
+      "provider_sub": "キロロ・札幌ライナー（北海道リゾートライナー）",
+      "mode": "tour_bus",
+      "badge": "3–4 月續開・含 6 時券",
+      "scope_label": "喜樂樂札幌專車",
+      "departure_point": "札幌市區指定 5 處飯店 → 喜樂樂滑雪場",
+      "price_range_jpy": "¥9,800（含 6 時券）／¥5,600（純來回）",
+      "price_detail": "往返巴士＋6 小時纜車券套票大人 ¥9,800（兒童 6–12 歲 ¥6,500）｜純車資大人單程 ¥2,800（兒童 ¥1,900）／來回 ¥5,600",
+      "includes_lift_pass": true,
+      "includes_rental": "optional",
+      "availability_note": "最大優點：運行期間較長（至 4/11）且停靠札幌市區 5 處飯店，6 小時券於車內發放，另有含租借套組可選；預約截止：空席最晚前日 18:00 前線上預訂",
+      "schedule_summary": "運行期間：2026/12/10–2027/4/11 每日運行；集合時間為發車前 10 分鐘（室外集合），詳細停靠飯店與時刻表請見官網方案頁",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/kiroro_lift_ss.html",
+      "info_url": "https://www.access-n.jp/winter2026/skibus/detail/sapporo_kiroro.html",
       "is_pr": false
     },
     {
       "provider": "喜樂樂專車 小樽發直達巴士",
       "provider_sub": "キロロライナー（小樽 ⇔ キロロ）",
-      "mode": "public_transit",
-      "badge": "小樽站・築港直達",
+      "mode": "tour_bus",
+      "badge": "小樽直達・含 6 時券可選",
       "scope_label": "喜樂樂小樽專車",
       "departure_point": "JR 小樽站・小樽築港（Grand Park 小樽前） → 喜樂樂滑雪場",
-      "price_range_jpy": null,
-      "price_detail": "小樽市區 ⇔ 喜樂樂直達巴士（當季票價、預約規則與免費接駁適用條件依官網與小樽觀光協會公告為準）",
-      "includes_lift_pass": false,
+      "price_range_jpy": "¥8,000–¥9,000（含 6 時券）／¥4,400（純來回）",
+      "price_detail": "往返巴士＋6 小時纜車券套票（12/19–3/14）大人 ¥9,000（1607 班次 ¥8,000、兒童 ¥5,500–¥6,000）｜純車資單程 ¥2,200（兒童 ¥1,600）／來回 ¥4,400｜季初（11/28–30）與季末（4/26–5/5）免費接駁",
+      "includes_lift_pass": true,
       "includes_rental": false,
-      "availability_note": "最大優點：住小樽或從札幌搭 JR 快速 Airport 至小樽築港／小樽站轉乘皆順路，車程比從札幌直搭更短；預約提醒：部分班次採事前預約制，出發前請核對時刻表",
-      "schedule_summary": "運行區間：小樽市區／小樽築港 ⇔ 喜樂樂渡假村（車程約 40–50 分）；詳細 2026–27 冬季時刻表請見喜樂樂官網與小樽觀光協會總覽",
-      "url": "https://www.kiroro.co.jp/ja/access-winter/",
+      "availability_note": "最大優點：住小樽或從札幌搭 JR 快速 Airport 至小樽築港／小樽站轉乘皆順路，車程約 40–50 分比札幌直搭更短；預約提醒：全席預約制（最晚前日 18:00），旺季部分班次依星期別運行",
+      "schedule_summary": "付費運行期間：2026/12/1–2027/4/25（季初 11/28–30 及季末 4/26–5/5 為免費接駁）；車程約 40–50 分，旺季部分班次依星期調整，詳見官網與小樽觀光協會時刻表",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/kiroro_lift6h_oo.html",
+      "info_url": "https://www.access-n.jp/winter2026/skibus/detail/otaru_kiroro.html",
       "timetable_url": "https://otaru.gr.jp/citizen/access-ski2026",
       "is_pr": false
     }
   ],
   "gotchas": [
+    {
+      "severity": "high",
+      "applies_to": "全方案共通",
+      "tag": "無路線公車與取消規定",
+      "capsule": "無路線公車・須事前預約",
+      "title": "喜樂樂無一般路線公車直達，全線接駁巴士均採預約制且 7 日內取消收手續費",
+      "detail": "小樽與札幌皆無免預約的一般公車前往喜樂樂，若錯過專車自小樽搭計程車單程約 ¥12,000 起且雪場無排班計程車；北海道渡假村專車（札幌線／小樽線）出發前 7–2 日取消收 30%、前日 40%、當日 50%，雪板須裝袋且禁穿雪靴上車。",
+      "source_url": "https://www.kiroro.co.jp/ja/access-winter/",
+      "source": "官方規範"
+    },
     {
       "severity": "medium",
       "applies_to": "全方案共通",
@@ -85,10 +119,29 @@
   ],
   "ticket_deals": [
     {
-      "title": "官網線上預購纜車券（享線上折扣，部分票種除外）",
+      "title": "札幌直達巴士＋6 小時纜車券套票 ¥9,800（粉雪快線／渡假村專車）",
+      "platform": "J-TRIP／北海道渡假村專車",
+      "min_price_jpy": "¥4,200 起/6時",
+      "deal_tag": "限定",
+      "condition": "價差換算：扣除純往返巴士 ¥5,000–¥5,600 後，6 小時纜車券換算僅 ¥4,200–¥4,800（比現場 4 時券 ¥7,800 更省）；小樽發 6 時券套票 ¥8,000–¥9,000，車內發券免排隊",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/kiroro_lift_ss.html",
+      "is_pr": false
+    },
+    {
+      "title": "官網線上預購 5% OFF：旺季 1 日券 ¥8,740／4 小時券 ¥7,410",
       "platform": "喜樂樂官網線上商店",
+      "min_price_jpy": "¥7,410/4時",
       "deal_tag": "常時",
-      "condition": "當季 1 日券／6 小時券／4 小時券最新票價請見官網料金頁；初次領取 IC 卡另付押金 ¥500（季票不適用線上折扣）",
+      "condition": "適用期間：旺季 2026/12/12–2027/4/11 享原價 95 折（1 日券省 ¥460、4 時券省 ¥390）；初次領取 IC 卡另付押金 ¥500（季票不適用線上折扣）",
+      "url": "https://www.kiroro.co.jp/ja/lift_price/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】旺季窗口 1 日券 ¥9,200（4 小時券 ¥7,800）",
+      "platform": "喜樂樂官網（現場窗口）",
+      "min_price_jpy": "¥9,200/日",
+      "deal_tag": "原價",
+      "condition": "旺季（2026/12/12–2027/4/11）大人 1 日券 ¥9,200、4 時券 ¥7,800、夜滑券 ¥3,000；初滑／春季（11/28–12/11、4/12–5/5）1 日券 ¥5,800；IC 卡押金另付 ¥500",
       "url": "https://www.kiroro.co.jp/ja/lift_price/",
       "is_pr": false
     }
@@ -102,6 +155,16 @@
     {
       "label": "喜樂樂官方纜車票價頁",
       "url": "https://www.kiroro.co.jp/ja/lift_price/",
+      "check_type": "diff"
+    },
+    {
+      "label": "J-TRIP 喜樂樂粉雪快線專頁",
+      "url": "https://www.jtrip.co.jp/cm/sp/kiroro-express/",
+      "check_type": "diff"
+    },
+    {
+      "label": "北海道アクセスネットワーク 喜樂樂札幌 6 時券套票",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/kiroro_lift_ss.html",
       "check_type": "diff"
     },
     {

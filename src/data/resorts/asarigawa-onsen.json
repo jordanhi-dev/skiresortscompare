@@ -32,27 +32,34 @@
   "official_url": "https://asari-ski.com/",
   "budget_summary": [
     {
-      "label": "小樽搭車最省",
+      "label": "小樽出發最省",
       "mode": "public_transit",
-      "total_jpy": "約 ¥7,200 起",
-      "breakdown": "小樽站路線巴士來回 ＋ 1 日券 ¥6,500（札幌加計 JR 來回）"
+      "total_jpy": "¥7,320",
+      "breakdown": "中央巴士 13 號來回 ¥820 ＋ 1 日券 ¥6,500"
+    },
+    {
+      "label": "札幌出發最省",
+      "mode": "public_transit",
+      "total_jpy": "¥8,920",
+      "breakdown": "JR 札幌–小樽築港來回 ¥1,600 ＋ 中央巴士 13 號來回 ¥820 ＋ 1 日券 ¥6,500"
     }
   ],
   "bus_packages": [
     {
       "provider": "朝里雪地專車 小樽發直達巴士",
-      "provider_sub": "朝里スノーライナー",
+      "provider_sub": "朝里スノーライナー（三洋觀光）",
       "mode": "tour_bus",
-      "badge": "小樽主要飯店直達",
+      "badge": "小樽飯店直達・1 日 3 往復",
       "scope_label": "朝里雪地專車",
       "departure_point": "JR 小樽站・小樽市區主要飯店 → 朝里川溫泉滑雪場",
-      "price_range_jpy": null,
-      "price_detail": "2026–27 冬季限定直達專車，當季票價與含雪票方案依官方公告為準",
+      "price_range_jpy": "¥1,000（單程）／¥2,000（來回）",
+      "price_detail": "小樽站・小樽市區飯店 ⇔ 朝里川溫泉滑雪場單程 ¥1,000（4 歲以上均一）／來回 ¥2,000（不含雪票）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：2026/12/24 起運行，串聯 JR 小樽站與小樽市區主要飯店直達雪場，適合搭配小樽住宿或札幌搭 JR 快速 Airport 至小樽站轉乘；詳細停靠飯店與時刻請見雪場與小樽觀光協會公告",
-      "schedule_summary": "運行期間：2026/12/24 起冬季限定運行；區間：JR 小樽站・小樽市區飯店 ⇔ 朝里川溫泉滑雪場，確切班次請見官網公告",
-      "url": "https://asari-ski.com/news-list/news-detail.php?id=41",
+      "availability_note": "最大優點：2026/12/24–2027/2/21 每日 3 往復，串聯 JR 小樽站與小樽市區主要飯店直達雪場，免轉車且便於攜帶雪具；預約規定：採事前預約制",
+      "schedule_summary": "運行期間：2026/12/24–2027/2/21（1 日 3 往復）；停靠小樽站、オーセント、ノルド、トリフィート、Grand Park 小樽直達雪場，時刻與預約見官網",
+      "url": "https://legendbus.sanyokanko.com/asari-snowliner/",
+      "info_url": "https://asari-ski.com/news-list/news-detail.php?id=41",
       "timetable_url": "https://otaru.gr.jp/citizen/access-ski2026",
       "is_pr": false
     },
@@ -63,12 +70,12 @@
       "badge": "免預約・班次密集",
       "scope_label": "JR＋中央巴士朝里川線",
       "departure_point": "JR 札幌站 → JR 小樽築港站／小樽站 → 朝里川溫泉",
-      "price_range_jpy": null,
-      "price_detail": "前段 JR 札幌–小樽築港單程約 25 分（快速 Airport 可達）｜後段北海道中央巴士 13 系統約 15–20 分（依當季運賃公告）",
+      "price_range_jpy": "¥820（小樽發來回）／¥2,420（札幌含 JR 來回）",
+      "price_detail": "中央巴士 13 號（小樽築港／小樽站 ⇔ 朝里川溫泉）單程 ¥410（來回 ¥820）｜前段 JR 札幌–小樽築港單程 ¥800（來回 ¥1,600）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：免預約彈性出發，從札幌搭 JR 快速 Airport 約 25 分抵小樽築港站（或約 33 分抵小樽站），轉中央巴士 13 號約 15–20 分即達溫泉街與雪場；支援交通 IC 卡",
-      "schedule_summary": "每日運行（免預約）：JR 札幌站搭快速 Airport 至小樽築港站約 25 分，轉北海道中央巴士【13】朝里川溫泉線約 15 分抵雪場，詳見小樽觀光協會時刻總覽",
+      "availability_note": "最大優點：免預約彈性出發，從札幌搭 JR 快速 Airport 約 25–27 分抵小樽築港站（單程 ¥800），轉中央巴士 13 號約 20–25 分（單程 ¥410）即達溫泉街與雪場；支援交通 IC 卡",
+      "schedule_summary": "每日運行（免預約）：JR 札幌站搭快速 Airport 至小樽築港站約 25–27 分，轉北海道中央巴士【13】朝里川溫泉線約 20–25 分抵雪場，詳見小樽觀光協會時刻總覽",
       "url": "",
       "timetable_url": "https://otaru.gr.jp/citizen/access-ski2026",
       "is_pr": false

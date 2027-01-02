@@ -30,10 +30,16 @@
   "official_url": "https://rusutsu.com/winter-lift-tickets/",
   "budget_summary": [
     {
-      "label": "札幌純車資",
+      "label": "最省方案（含 5 時券）",
       "mode": "public_transit",
-      "total_jpy": "¥6,000＋雪票",
-      "breakdown": "留壽都快線線上來回 ¥6,000 ＋ 線上 5 時／1 日券（依官網）"
+      "total_jpy": "¥17,600",
+      "breakdown": "留壽都快線來回 ¥6,000 ＋ 線上 5 小時券 ¥11,600"
+    },
+    {
+      "label": "含 1 日券最省",
+      "mode": "tour_bus",
+      "total_jpy": "¥17,800",
+      "breakdown": "北海道渡假村專車來回＋1 日纜車券套票 ¥17,800（比單買省 ¥1,400）"
     }
   ],
   "bus_packages": [
@@ -48,7 +54,7 @@
       "price_detail": "線上預購單程 ¥3,000／來回 ¥6,000（大人小孩均一價，每席計費）",
       "includes_lift_pass": false,
       "includes_rental": false,
-      "availability_note": "最大優點：留壽都官方營運直達專車，車程約 105 分鐘免轉車；預約截止：須於乘車前一日 15:00 前線上預約（無兒童半價）",
+      "availability_note": "最大優點：留壽都官方營運直達專車，車程約 105 分鐘免轉車，適合搭配線上 5 小時券或 25 小時券；預約截止：須於乘車前一日 15:00 前線上預約（無兒童半價）",
       "schedule_summary": "車程約 105 分鐘；須於乘車前一日 15:00 前完成線上預約，詳細班次與札幌集合地點請見留壽都官方交通頁",
       "url": "https://bigruns.com/basu_group/%E5%86%AC%E5%AD%A3%E9%81%8B%E8%A1%8C-%E6%9C%89%E6%96%99%E3%83%90%E3%82%B9-%E3%83%AB%E3%82%B9%E3%83%84%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AC%E3%82%B9",
       "info_url": "https://rusutsu.com/access-shuttle-bus-sapporo/",
@@ -58,15 +64,15 @@
       "provider": "北海道渡假村專車・留壽都線",
       "provider_sub": "北海道リゾートライナー リフト券パック",
       "mode": "tour_bus",
-      "badge": "含 1 日券・多飯店接駁",
+      "badge": "含 1 日券・比單買省 ¥1,400",
       "scope_label": "北海道渡假村專車留壽都線",
       "departure_point": "札幌市區指定飯店 → 留壽都渡假村",
-      "price_range_jpy": null,
-      "price_detail": "含往返巴士＋留壽都 1 日纜車券（當季套票價依北海道アクセスネットワーク官網公告為準）",
+      "price_range_jpy": "¥17,800（含 1 日券）",
+      "price_detail": "大人（國中以上）¥17,800（含札幌市區往返巴士＋留壽都 1 日纜車券）｜兒童（4 歲–小學生）¥11,300",
       "includes_lift_pass": true,
       "includes_rental": false,
-      "availability_note": "最大優點：札幌市區多間主要飯店直接上車，一次打包往返巴士與留壽都 1 日纜車券；運行期間：2026/12/2–2027/3/31 每日運行（全席預約制）",
-      "schedule_summary": "運行期間：2026/12/2–2027/3/31 每日運行；集合時間為發車前 10 分鐘，詳細停靠飯店與時刻表請見官網方案頁",
+      "availability_note": "最大優點：札幌市區多間主要飯店直接上車，一次打包往返巴士與 1 日纜車券 ¥17,800，比單買留壽都快線來回＋線上 1 日券（¥19,200）再省 ¥1,400；運行期間：2026/12/2–2027/3/31 每日運行（全席預約制）",
+      "schedule_summary": "運行期間：2026/12/2–2027/3/31 每日運行；集合時間為發車前 10 分鐘，抵達後至飯店 1 樓 Resort Liner 櫃檯領取雪票兌換券，詳見官網方案頁",
       "url": "https://www.access-n.jp/winter2026/lift/detail/rusutsu_lift_ss.html",
       "is_pr": false
     }
@@ -85,27 +91,47 @@
     {
       "severity": "medium",
       "applies_to": "全方案共通",
-      "tag": "線上購票限定票種",
-      "title": "官網線上僅販售 1 日券、5 小時券與 25 小時券，其餘票種限現場窗口",
-      "detail": "留壽都 2026–27 雪季線上預購開放「1 日券」「5 小時券」「25 小時券（可跨日扣時）」「加值 5 小時」，提前線上買較現場窗口省錢且可自助掃碼取卡。",
+      "tag": "線上購票需裝 App",
+      "title": "線上優惠價比窗口省最高 ¥3,500，但須下載「ルスツアプリ」以信用卡購買",
+      "detail": "留壽都 2026–27 旺季線上 1 日券 ¥13,200（窗口 ¥16,700）、5 小時券 ¥11,600（窗口 ¥14,500），但線上僅支援透過官方「ルスツアプリ」以信用卡結帳並僅販售 1 日／5 小時／25 小時／加值 5 小時四種票（IC 卡免押金）。",
       "source_url": "https://rusutsu.com/winter-lift-tickets/"
     }
   ],
   "ticket_deals": [
     {
-      "title": "官網線上預購：1 日券／5 小時券／25 小時券（較現場省錢）",
-      "platform": "留壽都官網線上商店",
+      "title": "札幌往返巴士＋留壽都 1 日券日歸套票 ¥17,800（比單買省 ¥1,400）",
+      "platform": "北海道アクセスネットワーク（Resort Liner）",
+      "min_price_jpy": "¥17,800/套票",
+      "deal_tag": "限定",
+      "condition": "適用期間：2026/12/2–2027/3/31 每日運行；一次含札幌市區飯店往返車資與 1 日纜車券（兒童 ¥11,300），比單買快線來回 ¥6,000＋線上 1 日券 ¥13,200 省 ¥1,400",
+      "url": "https://www.access-n.jp/winter2026/lift/detail/rusutsu_lift_ss.html",
+      "is_pr": false
+    },
+    {
+      "title": "官網 App 線上預購：5 小時券 ¥11,600／1 日券 ¥13,200（最高省 ¥3,500）",
+      "platform": "留壽都官方 App（ルスツアプリ）",
+      "min_price_jpy": "¥11,600/5時",
       "deal_tag": "常時",
-      "condition": "線上限定票種：1 日券、5 小時券、25 小時跨日計時券與 5 小時加值；當季各日票價請見官網料金頁",
+      "condition": "旺季期間（2026/12/19–2027/3/14）：5 小時券比窗口省 ¥2,900、1 日券省 ¥3,500；須透過「ルスツアプリ」刷卡購買並至自動取票機掃碼領卡（免 IC 卡押金）",
       "url": "https://rusutsu.com/winter-lift-tickets/",
       "is_pr": false
     },
     {
-      "title": "札幌往返巴士＋留壽都 1 日券日歸套票",
-      "platform": "北海道アクセスネットワーク（Resort Liner）",
-      "deal_tag": "限定",
-      "condition": "適用期間：2026/12/2–2027/3/31 每日運行；一次含札幌市區飯店往返車資與 1 日纜車券",
-      "url": "https://www.access-n.jp/winter2026/lift/detail/rusutsu_lift_ss.html",
+      "title": "25 小時跨日計時券：線上 ¥36,000（平均 ¥1,440／時）",
+      "platform": "留壽都官方 App（ルスツアプリ）",
+      "min_price_jpy": "¥36,000/25時",
+      "deal_tag": "常時",
+      "condition": "雪季內跨日逐小時扣點（窗口價 ¥39,000），適合多日滑行或重訪旅人；用畢可加值 Top-up 5 小時 ¥7,300（春季 ¥5,800）",
+      "url": "https://rusutsu.com/winter-lift-tickets/",
+      "is_pr": false
+    },
+    {
+      "title": "【原價基準】旺季窗口 1 日券 ¥16,700（5 小時券 ¥14,500）",
+      "platform": "留壽都官網（現場窗口）",
+      "min_price_jpy": "¥16,700/日",
+      "deal_tag": "原價",
+      "condition": "旺季（2026/12/19–2027/3/14）大人 1 日券 ¥16,700、5 小時券 ¥14,500、夜滑券 ¥4,000；春季（3/15–3/31）1 日券 ¥10,500（免 IC 卡押金）",
+      "url": "https://rusutsu.com/winter-lift-tickets/",
       "is_pr": false
     }
   ],
